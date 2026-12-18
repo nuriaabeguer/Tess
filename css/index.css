@@ -321,6 +321,30 @@ button {
   box-shadow: 4px 4px 4px rgb(0 0 0 / 0.25);
 }
 
+/* Parallax de los post-its de los resultados y de About */
+.ficha__dato,
+.about .postit {
+  --recorrido: 7rem; /* cuánto se separa del texto al recorrer la pantalla */
+  --inercia: 2.25rem; /* cuánto se queda atrás mientras se hace scroll */
+  --parallax: calc(var(--retraso-scroll, 0) * var(--inercia) - var(--scroll, 0) * var(--recorrido));
+
+  @media (width < 60rem) {
+    --recorrido: 2.25rem;
+    --inercia: 0.75rem;
+  }
+}
+
+/* El de Miguel Ángel tiene texto muy cerca por debajo */
+.about .about__retrato .postit {
+  --recorrido: 3.5rem;
+  --inercia: 1.5rem;
+
+  @media (width < 60rem) {
+    --recorrido: 1.5rem;
+    --inercia: 0.5rem;
+  }
+}
+
 /* Por debajo del tamaño del diseño, el texto justificado deja huecos muy grandes */
 @media (width < 90rem) {
   .postit {
@@ -1265,10 +1289,43 @@ body:has(.carga:not([hidden])) {
   }
 }
 
+.inspector {
+  position: fixed;
+  left: 0;
+  bottom: 3rem; /* camina justo encima del pie */
+  width: clamp(8rem, 14vw, 13rem);
+  translate: -100%;
+  pointer-events: none;
+}
+
+/* Sin el hueco de la barra de scroll, el amarillo llega hasta el borde derecho */
+html:has(.pagina-test) {
+  scrollbar-gutter: auto;
+}
+
+/* Sube desde abajo al terminar el test, con su pestaña */
+.carpeta {
+  position: fixed;
+  inset: 0;
+  background: var(--amarillo);
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: var(--lateral);
+    width: clamp(9rem, 24vw, 20rem);
+    height: clamp(2rem, 4vw, 3.5rem);
+    background: inherit;
+    clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
+  }
+}
+
 .pagina-test--amarilla {
   background: var(--amarillo);
 
-  .fondo {
+  .fondo,
+  .inspector {
     display: none;
   }
 }
@@ -1393,9 +1450,7 @@ body:has(.carga:not([hidden])) {
 }
 
 .ficha__dato {
-  --recorrido: 7rem; /* parallax: cuánto se separa del texto al recorrer la pantalla */
-  --inercia: 2.25rem; /* cuánto se queda atrás mientras se hace scroll */
-  translate: 0 calc(var(--retraso-scroll, 0) * var(--inercia) - var(--scroll, 0) * var(--recorrido));
+  translate: 0 var(--parallax);
   display: grid;
   align-content: center;
   gap: 2rem;
@@ -1528,14 +1583,16 @@ body:has(.carga:not([hidden])) {
     row-gap: 2.5rem;
   }
 
+  .sello {
+    margin-block: 0;
+  }
+
   .ficha__datos .reparto {
     padding-inline: 0;
     font-size: clamp(2rem, 8vw, 3.75rem);
   }
 
   .ficha__dato {
-    --recorrido: 2.25rem;
-    --inercia: 0.75rem;
     justify-self: center;
     width: min(100% - 2.5rem, 25.625rem);
     min-height: 0;
@@ -1571,6 +1628,100 @@ body:has(.carga:not([hidden])) {
   .relacionados__lista {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Sello «CASO CERRADO». El número se escribe en el hueco que deja la imagen */
+.sello {
+  container-type: inline-size;
+  position: relative;
+  justify-self: center;
+  width: clamp(13rem, 23vw, 20rem);
+  margin-block: 3rem -0.5rem; /* el giro sobresale por arriba y por abajo */
+  rotate: -11deg;
+  color: var(--oliva);
+
+  img {
+    width: 100%;
+  }
+}
+
+/* Guarda su sitio hasta que cae, para que el título no salte */
+.sello--espera {
+  visibility: hidden;
+}
+
+.sello__numero {
+  position: absolute;
+  top: 79.2%;
+  left: 75.3%;
+  font-family: var(--mono);
+  font-size: 5.6cqw;
+  -webkit-text-stroke: 0.035em; /* iguala el grosor del trazo del sello */
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+/* Popup con la tarjeta para compartir */
+.compartir {
+  --alto-tarjeta: min(100dvh - 11.5rem, (100vw - var(--lateral) * 2) * 16 / 9);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 4.5rem var(--lateral) 1.5rem;
+  border: 0;
+  background: var(--amarillo);
+  color: var(--negro);
+
+  &[open] {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .boton {
+    width: 100%;
+  }
+}
+
+.compartir__tarjeta {
+  width: auto;
+  height: var(--alto-tarjeta);
+  aspect-ratio: 9 / 16;
+  background: #fff;
+  box-shadow: 0.1875rem 0.25rem 0.25rem rgb(0 0 0 / 0.25);
+}
+
+.compartir__cerrar {
+  position: absolute;
+  top: 1rem;
+  right: var(--lateral);
+  display: grid;
+  place-items: center end;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Móvil en horizontal: el botón, al lado de la tarjeta */
+@media (height < 30rem) and (orientation: landscape) {
+  .compartir {
+    --alto-tarjeta: calc(100dvh - 2rem);
+    padding-block: 1rem;
+
+    &[open] {
+      grid-template-columns: auto auto;
+      align-items: center;
+    }
+  }
+}
+
+html:has(.compartir[open]) {
+  overflow: hidden;
 }
 
 .confeti {
@@ -1677,8 +1828,12 @@ body:has(.carga:not([hidden])) {
   width: var(--ancho);
 }
 
-/* En móvil horizontal no cabe más grande sin chocar con el menú */
+/* En móvil horizontal no caben más grandes sin chocar con el menú o las casillas */
 @media (height < 30rem) {
+  .inspector {
+    width: 5.5rem;
+  }
+
   .about__caracol {
     --ancho: 7rem;
   }
@@ -1714,7 +1869,7 @@ body:has(.carga:not([hidden])) {
     top: 101%;
     width: 17.85rem;
     padding: 1.875rem;
-    translate: -50% -50%;
+    translate: -50% calc(-50% + var(--parallax));
     font-size: 1.5rem;
     line-height: 1.3;
     display: grid;
@@ -1766,6 +1921,7 @@ body:has(.carga:not([hidden])) {
 
 .about__archie {
   --giro: 6.5deg;
+  translate: 0 var(--parallax);
   justify-self: start;
   display: grid;
   align-content: center;

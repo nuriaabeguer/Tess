@@ -163,12 +163,12 @@ function iniciarEmpuje(contenedor) {
   });
 }
 
-// Con el scroll, los objetos del hero van cada uno a su velocidad y los post-its de «Dato de archivo»
+// Con el scroll, los objetos del hero van cada uno a su velocidad y los post-its de los resultados y de About
 // se separan del texto. Además, todos van con retraso: se quedan atrás y luego alcanzan a la página.
 function iniciarParallax() {
   const hero = $('.hero');
-  const postit = $('.ficha__dato');
-  if (!hero && !postit) return;
+  const postits = [...document.querySelectorAll('.ficha__dato, .about .postit')];
+  if (!hero && !postits.length) return;
 
   const objetos = hero && $('.fondo__objetos', hero);
   let alcanzado = scrollY; // sigue al scroll, pero más despacio
@@ -183,14 +183,19 @@ function iniciarParallax() {
       objetos.style.setProperty('--scroll', avance.toFixed(4));
       objetos.style.setProperty('--retraso-scroll', retraso.toFixed(4));
     }
-    if (postit) {
+    // Primero se mide todo y después se pinta, para no recalcular la página en cada post-it
+    const posiciones = postits.map((postit) => {
+      if (!postit.offsetParent) return 0; // no está a la vista
+      // offsetTop no cuenta el propio parallax. El post-it de Miguel Ángel ya está colocado por su centro
+      const mitad = postit.closest('.about__retrato') ? 0 : postit.offsetHeight / 2;
+      const centro = postit.offsetParent.getBoundingClientRect().top + postit.offsetTop + mitad;
       // −1 al entrar por abajo, 0 en el centro de la pantalla y 1 al salir por arriba
-      const { top } = postit.parentElement.getBoundingClientRect();
-      const centro = top + postit.offsetTop - postit.parentElement.offsetTop + postit.offsetHeight / 2;
-      const posicion = 1 - (centro / innerHeight) * 2;
-      postit.style.setProperty('--scroll', Math.min(1, Math.max(-1, posicion)).toFixed(4));
+      return Math.min(1, Math.max(-1, 1 - (centro / innerHeight) * 2));
+    });
+    postits.forEach((postit, i) => {
+      postit.style.setProperty('--scroll', posiciones[i].toFixed(4));
       postit.style.setProperty('--retraso-scroll', retraso.toFixed(4));
-    }
+    });
   };
   const paso = (ahora) => {
     const ritmo = Math.min(2, (ahora - antes) / 16.7);
@@ -407,7 +412,12 @@ function pintarResultado(ficha) {
 
   // Desde la galería o los relacionados se consulta un perfil; desde el test, es el tuyo
   const esTuyo = parametros.get('origen') === 'test';
-  document.title = `${nombreCompleto(perfil)} | Tess`;
+  const [articulo, ...palabras] = perfil.nombre.flat();
+  const objeto = palabras.join(' ');
+  const confirmado = articulo === 'Una' ? 'confirmada' : 'confirmado';
+  document.title = esTuyo
+    ? `${objeto[0].toUpperCase()}${objeto.slice(1)} (${confirmado})`
+    : `${nombreCompleto(perfil)} | Tess`;
 
   $('.ficha__imagen').append(crearObjeto(perfil, 'ficha', { prioritaria: true }));
   pintarReparto($('.ficha h1'), esTuyo ? perfil.titular : perfil.nombre);
@@ -428,8 +438,47 @@ function pintarResultado(ficha) {
 
   $('.relacionados__lista').append(...perfil.relacionados.map((id) => crearTarjeta(buscarPerfil(id))));
   ficha.hidden = false;
-  // Solo al llegar del test: si se recarga la página, no vuelve a caer
-  if (esTuyo && olvidarTestTerminado()) setTimeout(lanzarConfeti, 500);
+  if (!esTuyo) return;
+
+  iniciarCompartir(perfil);
+  // Solo al llegar del test: si se recarga la página, el sello ya está puesto y no hay confeti
+  const recienTerminado = olvidarTestTerminado();
+  ponerSello(recienTerminado);
+}
+
+// El sello cae sobre el título y, con el golpe, salta el confeti
+async function ponerSello(recienTerminado) {
+  const sello = $('.sello');
+  $('.sello__numero', sello).textContent = numeroDeExpediente(recienTerminado);
+  sello.hidden = false;
+  if (recienTerminado) {
+    sello.classList.add('sello--espera');
+    $('img', sello).loading = 'eager';
+    await Promise.all([esperar(700), $('img', sello).decode().catch(() => {})]);
+    sello.classList.remove('sello--espera');
+  }
+  if (!recienTerminado || sinMovimiento.matches) return;
+
+  const golpe = [
+    { opacity: 0, scale: 2.6 },
+    { opacity: 1, scale: 0.94, offset: 0.75 },
+    { opacity: 1, scale: 1 },
+  ];
+  await sello.animate(golpe, { duration: 420, easing: 'ease-in' }).finished;
+  lanzarConfeti();
+}
+
+// Cada test terminado tiene su número, que se mantiene al recargar
+function numeroDeExpediente(nuevo) {
+  const numero = String(Math.floor(azar(1, 1000))).padStart(3, '0');
+  try {
+    const guardado = sessionStorage.getItem('tess-expediente');
+    if (guardado && !nuevo) return guardado;
+    sessionStorage.setItem('tess-expediente', numero);
+  } catch {
+    // Sin almacenamiento, el número cambia al recargar
+  }
+  return numero;
 }
 
 // Con el resultado en pantalla, el siguiente test empieza de cero. Uno a medias no se toca.

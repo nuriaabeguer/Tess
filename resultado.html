@@ -6,11 +6,14 @@
   <title>Resultado | Tess</title>
   <meta name="description" content="Tu perfil, con su dato de archivo y tu mayor talento.">
   <meta name="theme-color" content="#FDFBF9">
+  <link rel="icon" href="media/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="media/favicon.png">
   <link rel="preload" href="fonts/overused-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/index.css">
   <script src="js/perfiles.js" defer></script>
   <script src="js/confeti.js" defer></script>
+  <script src="js/compartir.js" defer></script>
   <script src="js/index.js" defer></script>
 </head>
 <body>
@@ -27,6 +30,10 @@
       <div class="ficha__portada">
         <div class="ficha__imagen"></div>
         <div class="ficha__datos">
+          <p class="sello" hidden>
+            <img src="media/sello.png" width="867" height="433" loading="lazy" alt="Caso cerrado. Expediente número">
+            <span class="sello__numero"></span>
+          </p>
           <h1 class="reparto"></h1>
           <ul class="ficha__adjetivos"></ul>
           <p class="ficha__frase"></p>
@@ -91,6 +98,12 @@
       </form>
     </section>
   </main>
+
+  <dialog class="compartir" aria-label="Compartir resultado">
+    <button class="compartir__cerrar" type="button" aria-label="Cerrar">X</button>
+    <canvas class="compartir__tarjeta" width="1080" height="1920" role="img"></canvas>
+    <button class="boton" type="button" hidden></button>
+  </dialog>
 
   <footer class="footer">
     <div class="footer__contenido">

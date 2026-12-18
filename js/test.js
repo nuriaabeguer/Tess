@@ -1,5 +1,6 @@
 // TEST DE TESS
-// 1. Cálculo  2. Progreso guardado  3. Objetos del fondo  4. Preguntas  5. Comentarios y resultado  6. Inicio
+// 1. Cálculo  2. Progreso guardado  3. Objetos del fondo  4. Preguntas  5. Comentarios y resultado
+// 6. Detalles  7. Inicio
 
 const PREGUNTAS_POR_BLOQUE = 5;
 const VALORES = [3, 2, 1, 0, -1, -2, -3];
@@ -9,6 +10,7 @@ const PAREJAS = ['EI', 'SN', 'TF', 'JP'];
 const PAUSA_RESPUESTA = 350; // para que se vea la casilla marcada
 const PAUSA_OBJETOS = 900; // los objetos empiezan a moverse antes de la siguiente pregunta
 const DURACION_VIAJE = 1500;
+const PACIENCIA_INSPECTOR = 6000;
 
 // 1. Cálculo
 // ----------------------------------------------------------------------------
@@ -36,17 +38,19 @@ function calcularCodigo(respuestas) {
 // ----------------------------------------------------------------------------
 
 // «comentados» son los bloques cuyo comentario ya se ha visto entero
+// e «inspecciones», las veces que ha pasado el caracol
 function leerProgreso() {
-  const vacio = { respuestas: [], comentados: 0 };
+  const vacio = { respuestas: [], comentados: 0, inspecciones: 0 };
   try {
-    const { respuestas, comentados } = JSON.parse(localStorage.getItem(CLAVE_TEST));
+    const { respuestas, comentados, inspecciones } = JSON.parse(localStorage.getItem(CLAVE_TEST));
     const valido =
       respuestas.length <= PREGUNTAS.length &&
       respuestas.every((valor) => VALORES.includes(valor)) &&
       Number.isInteger(comentados) &&
       comentados >= 0 &&
       comentados <= Math.floor(respuestas.length / PREGUNTAS_POR_BLOQUE);
-    return valido ? { respuestas, comentados } : vacio;
+    if (!valido) return vacio;
+    return { respuestas, comentados, inspecciones: Number(inspecciones) || 0 };
   } catch {
     return vacio;
   }
@@ -73,6 +77,7 @@ const SITIOS = {
   2: [[[18, 26], [28, 16]], [[80, 74], [72, 83]]],
 };
 
+const NINGUNO = '-'; // no es letra de ningún perfil: salen todos los objetos
 const sigueEnJuego = (objeto, codigo) =>
   [...codigo].every((letra) => objeto.dataset.codigo.includes(letra));
 
@@ -109,7 +114,7 @@ function descartarObjetos(codigo, { animado = true } = {}) {
   fondo.classList.toggle('fondo__objetos--viaje', animado);
   objetos.forEach((objeto) => objeto.style.setProperty('--retraso', `${Math.round(azar(0, 300))}ms`));
 
-  const sitios = repartirSitios(quedan);
+  const sitios = quedan.length ? repartirSitios(quedan) : [];
   quedan.forEach((objeto, i) => {
     const [horizontal, vertical] = sitios[i].map(([x, y]) => [x + azar(-3, 3), y + azar(-3, 3)]);
     mover(objeto, horizontal, vertical);
@@ -151,6 +156,7 @@ function mostrarPregunta({ conFoco = true } = {}) {
   borrarTexto();
   formulario.hidden = false;
   ocupado = false;
+  esperarAlInspector();
   // El foco vuelve a la primera casilla para seguir con el teclado y que se lea la pregunta nueva
   if (conFoco && focoLibre) {
     document.activeElement.blur();
@@ -161,6 +167,7 @@ function mostrarPregunta({ conFoco = true } = {}) {
 async function responder(valor) {
   if (ocupado) return;
   ocupado = true;
+  clearTimeout(esperaInspector);
   progreso.respuestas.push(valor);
   guardarProgreso();
   await esperar(PAUSA_RESPUESTA);
@@ -219,6 +226,21 @@ async function escribir(texto) {
   }
 }
 
+// Borra lo escrito de una pasada rápida, dure lo que dure el texto
+async function borrarEscrito() {
+  const escrito = $('span', comentario);
+  if (!escrito) return;
+  const texto = escrito.textContent;
+  const pendiente = $('.test__por-escribir', comentario);
+  const tramo = Math.ceil(texto.length / 40);
+  for (let quedan = texto.length - tramo; quedan > -tramo; quedan -= tramo) {
+    escrito.textContent = texto.slice(0, Math.max(0, quedan));
+    pendiente.textContent = texto.slice(Math.max(0, quedan));
+    await esperar(16);
+  }
+  await esperar(350);
+}
+
 async function mostrarTexto(texto) {
   formulario.hidden = true;
   aviso.textContent = texto; // el lector de pantalla lo recibe entero, no letra a letra
@@ -258,16 +280,85 @@ async function continuar(opciones) {
   else terminar(codigo);
 }
 
+// Del último comentario a la pantalla amarilla: se borra el texto, se van los objetos que quedaban
+// y el amarillo sube desde abajo, como una carpeta que se cierra sobre el caso
+async function cerrarCarpeta() {
+  formulario.hidden = true;
+  if (!sinMovimiento.matches) {
+    await borrarEscrito();
+    borrarTexto();
+    descartarObjetos(NINGUNO);
+    await esperar(700);
+    const carpeta = crear('div', 'carpeta');
+    $('.fondo').after(carpeta); // tapa los objetos, pero no el header, el texto ni el pie
+    await carpeta.animate(
+      { translate: ['0 calc(100% + 5rem)', '0 0'] },
+      { duration: 1100, easing: 'cubic-bezier(0.65, 0, 0.2, 1)', fill: 'both' },
+    ).finished;
+    document.body.classList.add('pagina-test--amarilla');
+    carpeta.remove();
+    await esperar(400);
+  }
+  document.body.classList.add('pagina-test--amarilla');
+}
+
 async function terminar(codigo) {
   const perfil = PERFILES.find((candidato) => candidato.codigo === codigo);
   // Se adelanta la descarga de la imagen mientras se lee la pantalla amarilla
   new Image().src = `media/${perfil.id}.webp`;
-  document.body.classList.add('pagina-test--amarilla');
+  await cerrarCarpeta();
   await mostrarTexto(ANTES_DEL_RESULTADO);
   location.replace(`resultado.html?perfil=${perfil.id}&origen=test`);
 }
 
-// 6. Inicio
+// 6. Detalles
+// ----------------------------------------------------------------------------
+
+// Caracol inspector: si se tarda en responder, cruza la pantalla, se para, mira y se va.
+// Sale dos veces por test como mucho: la primera hacia la derecha y la segunda, de vuelta.
+async function pasarInspector() {
+  if (inspeccionando || document.hidden || sinMovimiento.matches) return;
+  inspeccionando = true;
+  progreso.inspecciones += 1;
+  guardarProgreso();
+
+  const deVuelta = progreso.inspecciones === 2;
+  const sentido = deVuelta ? 'izquierda' : 'derecha';
+  const [inicio, final] = deVuelta ? ['100vw', '-100%'] : ['-100%', '100vw'];
+  const centro = 'calc(50vw - 50%)';
+  const caracol = crear('img', 'inspector');
+  caracol.alt = '';
+  caracol.src = `media/caracol-${sentido}.webp`;
+  const mirada = new Image();
+  mirada.src = `media/caracol-mira-${sentido}.webp`;
+  document.body.append(caracol);
+
+  const caminar = (desde, hasta) =>
+    caracol.animate({ translate: [desde, hasta] }, { duration: 7000, fill: 'forwards' }).finished;
+  await caminar(inicio, centro);
+  caracol.src = mirada.src;
+  await esperar(2500);
+  caracol.src = `media/caracol-${sentido}.webp`;
+  await caminar(centro, final);
+  caracol.remove();
+  inspeccionando = false;
+}
+
+function esperarAlInspector() {
+  clearTimeout(esperaInspector);
+  if (progreso.inspecciones < 2) esperaInspector = setTimeout(pasarInspector, PACIENCIA_INSPECTOR);
+}
+
+// Título de la pestaña: reclama al usuario si se va a mitad del test
+function iniciarTitulo() {
+  const titulo = document.title;
+  document.addEventListener('visibilitychange', () => {
+    const aMedias = document.hidden && progreso.respuestas.length > 0;
+    document.title = aMedias ? 'Su caso sigue abierto' : titulo;
+  });
+}
+
+// 7. Inicio
 // ----------------------------------------------------------------------------
 
 const formulario = $('.test__pregunta');
@@ -275,8 +366,11 @@ const comentario = $('.test__comentario');
 const aviso = $('.test__aviso');
 const progreso = leerProgreso();
 let ocupado = false;
+let esperaInspector;
+let inspeccionando = false;
 
 iniciarRespuestas();
+iniciarTitulo();
 if (progreso.comentados) {
   descartarObjetos(calcularCodigo(progreso.respuestas).slice(0, Math.min(progreso.comentados, 3)), { animado: false });
 }

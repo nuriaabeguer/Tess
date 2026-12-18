@@ -26,9 +26,10 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Diseños y archivos
 
-- [ ] Favicon: caracol con fondo amarillo
-- [ ] Sello de expediente
-- [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
+- [x] Favicon: caracol con fondo amarillo
+- [x] Sello de expediente
+- [x] Tarjeta para compartir (1080 × 1920 px)
+- [ ] Revisar el popup de la tarjeta: no está en Figma
 - [ ] Audio del confeti, con licencia de uso libre
 - [ ] Actualizar en Figma las preguntas (lista en el README), las 7 casillas y el contador «1 / 20»
 - [ ] Cambiar en Figma el botón de los dos formularios a «Enviar»
@@ -148,6 +149,23 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El maniquí saluda con una sola imagen, usada dos veces: el cuerpo sin antebrazo y el antebrazo recortado, que gira sobre el codo. El saludo siempre termina, aunque el ratón se vaya a mitad.
 - El maniquí saluda con el hover y también al aparecer con el scroll, en todas las pantallas. Sin ratón, el extintor sale cuando el retrato llega al centro de la pantalla.
 - El caracol recorre un 5,5 % del título por segundo, así tarda lo mismo en móvil que en una pantalla grande. No sale del título. Nuria lo ve pequeño en móvil y tablet, así que se amplía ahí sin quitarle recorrido.
+
+### 18 de diciembre de 2026: detalles del test
+
+- El post-it de las prisas dice los segundos reales, en letra. En móvil es más bajo y ancho para no tapar el comentario. Nuria lo prueba, no le convence y se elimina.
+- El caracol inspector pasa por detrás de la pregunta y no bloquea las casillas. Con movimiento reducido no sale. Nuria pide que salga antes (de 12 a 6 segundos), solo dos veces por test y la segunda en dirección contraria.
+- Nuria echa en falta el parallax en los post-its de About: se añade a los dos. El de Miguel Ángel se mueve menos, porque tiene texto justo debajo.
+- El título de la pestaña concuerda con el objeto: «Pato de goma (confirmado)», «Piña (confirmada)».
+
+### 18 de diciembre de 2026: sello, tarjeta para compartir y favicon
+
+- Nuria diseña en Figma el sello, el favicon y la plantilla de la tarjeta, y pide confeti también en la tarjeta.
+- El sello se exporta como PNG, porque en SVG pesaba 8,8 MB por el trazo de pincel. El hueco del número se deja vacío y se rellena por código.
+- El sello se prueba primero sobre la imagen del objeto. A Nuria no le convence ahí y pasa a estar justo encima del título, más pequeño. En móvil queda entre la imagen y el título, sin pisar ninguno.
+- Una sola plantilla sirve para los 16 perfiles. «Un mono con platillos» es el único nombre que no cabe en una línea y va en dos.
+- El confeti de la tarjeta no pisa ni los textos ni el objeto.
+- El popup no está en Figma. Se monta con piezas que ya existen: el amarillo, la X de la pantalla de carga y el botón de la web. Pendiente de que Nuria lo revise.
+- A Nuria no le convence el corte seco entre el último comentario y la pantalla amarilla. De tres propuestas (el caracol trae el amarillo, la carpeta amarilla o un fundido) elige la carpeta.
 
 ## Uso de los agentes
 

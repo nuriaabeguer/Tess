@@ -6,7 +6,7 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** fases 1 (la base) y 2 (el test) hechas. En la 3 (animaciones y detalles) están listos la pantalla de carga, los objetos del fondo, la máquina de escribir, el confeti (sin sonido), el maniquí, Miguel Ángel y el caracol de About.
+> **Estado:** fases 1 (la base) y 2 (el test) hechas. En la 3 (animaciones y detalles) están listos la pantalla de carga, los objetos del fondo, la máquina de escribir, el confeti (sin sonido), el maniquí, Miguel Ángel, el caracol de About, el caracol inspector, el título de la pestaña, el sello, la tarjeta para compartir y el favicon. Falta el sonido.
 
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
@@ -34,6 +34,7 @@ Tess/
 │   ├── index.js       Comportamiento de todas las páginas
 │   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
 │   ├── confeti.js     Confeti del resultado
+│   ├── compartir.js   Tarjeta para compartir y su popup
 │   ├── personajes.js  Maniquí, Miguel Ángel y caracol de About
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
@@ -68,7 +69,7 @@ El footer, con el formulario de recomendaciones, aparece en todas las páginas e
 1. El usuario responde 5 preguntas de un bloque. Al pulsar una casilla, avanza a la siguiente. No hay botón de volver. Con el teclado, las flechas recorren las casillas y se confirma con Intro o Espacio.
 2. Al terminar el bloque se decide una letra, aparece el comentario de esa letra y, al terminar, se descartan objetos del fondo.
 3. Se repite con los cuatro bloques.
-4. Aparece la pantalla amarilla previa al resultado.
+4. Se borra el último comentario, salen los dos objetos que quedaban y el amarillo sube desde abajo, como una carpeta que se cierra sobre el caso. Sobre él se escribe el mensaje previo al resultado.
 5. Se muestra el perfil formado por las cuatro letras.
 
 Los comentarios y la pantalla amarilla pasan solos, sin clics, con tiempo para leerlos con calma.
@@ -180,7 +181,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 - **Galería en móvil:** dos columnas, sin los huecos vacíos del diseño de escritorio.
 - **Pantallas muy grandes:** los fondos ocupan todo el ancho y el contenido tiene un ancho máximo.
 - **Favicon:** el caracol sobre fondo amarillo.
-- **Compartir resultado:** abre un popup con una tarjeta vertical para compartir, al estilo del Wrapped de Spotify, con el objeto y la frase «Tras un riguroso análisis, se confirma que soy un pato de goma» (cambia según el perfil). En móvil se comparte como imagen; en ordenador se descarga.
+- **Compartir resultado:** abre un popup con una tarjeta vertical para compartir, al estilo del Wrapped de Spotify, con el objeto y la frase «Tras un riguroso análisis, se confirma que soy un pato de goma» (cambia según el perfil). En móvil se comparte como imagen; en ordenador se descarga. La tarjeta se dibuja en un `canvas` de 1080 × 1920 px a partir de una sola plantilla de Figma, con confeti que cae al abrirla y que también sale en la imagen. Para descargarla, la web tiene que estar publicada o en un servidor local: si se abre el HTML directamente, el navegador no lo permite y el botón no aparece.
 - **Hover de las tarjetas de perfil:** en reposo se ve el objeto a color. Al pasar el ratón se activa el filtro amarillo y aparecen el número («Personalidad Nº 01») y el nombre («Un cono de tráfico»). Funciona igual en «Todos los resultados» y en «Resultados relacionados». Cada tarjeta enlaza a la página de su perfil. En móvil no hay hover: se ve la imagen a color y al tocarla se abre el perfil.
 
 ## Detalles con personalidad
@@ -189,10 +190,9 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 
 - **Reclamación desestimada:** al enviar la hoja de reclamaciones, la respuesta es casi inmediata: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
-- **Post-it de las prisas:** si se responde un bloque demasiado rápido, aparece un post-it como los del resto de la web («Has contestado en cuatro segundos. Lo haremos constar.»). No bloquea el test y se va solo. Máximo una vez por test.
-- **Caracol inspector:** si el usuario tarda unos 12 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Se puede responder mientras tanto.
+- **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Se puede responder mientras tanto.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
-- **Sello de expediente:** al salir el resultado cae un sello de «CASO CERRADO» con un número de expediente. Después salta el confeti.
+- **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con un número de expediente al azar. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
 
 ## Animaciones
 
@@ -201,7 +201,7 @@ Todas en CSS y JavaScript vanilla.
 - **Pantalla de carga:** el caracol avanza hacia la derecha sobre el número mientras sube el porcentaje. Al llegar al 100 % mira al usuario. Sigue la carga real, con una duración mínima de unos 2 segundos. Solo sale al entrar en la web.
 - **Objetos flotantes:** suben y bajan en bucle de forma sutil, cada uno a su ritmo. En el hero de inicio y en las preguntas del test. Durante los comentarios se frenan poco a poco y se quedan quietos.
 - **Empuje del ratón:** al pasar cerca, el ratón aparta un poco los objetos, que vuelven a su sitio. En Inicio y en el test; no en pantallas táctiles ni durante los comentarios.
-- **Parallax:** con el scroll, los objetos de Inicio se mueven cada uno a su velocidad y con retraso: se quedan atrás y luego alcanzan a la página. Los post-its de «Dato de archivo» de los resultados hacen lo mismo respecto al texto.
+- **Parallax:** con el scroll, los objetos de Inicio se mueven cada uno a su velocidad y con retraso: se quedan atrás y luego alcanzan a la página. Los post-its de los resultados («Dato de archivo») y de About hacen lo mismo respecto al texto.
 - **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
 - **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
 - **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
