@@ -1,0 +1,22 @@
+# Saltos de línea iguales en todos los sistemas
+* text=auto eol=lf
+
+# Código y documentación
+*.html text
+*.css  text
+*.js   text
+*.md   text
+*.svg  text
+
+# Archivos binarios
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.mp3   binary
+*.mp4   binary

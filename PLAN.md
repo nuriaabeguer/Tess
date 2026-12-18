@@ -1,0 +1,99 @@
+# PLAN: historial de Tess
+
+Historial completo del proyecto: qué se decidió, por qué, qué se hizo y qué falta. Se actualiza al cerrar cada avance.
+
+Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta cómo se ha llegado hasta ahí.
+
+**Entrega:** 22 de diciembre de 2026.
+
+## Fases
+
+- [x] **0. Definición:** contexto, revisión de Figma, lógica del test y comportamientos
+- [ ] **1. Base:** todas las páginas fieles a Figma y responsive
+- [ ] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
+- [ ] **3. Animaciones y detalles:** página por página, empezando por el caracol
+- [ ] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
+
+## Pendiente
+
+### Para empezar
+
+- [ ] Crear y vincular el repositorio de GitHub (propio, separado de otros proyectos)
+- [ ] Archivo de Overused Grotesk dentro de la carpeta `Tess`
+- [ ] Enlace de la web de Archie (también marca el estilo de botones, casillas y errores)
+- [ ] Confirmar con el profesor si se permiten librerías (por ahora, no se usan)
+
+### Diseños y archivos
+
+- [ ] Favicon: caracol con fondo amarillo
+- [ ] Sello de expediente
+- [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
+- [ ] Audio del confeti, con licencia de uso libre
+- [ ] Actualizar en Figma los textos de las preguntas 2, 4 y 14
+- [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
+
+### Por decidir
+
+- [ ] Colores del confeti
+- [ ] Enlace de Instagram (de momento, `#`)
+
+### Por comprobar
+
+- [ ] Recorte del brazo del maniquí (si no funciona, hacen falta dos imágenes)
+
+### Documentación
+
+- [ ] Confirmar con qué herramienta se generaron las imágenes
+- [ ] Anotar los cambios hechos a mano
+- [ ] Escribir la comparación con el proyecto manual (Archie)
+
+## Historial
+
+### 15 de diciembre de 2026: contexto y definición
+
+**Punto de partida**
+- El diseño de Figma ya estaba hecho antes de empezar con la IA.
+- La IA recibió un documento con la idea, la estructura, el funcionamiento del test, los 16 perfiles, el tono y las normas de trabajo.
+- Primera norma: HTML, CSS y JavaScript vanilla, sin librerías.
+
+**Revisión de Figma**
+- La IA leyó el archivo completo, sin editarlo, antes de proponer nada.
+- El filtro amarillo resultó ser una capa `#FCF496` en modo *Lighten* sobre imágenes en blanco y negro.
+- Se detectaron varias erratas, un resultado relacionado repetido en la piña y una diferencia entre el documento (5 respuestas) y el diseño (6 casillas).
+
+**Lógica del test**
+- Se mantienen las 6 casillas de Figma, con valores +5, +3, +1, −1, −3 y −5. Motivo: con 5 preguntas por bloque no puede haber empates.
+- Se asigna a cada pregunta la letra a la que suma.
+- El descarte de objetos depende de las respuestas: 16 → 8 → 4 → 2. Sustituye a las cantidades de Figma (16, 12, 8 y 4) para que el fondo sea coherente con el resultado.
+- Los comentarios aparecen solo al terminar cada bloque, según la letra ganadora.
+
+**Comportamientos y animaciones**
+- Se definen la carga, los objetos flotantes, el maniquí, el caracol, Miguel Ángel, la máquina de escribir y el confeti con sonido.
+- Los objetos se paran durante los comentarios, para que parezca que Tess está pensando.
+- Se decide el tono de los detalles: Tess nunca se ríe. De las ideas propuestas por la IA se aceptan la reclamación desestimada, la tarjeta para compartir, el porcentaje que duda, el título de la pestaña, el post-it de las prisas, el caracol inspector y el sello. Se queda fuera la de los objetos que reaccionan al clic.
+
+**Documentación**
+- Se crea el README.
+- Norma nueva: trabajar solo dentro de la carpeta `Tess`.
+
+### 16 de diciembre de 2026: cierre de dudas
+
+- Se cambian las preguntas 2, 4 y 14. Motivo: el bloque 1 sumaba siempre a E y el bloque 3 casi siempre a T, así que quien responde «Mucho» a todo quedaba muy inclinado.
+- Se comprueban las 7.776 combinaciones de respuestas de cada bloque: no hay empates y cada letra gana la mitad de las veces.
+- El perfil abierto desde la galería o los relacionados tiene su propia versión: sin «¡Eres...!», sin reclamaciones, sin sello ni confeti.
+
+### 18 de diciembre de 2026: rúbrica y documentación
+
+- Llega la rúbrica: Git, plan, agentes, skills y README, 1 punto cada uno.
+- La entrega pasa del 23 al 22 de diciembre.
+- Se confirma que el proyecto manual con el que hay que comparar es Archie.
+- Norma nueva: Tess tendrá su propio repositorio y no se sube a ningún otro.
+- Se crean `PLAN.md`, los agentes, las skills, `.gitignore` y `.gitattributes`. Las fases y los pendientes pasan del README a este archivo.
+
+## Uso de los agentes
+
+Se anota cada vez que un agente trabaja en el proyecto.
+
+| Fecha | Agente | Tarea | Resultado |
+|---|---|---|---|
+| | | Todavía no se ha usado ninguno | |

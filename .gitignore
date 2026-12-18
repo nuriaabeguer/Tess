@@ -1,0 +1,21 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# Datos privados
+.env
+.env.*
+
+# Temporales
+*.log
+*.tmp
+node_modules/

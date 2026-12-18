@@ -1,0 +1,252 @@
+# TESS
+
+**Un test de personalidad un poco diferente.**
+
+Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 preguntas, te asigna uno de los 16 perfiles posibles, y cada perfil es un objeto cotidiano: desde un cono de tráfico hasta un pollo de goma.
+
+El tono es irónico y absurdo, con curiosidades y una estética de archivo.
+
+> **Estado:** en preparación. Fase 1 pendiente de empezar.
+
+## Tecnología
+
+- HTML, CSS y JavaScript vanilla.
+- Sin librerías ni frameworks.
+- Responsive: de móviles a pantallas grandes.
+
+## Estructura
+
+Obligatorio: `index.html`, `css/index.css` y `js/index.js`. El resto es la propuesta inicial y puede cambiar.
+
+```
+Tess/
+├── index.html         Inicio
+├── test.html          Test
+├── resultado.html     Plantilla común de los 16 perfiles
+├── resultados.html    Todos los resultados
+├── about.html         About
+├── css/
+│   └── index.css
+├── js/
+│   └── index.js
+├── fonts/
+├── media/
+└── README.md
+```
+
+## Páginas
+
+| Página | Contenido |
+|---|---|
+| Pantalla de carga | Porcentaje con el caracol. La X permite saltarla |
+| Inicio | Hero con acceso al test, presentación, resultados y proyecto |
+| Test | Una pregunta por pantalla, con un comentario tras cada bloque |
+| Resultado | Una página por perfil (16) |
+| Todos los resultados | Galería con los 16 perfiles |
+| About | Historia del proyecto y relación con Archie |
+
+El footer, con el formulario de recomendaciones, aparece en todas las páginas excepto en la carga y el test, que tienen una versión reducida.
+
+## Cómo funciona el test
+
+### Recorrido
+
+1. El usuario responde 5 preguntas de un bloque. Al pulsar una casilla, avanza a la siguiente. No hay botón de volver.
+2. Al terminar el bloque se decide una letra, aparece el comentario de esa letra y, al terminar, se descartan objetos del fondo.
+3. Se repite con los cuatro bloques.
+4. Aparece la pantalla amarilla previa al resultado.
+5. Se muestra el perfil formado por las cuatro letras.
+
+Los comentarios y la pantalla amarilla pasan solos, sin clics, con tiempo para leerlos con calma.
+
+### Puntuación
+
+Cada pregunta tiene 6 casillas, de «Mucho» (izquierda) a «Nada» (derecha):
+
+| Casilla | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Valor | +5 | +3 | +1 | −1 | −3 | −5 |
+
+- Cada pregunta apunta a una letra. Un valor positivo suma a esa letra; uno negativo, a la contraria.
+- Gana la letra con más puntos del bloque.
+- No puede haber empates: la suma de cinco valores impares nunca es 0.
+- La puntuación no se muestra al usuario. Tampoco hay porcentajes ni compatibilidades.
+
+### Preguntas
+
+| Nº | Pregunta | «Mucho» suma a |
+|---:|---|:---:|
+| | **Bloque 1: energía social (E / I)** | |
+| 1 | ¿Cuánto disfrutas al socializar con gente nueva? | E |
+| 2 | ¿Necesitas estar a solas para recuperar energía? | I |
+| 3 | ¿Disfrutas participando en conversaciones de grupo? | E |
+| 4 | ¿Prefieres un plan tranquilo a una fiesta? | I |
+| 5 | ¿Sueles compartir lo que te ocurre? | E |
+| | **Bloque 2: forma de percibir (S / N)** | |
+| 6 | ¿Te fijas en los pequeños detalles allá donde vas? | S |
+| 7 | ¿Sueles imaginar las diferentes posibilidades? | N |
+| 8 | ¿Recuerdas todos los detalles de una experiencia? | S |
+| 9 | ¿Te interesa entender el porqué de las cosas? | N |
+| 10 | ¿Tiendes a buscar segundas lecturas? | N |
+| | **Bloque 3: forma de decidir (T / F)** | |
+| 11 | ¿Priorizas la lógica en decisiones difíciles? | T |
+| 12 | ¿Te preocupa cómo afectan tus palabras a los demás? | F |
+| 13 | ¿Escuchas todas las versiones antes de juzgar? | T |
+| 14 | ¿Antepones el bienestar de los demás al tuyo? | F |
+| 15 | ¿Prefieres una decisión justa aunque no guste? | T |
+| | **Bloque 4: organización y flexibilidad (J / P)** | |
+| 16 | ¿Prefieres organizar tus planes con antelación? | J |
+| 17 | ¿Procrastinas si no sabes cómo organizar la tarea? | P |
+| 18 | ¿Disfrutas improvisando si no sale como esperabas? | P |
+| 19 | ¿Te relaja terminar las tareas antes de descansar? | J |
+| 20 | ¿Te gusta improvisar sobre la marcha? | P |
+
+### Descarte de objetos en el fondo
+
+El fondo del test muestra los 16 objetos. Al cerrar cada bloque desaparecen los que ya no son posibles según la letra ganadora:
+
+| Preguntas | Objetos visibles |
+|---|---:|
+| 1-5 | 16 |
+| 6-10 | 8 |
+| 11-15 | 4 |
+| 16-20 | 2 |
+
+Los descartados salen de la pantalla y los que quedan se redistribuyen por el fondo. En Figma las cantidades son 16, 12, 8 y 4, pero son orientativas: manda el descarte real.
+
+## Los 16 perfiles
+
+| Analistas | Diplomáticos | Centinelas | Exploradores |
+|---|---|---|---|
+| INTJ: Cono de tráfico | INFJ: Bola de nieve | ISTJ: Caja fuerte | ISTP: Pato de goma |
+| INTP: Huevo duro | INFP: Globo de helio (unicornio) | ISFJ: Salvavidas | ISFP: Gnomo de jardín |
+| ENTJ: Extintor | ENFJ: Megáfono | ESTJ: Llave inglesa | ESTP: Pollo de goma |
+| ENTP: Mono con platillos | ENFP: Matasuegras | ESFJ: Teléfono rojo | ESFP: Piña |
+
+En cada resultado, «Resultados relacionados» muestra los otros tres perfiles de su grupo.
+
+## Diseño
+
+**Figma es la fuente de verdad** para el diseño y los textos (página «Proyecto IA», diseñada a 1440 px).
+
+### Colores
+
+| Color | Hex |
+|---|---|
+| Blanco roto | `#FDFBF9` |
+| Negro | `#1C1C1C` |
+| Amarillo | `#FCF496` |
+| Verde oliva | `#686852` |
+
+### Tipografías
+
+- **IBM Plex Mono** (Google Fonts), guardada dentro del proyecto.
+- **Overused Grotesk** (variable, pesos 200-900).
+
+### Filtro amarillo de las imágenes
+
+Imágenes en blanco y negro con una capa `#FCF496` encima en modo *Lighten* (`mix-blend-mode: lighten`). Los ajustes de exposición, luces y sombras de Figma no tienen equivalente exacto en CSS, así que esas imágenes se exportan ya ajustadas.
+
+Se usa en el hero de inicio, en el fondo del test y en el hover de las tarjetas de perfil.
+
+### Responsive
+
+Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los mismos elementos: se apilan columnas y se ajustan medidas, sin añadir nada.
+
+## Comportamientos acordados
+
+- **Formularios:** validan los campos y simulan el envío. No mandan datos a ningún sitio. Al enviar una recomendación: «Recomendación archivada. Quizá la leamos.»
+- **Campo «Fuente»:** pide una URL o algo que fundamente lo que se escribe. Es opcional y responde con alguna broma según lo que se ponga o si se deja vacío.
+- **Progreso del test:** se guarda en el navegador. Si se recarga la página o falla la conexión, continúa donde estaba.
+- **Perfil abierto desde la galería o desde los relacionados:** usa la misma página, pero el título es «Un cono de tráfico» en lugar de «¡Eres un cono de tráfico!», el botón es «Hacer test» en lugar de «Compartir resultado» y no aparecen la hoja de reclamaciones, el sello, el confeti ni el sonido.
+- **Estados de botones, casillas y errores:** mismo estilo que la web de Archie (pendiente de recibir el enlace).
+- **Galería en móvil:** dos columnas, sin los huecos vacíos del diseño de escritorio.
+- **Pantallas muy grandes:** los fondos ocupan todo el ancho y el contenido tiene un ancho máximo.
+- **Favicon:** el caracol sobre fondo amarillo.
+- **Compartir resultado:** abre un popup con una tarjeta vertical para compartir, al estilo del Wrapped de Spotify, con el objeto y la frase «Tras un riguroso análisis, se confirma que soy un pato de goma» (cambia según el perfil). En móvil se comparte como imagen; en ordenador se descarga.
+- **Hover de las tarjetas de perfil:** en reposo se ve el objeto a color. Al pasar el ratón se activa el filtro amarillo y aparecen el número («Personalidad Nº 01») y el nombre («Un cono de tráfico»). Funciona igual en «Todos los resultados» y en «Resultados relacionados». Cada tarjeta enlaza a la página de su perfil. En móvil no hay hover: se ve la imagen a color y al tocarla se abre el perfil.
+
+## Detalles con personalidad
+
+Tess nunca se ríe: se comporta como una institución muy seria que ha concluido que eres un pato de goma. Los textos son provisionales.
+
+- **Reclamación desestimada:** al enviar la hoja de reclamaciones, la respuesta es casi inmediata: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
+- **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
+- **Post-it de las prisas:** si se responde un bloque demasiado rápido, aparece un post-it como los del resto de la web («Has contestado en cuatro segundos. Lo haremos constar.»). No bloquea el test y se va solo. Máximo una vez por test.
+- **Caracol inspector:** si el usuario tarda unos 12 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Se puede responder mientras tanto.
+- **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
+- **Sello de expediente:** al salir el resultado cae un sello de «CASO CERRADO» con un número de expediente. Después salta el confeti.
+
+## Animaciones
+
+Todas en CSS y JavaScript vanilla.
+
+- **Pantalla de carga:** el caracol avanza hacia la derecha sobre el número mientras sube el porcentaje. Al llegar al 100 % mira al usuario. Sigue la carga real, con una duración mínima de unos 2 segundos. Solo sale al entrar en la web.
+- **Objetos flotantes:** suben y bajan en bucle de forma sutil, cada uno a su ritmo. En el hero de inicio y en las preguntas del test. Durante los comentarios se frenan poco a poco y se quedan quietos.
+- **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
+- **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
+- **Confeti:** cae una vez al llegar al resultado tras hacer el test. No sale al abrir un perfil desde la galería. Parte de los colores de Tess; quizá se añada alguno.
+- **Sonido del confeti:** un matasuegras (o similar) que suena una vez junto con el confeti, corto (menos de 3 segundos) y a volumen moderado. Si el navegador bloquea el audio, el confeti sale igual, sin sonido.
+- **Maniquí (inicio):** saluda al hacer hover. El post-it «ARCHIE» va pegado a la cabeza. En móvil saluda al aparecer en pantalla.
+- **Miguel Ángel (About):** en reposo solo se ve el retrato. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
+- **Caracol de About:** camina despacio sobre «NO ESTAMOS LOCOS» hacia el lado donde está el ratón, sin salirse del título. Si el ratón se posa sobre él, se para y mira al usuario. En móvil camina hacia donde se toca la pantalla y mira al usuario al tocarlo.
+- **Accesibilidad:** con «reducir movimiento» activado en el dispositivo, las animaciones se suavizan o se quitan.
+
+Imágenes del caracol, en el orden de Figma:
+
+1. Mira al usuario (iba hacia la izquierda)
+2. Camina hacia la izquierda
+3. Camina hacia la derecha
+4. Mira al usuario (iba hacia la derecha)
+
+## Cambios respecto a Figma
+
+- Se corrigen las erratas de los textos.
+- Las preguntas 2, 4 y 14 usan textos nuevos, para que cada bloque tenga 3 preguntas de una letra y 2 de la otra.
+- La pantalla de carga dice «TESS» en lugar de «ARCHI».
+- Los relacionados de la piña incluyen el pollo de goma, no la propia piña.
+
+## Reglas de trabajo
+
+- Trabajar **solo dentro de la carpeta `Tess`**. No leer, copiar ni modificar nada de otras carpetas.
+- No usar librerías.
+- No inventar secciones, componentes, contenido ni funcionalidades.
+- No cambiar la estructura ni la dirección visual del diseño.
+- Si falta un detalle, preguntar antes de decidirlo.
+- El proyecto se entrega con un repositorio de GitHub. Hacer commit, push o pull solo cuando se pida.
+
+## Fases
+
+- [ ] **1. Base:** todas las páginas fieles a Figma y responsive
+- [ ] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
+- [ ] **3. Animaciones:** página por página, empezando por el caracol
+- [ ] **4. Repaso final:** móvil, pantallas grandes y detalles
+
+## Pendiente
+
+Fecha objetivo: **23 de diciembre de 2026**.
+
+### Para empezar
+
+- [ ] Archivo de Overused Grotesk dentro de la carpeta `Tess`
+- [ ] Enlace de la web de Archie (también marca el estilo de botones, casillas y errores)
+- [ ] Crear y vincular el repositorio de GitHub
+- [ ] Rúbrica
+- [ ] Preguntar al profesor: librerías, documentar el uso de la IA, contenido del README y si hay que publicar la web
+
+### Diseños y archivos
+
+- [ ] Favicon: caracol con fondo amarillo
+- [ ] Sello de expediente
+- [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
+- [ ] Audio del confeti, con licencia de uso libre
+- [ ] Actualizar en Figma los textos de las preguntas 2, 4 y 14
+
+### Por decidir
+
+- [ ] Colores del confeti
+- [ ] Enlace de Instagram (de momento, `#`)
+
+### Por comprobar
+
+- [ ] Recorte del brazo del maniquí (si no funciona, hacen falta dos imágenes)
