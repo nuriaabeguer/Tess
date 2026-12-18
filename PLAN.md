@@ -18,9 +18,10 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Para empezar
 
-- [ ] Crear y vincular el repositorio de GitHub (propio, separado de otros proyectos)
-- [ ] Archivo de Overused Grotesk dentro de la carpeta `Tess`
-- [ ] Enlace de la web de Archie (también marca el estilo de botones, casillas y errores)
+- [x] Crear y vincular el repositorio de GitHub (propio, separado de otros proyectos)
+- [x] Archivo de Overused Grotesk dentro de la carpeta `Tess`
+- [x] Enlace de la web de Archie
+- [x] Descargar IBM Plex Mono (Regular, Medium y Bold) de Google Fonts
 - [ ] Confirmar con el profesor si se permiten librerías (por ahora, no se usan)
 
 ### Diseños y archivos
@@ -34,6 +35,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Por decidir
 
+- [ ] Estilo de la casilla marcada y de los errores de formulario (Archie no los tiene)
 - [ ] Colores del confeti
 - [ ] Enlace de Instagram (de momento, `#`)
 
@@ -89,6 +91,9 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Se confirma que el proyecto manual con el que hay que comparar es Archie.
 - Norma nueva: Tess tendrá su propio repositorio y no se sube a ningún otro.
 - Se crean `PLAN.md`, los agentes, las skills, `.gitignore` y `.gitattributes`. Las fases y los pendientes pasan del README a este archivo.
+- Se crea el repositorio de Tess en GitHub y se sube la documentación.
+- Se añaden las tipografías en `.woff2`. El archivo original de Overused Grotesk tenía esa extensión, pero era un TTF sin comprimir: se comprime y pasa de 195 a 101 KB, con el mismo resultado visual.
+- Se revisa la web de Archie para usar los mismos estados de botones, enlaces y campos.
 
 ## Uso de los agentes
 

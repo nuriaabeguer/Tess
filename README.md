@@ -151,8 +151,10 @@ En cada resultado, «Resultados relacionados» muestra los otros tres perfiles d
 
 ### Tipografías
 
-- **IBM Plex Mono** (Google Fonts), guardada dentro del proyecto.
-- **Overused Grotesk** (variable, pesos 200-900).
+- **IBM Plex Mono** (Regular, Medium y Bold), de [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Mono).
+- **Overused Grotesk** (variable, pesos 200-900), de [RandomMaerks](https://github.com/RandomMaerks/Overused-Grotesk).
+
+Las dos están en `fonts/`, en `.woff2` y con su licencia (SIL Open Font License).
 
 ### Filtro amarillo de las imágenes
 
@@ -170,7 +172,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 - **Campo «Fuente»:** pide una URL o algo que fundamente lo que se escribe. Es opcional y responde con alguna broma según lo que se ponga o si se deja vacío.
 - **Progreso del test:** se guarda en el navegador. Si se recarga la página o falla la conexión, continúa donde estaba.
 - **Perfil abierto desde la galería o desde los relacionados:** usa la misma página, pero el título es «Un cono de tráfico» en lugar de «¡Eres un cono de tráfico!», el botón es «Hacer test» en lugar de «Compartir resultado» y no aparecen la hoja de reclamaciones, el sello, el confeti ni el sonido.
-- **Estados de botones, casillas y errores:** mismo estilo que la web de Archie (pendiente de recibir el enlace).
+- **Estados de botones, enlaces y campos:** como en [Archie](https://archie-sigma-bay.vercel.app). Botones y enlaces bajan la opacidad a 0,7 con el hover y a 0,6 al pulsar, con transición suave y contorno visible con el teclado. En los campos, la línea inferior se vuelve amarilla al escribir.
 - **Galería en móvil:** dos columnas, sin los huecos vacíos del diseño de escritorio.
 - **Pantallas muy grandes:** los fondos ocupan todo el ancho y el contenido tiene un ancho máximo.
 - **Favicon:** el caracol sobre fondo amarillo.
@@ -281,7 +283,7 @@ _Pendiente: se anotarán aquí los cambios hechos a mano en el código y los tex
 
 ## Comparación con el proyecto manual
 
-El proyecto manual es **Archie**. _Pendiente: se completará al terminar la web._
+El proyecto manual es [**Archie**](https://archie-sigma-bay.vercel.app). _Pendiente: se completará al terminar la web._
 
 - **Qué ha sido más rápido con IA:**
 - **Qué ha sido más difícil de controlar:**
