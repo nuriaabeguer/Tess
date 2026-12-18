@@ -27,7 +27,7 @@ Figma solo tiene escritorio (1440 px). El resto se adapta con los mismos element
 - [ ] El texto justificado no deja huecos grandes en móvil. Si los deja, se alinea a la izquierda.
 - [ ] El texto corrido no baja de 16 px.
 - [ ] Los campos de formulario tienen 16 px o más, para que iOS no haga zoom.
-- [ ] Los elementos táctiles miden 44 × 44 px como mínimo, incluidas las 6 casillas a 320 px.
+- [ ] Los elementos táctiles miden 44 × 44 px como mínimo, salvo las 7 casillas a 320 px, que se quedan en 40 × 44.
 - [ ] La altura completa usa `svh` o `dvh`, no solo `vh`.
 - [ ] Las preguntas caben en horizontal sin tapar el header ni el pie.
 - [ ] Los objetos del fondo no dificultan la lectura.

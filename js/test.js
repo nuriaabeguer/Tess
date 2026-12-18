@@ -1,0 +1,255 @@
+// TEST DE TESS
+// 1. Cálculo  2. Progreso guardado  3. Objetos del fondo  4. Preguntas  5. Comentarios y resultado  6. Inicio
+
+const PREGUNTAS_POR_BLOQUE = 5;
+const VALORES = [3, 2, 1, 0, -1, -2, -3];
+// Cada bloque decide una letra del código del perfil: la primera o la segunda de su pareja
+const PAREJAS = ['EI', 'SN', 'TF', 'JP'];
+
+const PAUSA_RESPUESTA = 350; // para que se vea la casilla marcada
+const PAUSA_OBJETOS = 900; // los objetos empiezan a moverse antes de la siguiente pregunta
+const DURACION_VIAJE = 1500;
+
+// 1. Cálculo
+// ----------------------------------------------------------------------------
+
+// Un valor positivo suma a la letra de la pregunta y uno negativo, a la contraria.
+// Si el bloque empata, decide la pregunta clave y, si ahí se respondió «No sé», la primera que no lo sea.
+function letraGanadora(bloque, respuestas) {
+  const [primera, segunda] = PAREJAS[bloque];
+  const inicio = bloque * PREGUNTAS_POR_BLOQUE;
+  const preguntas = PREGUNTAS.slice(inicio, inicio + PREGUNTAS_POR_BLOQUE);
+  const puntos = preguntas.map(({ letra }, i) => respuestas[inicio + i] * (letra === primera ? 1 : -1));
+  const suma = puntos.reduce((total, valor) => total + valor, 0);
+  const clave = puntos[preguntas.findIndex((pregunta) => pregunta.clave)];
+  const decision = suma || clave || puntos.find((valor) => valor !== 0);
+  return decision > 0 ? primera : segunda;
+}
+
+// Letras de los bloques ya terminados: «E», «EN», «ENF»…
+function calcularCodigo(respuestas) {
+  const bloques = Math.floor(respuestas.length / PREGUNTAS_POR_BLOQUE);
+  return PAREJAS.slice(0, bloques).map((_, bloque) => letraGanadora(bloque, respuestas)).join('');
+}
+
+// 2. Progreso guardado
+// ----------------------------------------------------------------------------
+
+// «comentados» son los bloques cuyo comentario ya se ha visto entero
+function leerProgreso() {
+  const vacio = { respuestas: [], comentados: 0 };
+  try {
+    const { respuestas, comentados } = JSON.parse(localStorage.getItem(CLAVE_TEST));
+    const valido =
+      respuestas.length <= PREGUNTAS.length &&
+      respuestas.every((valor) => VALORES.includes(valor)) &&
+      Number.isInteger(comentados) &&
+      comentados >= 0 &&
+      comentados <= Math.floor(respuestas.length / PREGUNTAS_POR_BLOQUE);
+    return valido ? { respuestas, comentados } : vacio;
+  } catch {
+    return vacio;
+  }
+}
+
+function guardarProgreso() {
+  try {
+    localStorage.setItem(CLAVE_TEST, JSON.stringify(progreso));
+  } catch {
+    // Sin almacenamiento el test funciona igual, pero no se recuerda
+  }
+}
+
+// 3. Objetos del fondo
+// ----------------------------------------------------------------------------
+
+// Sitios libres según cuántos objetos quedan: [x, y] en horizontal y [x, y] en vertical (% del fondo)
+const SITIOS = {
+  8: [
+    [[10, 18], [18, 10]], [[37, 14], [52, 16]], [[65, 17], [82, 9]], [[89, 25], [83, 32]],
+    [[11, 76], [17, 34]], [[39, 86], [18, 76]], [[64, 80], [50, 90]], [[89, 73], [82, 79]],
+  ],
+  4: [[[14, 22], [24, 13]], [[80, 20], [78, 24]], [[24, 80], [22, 77]], [[84, 76], [76, 87]]],
+  2: [[[18, 26], [28, 16]], [[80, 74], [72, 83]]],
+};
+
+const azar = (minimo, maximo) => minimo + Math.random() * (maximo - minimo);
+const sigueEnJuego = (objeto, codigo) =>
+  [...codigo].every((letra) => objeto.dataset.codigo.includes(letra));
+
+function mover(objeto, [x, y], [vx, vy]) {
+  Object.entries({ x, y, vx, vy }).forEach(([clave, valor]) => objeto.style.setProperty(`--${clave}`, valor));
+}
+
+// Reparte los sitios al azar, pero cada objeto tiene que cambiar de verdad de posición
+function repartirSitios(objetos) {
+  const distancia = (objeto, [[x, y]]) =>
+    Math.hypot(x - objeto.style.getPropertyValue('--x'), y - objeto.style.getPropertyValue('--y'));
+  let mejor = { minima: -1 };
+
+  for (let intento = 0; intento < 40; intento += 1) {
+    const sitios = SITIOS[objetos.length]
+      .map((sitio) => ({ sitio, orden: Math.random() }))
+      .sort((a, b) => a.orden - b.orden)
+      .map(({ sitio }) => sitio);
+    const minima = Math.min(...objetos.map((objeto, i) => distancia(objeto, sitios[i])));
+    if (minima > mejor.minima) mejor = { minima, sitios };
+    if (minima > 25) break;
+  }
+  return mejor.sitios;
+}
+
+// Los descartados salen por el lado más cercano y el resto se redistribuye
+function descartarObjetos(codigo, { animado = true } = {}) {
+  const fondo = $('.fondo__objetos');
+  const objetos = [...fondo.children];
+  const quedan = objetos.filter((objeto) => sigueEnJuego(objeto, codigo));
+  const salen = objetos.filter((objeto) => !quedan.includes(objeto));
+  if (!salen.length) return;
+
+  fondo.classList.toggle('fondo__objetos--viaje', animado);
+  objetos.forEach((objeto) => objeto.style.setProperty('--retraso', `${Math.round(azar(0, 300))}ms`));
+
+  const sitios = repartirSitios(quedan);
+  quedan.forEach((objeto, i) => {
+    const [horizontal, vertical] = sitios[i].map(([x, y]) => [x + azar(-3, 3), y + azar(-3, 3)]);
+    mover(objeto, horizontal, vertical);
+    objeto.style.setProperty('--g', Number(objeto.style.getPropertyValue('--g')) + azar(-9, 9));
+    objeto.style.setProperty('--vg', Number(objeto.style.getPropertyValue('--vg')) + azar(-9, 9));
+  });
+
+  if (!animado) {
+    salen.forEach((objeto) => objeto.remove());
+    return;
+  }
+  salen.forEach((objeto) => {
+    const fuera = (clave) => (objeto.style.getPropertyValue(clave) < 50 ? -50 : 150);
+    const altura = (clave) => Number(objeto.style.getPropertyValue(clave)) + azar(-20, 20);
+    mover(objeto, [fuera('--x'), altura('--y')], [fuera('--vx'), altura('--vy')]);
+  });
+  setTimeout(() => {
+    salen.forEach((objeto) => objeto.remove());
+    fondo.classList.remove('fondo__objetos--viaje');
+  }, DURACION_VIAJE + 400);
+}
+
+// 4. Preguntas
+// ----------------------------------------------------------------------------
+
+function pintarPregunta(indice) {
+  const [primera, ...resto] = PREGUNTAS[indice].titulo;
+  const numero = String(indice + 1).padStart(2, '0');
+  $('.test__contador').textContent = `${indice + 1} / ${PREGUNTAS.length}`;
+  // El número va unido a la primera palabra, como en Figma
+  pintarReparto($('.test__pregunta .reparto'), [[`${numero}. ${primera[0]}`, ...primera.slice(1)], ...resto]);
+}
+
+function mostrarPregunta({ conFoco = true } = {}) {
+  // Si mientras tanto alguien ha ido al menú con el teclado, no se le quita el foco
+  const focoLibre = document.activeElement === document.body || formulario.contains(document.activeElement);
+  formulario.reset();
+  pintarPregunta(progreso.respuestas.length);
+  comentario.textContent = '';
+  formulario.hidden = false;
+  ocupado = false;
+  // El foco vuelve a la primera casilla para seguir con el teclado y que se lea la pregunta nueva
+  if (conFoco && focoLibre) {
+    document.activeElement.blur();
+    formulario.elements.respuesta[0].focus({ preventScroll: true });
+  }
+}
+
+async function responder(valor) {
+  if (ocupado) return;
+  ocupado = true;
+  progreso.respuestas.push(valor);
+  guardarProgreso();
+  await esperar(PAUSA_RESPUESTA);
+  continuar();
+}
+
+// Con el ratón o el dedo, pulsar una casilla responde. Con el teclado, las flechas solo
+// recorren las casillas y se confirma con Intro o Espacio.
+function iniciarRespuestas() {
+  let conFlechas = false;
+
+  formulario.addEventListener('keydown', (evento) => {
+    const casilla = evento.target;
+    if (casilla.name !== 'respuesta') return;
+    conFlechas = evento.key.startsWith('Arrow');
+    if (evento.key !== 'Enter' && evento.key !== ' ') return;
+    evento.preventDefault();
+    if (evento.repeat || ocupado) return;
+    casilla.checked = true;
+    responder(Number(casilla.value));
+  });
+  formulario.addEventListener('pointerdown', () => {
+    conFlechas = false;
+  });
+  formulario.addEventListener('keyup', () => {
+    conFlechas = false;
+  });
+  // Se usa «click» y no «change» para poder pulsar también una casilla ya marcada con las flechas
+  formulario.addEventListener('click', (evento) => {
+    const casilla = evento.target;
+    // Mientras se pasa de pregunta, la casilla marcada no cambia
+    if (ocupado && casilla.closest('.test__casilla')) evento.preventDefault();
+    else if (casilla.name === 'respuesta' && !conFlechas) responder(Number(casilla.value));
+  });
+  formulario.addEventListener('submit', (evento) => evento.preventDefault());
+}
+
+// 5. Comentarios y resultado
+// ----------------------------------------------------------------------------
+
+const esperar = (tiempo) => new Promise((resolver) => setTimeout(resolver, tiempo));
+const tiempoDeLectura = (texto) => 1200 + texto.length * 35;
+
+async function mostrarTexto(texto) {
+  formulario.hidden = true;
+  comentario.textContent = texto;
+  await esperar(tiempoDeLectura(texto));
+}
+
+// Decide qué toca según lo respondido: pregunta, comentario de un bloque o resultado
+async function continuar(opciones) {
+  const { respuestas, comentados } = progreso;
+  const codigo = calcularCodigo(respuestas);
+
+  if (codigo.length > comentados) {
+    await mostrarTexto(COMENTARIOS[codigo.at(-1)]);
+    progreso.comentados = codigo.length;
+    guardarProgreso();
+    if (codigo.length < PAREJAS.length) {
+      comentario.textContent = '';
+      descartarObjetos(codigo);
+      await esperar(PAUSA_OBJETOS);
+    }
+  }
+
+  if (codigo.length < PAREJAS.length) mostrarPregunta(opciones);
+  else terminar(codigo);
+}
+
+async function terminar(codigo) {
+  const perfil = PERFILES.find((candidato) => candidato.codigo === codigo);
+  // Se adelanta la descarga de la imagen mientras se lee la pantalla amarilla
+  new Image().src = `media/${perfil.id}.webp`;
+  document.body.classList.add('pagina-test--amarilla');
+  await mostrarTexto(ANTES_DEL_RESULTADO);
+  location.replace(`resultado.html?perfil=${perfil.id}&origen=test`);
+}
+
+// 6. Inicio
+// ----------------------------------------------------------------------------
+
+const formulario = $('.test__pregunta');
+const comentario = $('.test__comentario');
+const progreso = leerProgreso();
+let ocupado = false;
+
+iniciarRespuestas();
+if (progreso.comentados) {
+  descartarObjetos(calcularCodigo(progreso.respuestas).slice(0, Math.min(progreso.comentados, 3)), { animado: false });
+}
+continuar({ conFoco: false });

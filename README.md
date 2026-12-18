@@ -6,7 +6,7 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** fase 1 (la base) terminada. Las cinco páginas están maquetadas; faltan la lógica del test, los formularios y las animaciones.
+> **Estado:** fases 1 (la base) y 2 (el test) hechas. Faltan las animaciones y los detalles.
 
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
@@ -32,6 +32,7 @@ Tess/
 │   └── index.css
 ├── js/
 │   ├── index.js       Comportamiento de todas las páginas
+│   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
 ├── fonts/
@@ -62,7 +63,7 @@ El footer, con el formulario de recomendaciones, aparece en todas las páginas e
 
 ### Recorrido
 
-1. El usuario responde 5 preguntas de un bloque. Al pulsar una casilla, avanza a la siguiente. No hay botón de volver.
+1. El usuario responde 5 preguntas de un bloque. Al pulsar una casilla, avanza a la siguiente. No hay botón de volver. Con el teclado, las flechas recorren las casillas y se confirma con Intro o Espacio.
 2. Al terminar el bloque se decide una letra, aparece el comentario de esa letra y, al terminar, se descartan objetos del fondo.
 3. Se repite con los cuatro bloques.
 4. Aparece la pantalla amarilla previa al resultado.
@@ -72,15 +73,16 @@ Los comentarios y la pantalla amarilla pasan solos, sin clics, con tiempo para l
 
 ### Puntuación
 
-Cada pregunta tiene 6 casillas, de «Mucho» (izquierda) a «Nada» (derecha):
+Cada pregunta tiene 7 casillas, de «Mucho» (izquierda) a «Nada» (derecha), con un «No sé» en el centro:
 
-| Casilla | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---:|---:|---:|---:|---:|---:|
-| Valor | +5 | +3 | +1 | −1 | −3 | −5 |
+| Casilla | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Valor | +3 | +2 | +1 | 0 | −1 | −2 | −3 |
 
 - Cada pregunta apunta a una letra. Un valor positivo suma a esa letra; uno negativo, a la contraria.
 - Gana la letra con más puntos del bloque.
-- No puede haber empates: la suma de cinco valores impares nunca es 0.
+- Si hay empate, decide la pregunta clave del bloque. Si en esa se ha respondido «No sé», decide la primera que no lo sea. Con «No sé» en todo el bloque, sale I, N, F o P.
+- Encima de cada pregunta se ve por cuál se va: «1 / 20».
 - La puntuación no se muestra al usuario. Tampoco hay porcentajes ni compatibilidades.
 
 ### Preguntas
@@ -89,28 +91,28 @@ Cada pregunta tiene 6 casillas, de «Mucho» (izquierda) a «Nada» (derecha):
 |---:|---|:---:|
 | | **Bloque 1: energía social (E / I)** | |
 | 1 | ¿Cuánto disfrutas al socializar con gente nueva? | E |
-| 2 | ¿Necesitas estar a solas para recuperar energía? | I |
+| 2 | ¿Necesitas estar a solas para recuperar energía? | I (clave) |
 | 3 | ¿Disfrutas participando en conversaciones de grupo? | E |
 | 4 | ¿Prefieres un plan tranquilo a una fiesta? | I |
-| 5 | ¿Sueles compartir lo que te ocurre? | E |
+| 5 | ¿Sueles dar el primer paso para conocer a alguien? | E |
 | | **Bloque 2: forma de percibir (S / N)** | |
-| 6 | ¿Te fijas en los pequeños detalles allá donde vas? | S |
-| 7 | ¿Sueles imaginar las diferentes posibilidades? | N |
-| 8 | ¿Recuerdas todos los detalles de una experiencia? | S |
-| 9 | ¿Te interesa entender el porqué de las cosas? | N |
+| 6 | ¿Confías más en la experiencia que en la intuición? | S |
+| 7 | ¿Te pierdes a menudo imaginando posibilidades? | N |
+| 8 | ¿Te aburren las conversaciones muy teóricas? | S |
+| 9 | ¿Te atraen más las ideas que los hechos? | N (clave) |
 | 10 | ¿Tiendes a buscar segundas lecturas? | N |
 | | **Bloque 3: forma de decidir (T / F)** | |
-| 11 | ¿Priorizas la lógica en decisiones difíciles? | T |
-| 12 | ¿Te preocupa cómo afectan tus palabras a los demás? | F |
-| 13 | ¿Escuchas todas las versiones antes de juzgar? | T |
-| 14 | ¿Antepones el bienestar de los demás al tuyo? | F |
-| 15 | ¿Prefieres una decisión justa aunque no guste? | T |
+| 11 | ¿Te guías más por lo que sientes que por los datos? | F (clave) |
+| 12 | ¿Te afectan mucho las emociones de los demás? | F |
+| 13 | ¿Te incomoda que alguien llore delante de ti? | T |
+| 14 | ¿Te emocionan las historias de desconocidos? | F |
+| 15 | ¿Valoras más la eficacia que el buen ambiente? | T |
 | | **Bloque 4: organización y flexibilidad (J / P)** | |
-| 16 | ¿Prefieres organizar tus planes con antelación? | J |
-| 17 | ¿Procrastinas si no sabes cómo organizar la tarea? | P |
-| 18 | ¿Disfrutas improvisando si no sale como esperabas? | P |
+| 16 | ¿Prefieres organizar tus planes con antelación? | J (clave) |
+| 17 | ¿Dejas las cosas para el último momento? | P |
+| 18 | ¿Te gusta improvisar sobre la marcha? | P |
 | 19 | ¿Te relaja terminar las tareas antes de descansar? | J |
-| 20 | ¿Te gusta improvisar sobre la marcha? | P |
+| 20 | ¿Te agobian los horarios muy cerrados? | P |
 
 ### Descarte de objetos en el fondo
 
@@ -279,6 +281,8 @@ Resumidos, en orden:
 - Propuesta de los «Detalles con personalidad», de los que se eligió una parte.
 - Este README, `PLAN.md`, los agentes y las skills.
 - El HTML, el CSS y el JavaScript de la base, a partir de las medidas de Figma.
+- La lógica del test y de los formularios, siguiendo las reglas acordadas.
+- La redacción de 13 de las 20 preguntas, a partir de las pruebas de Nuria, en las que el resultado no coincidía con su tipo. Se inspiran en los temas que mide 16 Personalidades, con frases propias.
 - La conversión de las imágenes de Figma a WebP y sus versiones para el filtro amarillo.
 
 ### Cambios hechos a mano

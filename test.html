@@ -12,6 +12,7 @@
   <script src="js/perfiles.js" defer></script>
   <script src="js/preguntas.js" defer></script>
   <script src="js/index.js" defer></script>
+  <script src="js/test.js" defer></script>
 </head>
 <body class="pagina-test">
   <header class="header">
@@ -25,43 +26,49 @@
   <div class="fondo" aria-hidden="true"><div class="fondo__objetos"></div></div>
 
   <main class="test">
-    <form class="test__pregunta">
-      <h1 class="reparto">
+    <form class="test__pregunta" hidden>
+      <p class="test__contador">1 / 20</p>
+      <h1 class="reparto" id="test-titulo">
       <span class="reparto__fila"><span>01. ¿Cuánto</span> <span>disfrutas</span> <span>al</span></span>
       <span class="reparto__fila"><span>socializar</span> <span>con gente</span> <span>nueva?</span></span>
       </h1>
-      <div class="test__respuestas" role="radiogroup" aria-label="De mucho a nada">
+      <div class="test__respuestas" role="radiogroup" aria-labelledby="test-titulo" aria-describedby="test-ayuda">
         <span class="test__extremo" aria-hidden="true">Mucho</span>
         <div class="test__casillas">
           <label class="test__casilla">
-            <input type="radio" name="respuesta" value="5">
-            <span class="solo-lectores">Mucho, 1 de 6</span>
+            <input type="radio" name="respuesta" value="3" aria-describedby="test-titulo">
+            <span class="solo-lectores">Mucho, 1 de 7</span>
           </label>
           <label class="test__casilla">
-            <input type="radio" name="respuesta" value="3">
-            <span class="solo-lectores">2 de 6</span>
+            <input type="radio" name="respuesta" value="2">
+            <span class="solo-lectores">2 de 7</span>
           </label>
           <label class="test__casilla">
             <input type="radio" name="respuesta" value="1">
-            <span class="solo-lectores">3 de 6</span>
+            <span class="solo-lectores">3 de 7</span>
+          </label>
+          <label class="test__casilla">
+            <input type="radio" name="respuesta" value="0">
+            <span class="solo-lectores">No sé, 4 de 7</span>
           </label>
           <label class="test__casilla">
             <input type="radio" name="respuesta" value="-1">
-            <span class="solo-lectores">4 de 6</span>
+            <span class="solo-lectores">5 de 7</span>
+          </label>
+          <label class="test__casilla">
+            <input type="radio" name="respuesta" value="-2">
+            <span class="solo-lectores">6 de 7</span>
           </label>
           <label class="test__casilla">
             <input type="radio" name="respuesta" value="-3">
-            <span class="solo-lectores">5 de 6</span>
-          </label>
-          <label class="test__casilla">
-            <input type="radio" name="respuesta" value="-5">
-            <span class="solo-lectores">Nada, 6 de 6</span>
+            <span class="solo-lectores">Nada, 7 de 7</span>
           </label>
         </div>
         <span class="test__extremo" aria-hidden="true">Nada</span>
       </div>
     </form>
-    <p class="test__comentario" role="status" hidden></p>
+    <p class="solo-lectores" id="test-ayuda">De mucho a nada. Con el teclado, elige con las flechas y confirma con Intro.</p>
+    <p class="test__comentario" role="status"></p>
   </main>
 
   <footer class="pie">

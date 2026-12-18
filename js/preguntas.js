@@ -1,34 +1,34 @@
 // Las 20 preguntas, en bloques de 5. Cada fila es una línea del título en escritorio.
-// «letra» es la que suma al responder «Mucho».
+// «letra» es la que suma al responder «Mucho». La pregunta con «clave» decide si el bloque empata.
 
 const PREGUNTAS = [
   // Bloque 1: energía social (E / I)
   { letra: 'E', titulo: [['¿Cuánto', 'disfrutas', 'al'], ['socializar', 'con gente', 'nueva?']] },
-  { letra: 'I', titulo: [['¿Necesitas', 'estar', 'a solas'], ['para', 'recuperar', 'energía?']] },
+  { letra: 'I', clave: true, titulo: [['¿Necesitas', 'estar', 'a solas'], ['para', 'recuperar', 'energía?']] },
   { letra: 'E', titulo: [['¿Disfrutas', 'participando'], ['en', 'conversaciones', 'de grupo?']] },
   { letra: 'I', titulo: [['¿Prefieres', 'un plan'], ['tranquilo', 'a una', 'fiesta?']] },
-  { letra: 'E', titulo: [['¿Sueles', 'compartir'], ['lo que', 'te', 'ocurre?']] },
+  { letra: 'E', titulo: [['¿Sueles', 'dar el', 'primer paso'], ['para', 'conocer', 'a alguien?']] },
 
   // Bloque 2: forma de percibir (S / N)
-  { letra: 'S', titulo: [['¿Te fijas', 'en los', 'pequeños'], ['detalles', 'allá donde', 'vas?']] },
-  { letra: 'N', titulo: [['¿Sueles', 'imaginar', 'las'], ['diferentes', 'posibilidades?']] },
-  { letra: 'S', titulo: [['¿Recuerdas', 'todos los'], ['detalles', 'de una', 'experiencia?']] },
-  { letra: 'N', titulo: [['¿Te interesa', 'entender'], ['el porqué', 'de las', 'cosas?']] },
+  { letra: 'S', titulo: [['¿Confías', 'más en', 'la experiencia'], ['que', 'en la', 'intuición?']] },
+  { letra: 'N', titulo: [['¿Te pierdes', 'a menudo'], ['imaginando', 'posibilidades?']] },
+  { letra: 'S', titulo: [['¿Te aburren', 'las'], ['conversaciones', 'muy', 'teóricas?']] },
+  { letra: 'N', clave: true, titulo: [['¿Te atraen', 'más', 'las ideas'], ['que', 'los', 'hechos?']] },
   { letra: 'N', titulo: [['¿Tiendes', 'a', 'buscar'], ['segundas', 'lecturas?']] },
 
   // Bloque 3: forma de decidir (T / F)
-  { letra: 'T', titulo: [['¿Priorizas', 'la', 'lógica'], ['en', 'decisiones', 'difíciles?']] },
-  { letra: 'F', titulo: [['¿Te preocupa', 'cómo', 'afectan'], ['tus palabras', 'a los', 'demás?']] },
-  { letra: 'T', titulo: [['¿Escuchas', 'todas', 'las'], ['versiones', 'antes', 'de juzgar?']] },
-  { letra: 'F', titulo: [['¿Antepones', 'el', 'bienestar'], ['de los demás', 'al', 'tuyo?']] },
-  { letra: 'T', titulo: [['¿Prefieres', 'una', 'decisión'], ['justa', 'aunque no', 'guste?']] },
+  { letra: 'F', clave: true, titulo: [['¿Te guías', 'más por', 'lo que'], ['sientes', 'que por', 'los datos?']] },
+  { letra: 'F', titulo: [['¿Te afectan', 'mucho'], ['las emociones', 'de los', 'demás?']] },
+  { letra: 'T', titulo: [['¿Te incomoda', 'que'], ['alguien', 'llore', 'delante de ti?']] },
+  { letra: 'F', titulo: [['¿Te emocionan', 'las'], ['historias', 'de', 'desconocidos?']] },
+  { letra: 'T', titulo: [['¿Valoras', 'más', 'la eficacia'], ['que', 'el buen', 'ambiente?']] },
 
   // Bloque 4: organización y flexibilidad (J / P)
-  { letra: 'J', titulo: [['¿Prefieres', 'organizar', 'tus'], ['planes', 'con', 'antelación?']] },
-  { letra: 'P', titulo: [['¿Procrastinas', 'si no', 'sabes'], ['cómo', 'organizar', 'la tarea?']] },
-  { letra: 'P', titulo: [['¿Disfrutas', 'improvisando', 'si'], ['no sale', 'como', 'esperabas?']] },
-  { letra: 'J', titulo: [['¿Te relaja', 'terminar', 'las'], ['tareas', 'antes de', 'descansar?']] },
+  { letra: 'J', clave: true, titulo: [['¿Prefieres', 'organizar', 'tus'], ['planes', 'con', 'antelación?']] },
+  { letra: 'P', titulo: [['¿Dejas', 'las cosas', 'para'], ['el último', 'momento?']] },
   { letra: 'P', titulo: [['¿Te gusta', 'improvisar'], ['sobre', 'la', 'marcha?']] },
+  { letra: 'J', titulo: [['¿Te relaja', 'terminar', 'las'], ['tareas', 'antes de', 'descansar?']] },
+  { letra: 'P', titulo: [['¿Te agobian', 'los'], ['horarios', 'muy', 'cerrados?']] },
 ];
 
 // Aparecen al cerrar cada bloque, según la letra ganadora

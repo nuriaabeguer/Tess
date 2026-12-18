@@ -10,7 +10,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 - [x] **0. Definición:** contexto, revisión de Figma, lógica del test y comportamientos
 - [x] **1. Base:** todas las páginas fieles a Figma y responsive
-- [ ] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
+- [x] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
 - [ ] **3. Animaciones y detalles:** página por página, empezando por el caracol
 - [ ] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
 
@@ -30,7 +30,8 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [ ] Sello de expediente
 - [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
 - [ ] Audio del confeti, con licencia de uso libre
-- [ ] Actualizar en Figma los textos de las preguntas 2, 4 y 14
+- [ ] Actualizar en Figma las preguntas (lista en el README), las 7 casillas y el contador «1 / 20»
+- [ ] Cambiar en Figma el botón de los dos formularios a «Enviar»
 - [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
 - [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
 
@@ -111,6 +112,23 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Segunda revisión de Nuria: el header se queda fijo al hacer scroll y el footer lo tapa al llegar abajo. Toma el color de la sección que tiene debajo para que el menú se lea siempre. Después se baja su altura y se separan más los enlaces.
 - El post-it de ARCHIE se ancla por el centro a la cara del maniquí, con medidas que dependen del tamaño del maniquí. Antes usaba la esquina y medidas fijas, y en otras pantallas se movía de sitio.
 
+### 18 de diciembre de 2026: el test
+
+- La lógica va en su propio archivo, `js/test.js`, para separarla de lo común a todas las páginas.
+- Solo se guardan las respuestas y los comentarios ya vistos. El perfil y los objetos que quedan se calculan a partir de ahí, así no pueden contradecirse. Si lo guardado está dañado, el test empieza de cero.
+- Con el teclado, las flechas cambian de casilla; si además respondieran, sería imposible elegir con calma. Por eso se confirma con Intro o Espacio.
+- Cada comentario está en pantalla un tiempo según lo largo que es. Nuria prueba el test y le parecen lentos: bajan de unos 6 segundos a unos 4.
+- Los objetos que quedan mantienen su tamaño y se reparten al azar entre unos sitios fijados, con la condición de que todos se muevan.
+- Nuria elige los mensajes de error con el tono de Tess y cambia el botón de los formularios de «Descubrir» a «Enviar», como en Archie.
+- A Nuria le sale el cono (INTJ) en lugar de la bola de nieve (INFJ), su tipo en 16 Personalidades. La causa: varias preguntas describían algo a lo que casi todo el mundo dice que sí. Se reescriben 12 para que obliguen a elegir entre los dos polos, con textos propios.
+- En la segunda prueba de Nuria vuelve a salir el cono. Se rehace el bloque 3 (T / F) con situaciones concretas en lugar de preguntar si se es racional, inspiradas en los temas de 16 Personalidades pero sin copiar sus frases.
+- Se pasa de 6 a 7 casillas, como en 16 Personalidades, para poder responder «No sé». Como ahora puede haber empates, cada bloque tiene una pregunta clave que decide.
+- Se añade un contador encima de la pregunta, pedido por Nuria.
+- Los formularios muestran la respuesta en el sitio de los campos, para que la página no cambie de altura.
+- Comprobado: ninguna de las 7.776 combinaciones de un bloque empata, los 16 perfiles se alcanzan y quedan 16, 8, 4 y 2 objetos.
+- Si alguien va al menú con el teclado mientras se lee un comentario, la pregunta nueva ya no le quita el foco. Antes podía responderla sin querer.
+- Se acepta un límite: con el test abierto en dos pestañas a la vez, se guarda el progreso de la última que responde.
+
 ## Uso de los agentes
 
 Se anota cada vez que un agente trabaja en el proyecto.
@@ -118,3 +136,4 @@ Se anota cada vez que un agente trabaja en el proyecto.
 | Fecha | Agente | Tarea | Resultado |
 |---|---|---|---|
 | 18 dic 2026 | revisor-responsive | Revisar las cinco páginas en 11 anchos | 9 hallazgos: post-it que tapaba texto en tablet, huecos en textos justificados, zonas táctiles pequeñas y texto al 200 %, entre otros. Corregidos en `css/index.css`, salvo el opcional de los huecos en párrafos |
+| 18 dic 2026 | revisor-calidad | Revisar el código del test y de los formularios | 7 hallazgos: formulario sin respuesta con el almacenamiento bloqueado, foco que se movía solo, casillas que no respondían a un lector de pantalla y textos que podían no leerse, entre otros. Corregidos, salvo el de las dos pestañas, que se acepta. Falta probarlo con un lector de pantalla real |

@@ -1,9 +1,13 @@
 // TESS
-// 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Test  6. Resultado  7. Header fijo
+// 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo
 // 8. Inicio de cada página
+
+// El test tiene su propio archivo: js/test.js
 
 // 1. Utilidades
 // ----------------------------------------------------------------------------
+
+const CLAVE_TEST = 'tess-test'; // progreso del test guardado en el navegador
 
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
 
@@ -86,8 +90,12 @@ function crearTarjeta(perfil) {
 
 // Solo sale al entrar en la web. El porcentaje sigue la carga real de las imágenes.
 function iniciarCarga(carga) {
-  if (sessionStorage.getItem('tess-carga')) return;
-  sessionStorage.setItem('tess-carga', 'vista');
+  try {
+    if (sessionStorage.getItem('tess-carga')) return;
+    sessionStorage.setItem('tess-carga', 'vista');
+  } catch {
+    // Sin almacenamiento, la carga sale en cada visita a Inicio
+  }
 
   const porcentaje = $('.carga__porcentaje', carga);
   const imagenes = [...document.images].filter((imagen) => imagen.loading !== 'lazy');
@@ -112,14 +120,86 @@ function iniciarCarga(carga) {
   });
 }
 
-// 5. Test
+// 5. Formularios (recomendación y reclamación)
 // ----------------------------------------------------------------------------
 
-function pintarPregunta(indice) {
-  const [primera, ...resto] = PREGUNTAS[indice].titulo;
-  const numero = String(indice + 1).padStart(2, '0');
-  // El número va unido a la primera palabra, como en Figma
-  pintarReparto($('.test__pregunta .reparto'), [[`${numero}. ${primera[0]}`, ...primera.slice(1)], ...resto]);
+const RESPUESTAS_FORMULARIO = {
+  recomendacion: 'Recomendación archivada. Quizá la leamos.',
+  reclamacion: 'Su reclamación ha sido estudiada con detenimiento. Desestimada.',
+};
+
+// La fuente es opcional y nunca impide el envío
+function opinarSobreFuente(fuente) {
+  if (!fuente) return 'Sin fuentes. Como casi todo en internet.';
+  if (/wikipedia/i.test(fuente)) return 'Wikipedia. Valiente.';
+  if (/^(https?:\/\/|www\.)\S+$|^[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(fuente)) return 'Fuente recibida. No la vamos a abrir.';
+  const cita = fuente.length > 60 ? `${fuente.slice(0, 60).trim()}…` : fuente;
+  return `Aceptamos «${cita}» como fuente. Con reservas.`;
+}
+
+const CAMPO_VACIO = {
+  nombre: 'Falta el nombre. No archivamos anónimos.',
+  mail: 'Falta el mail. No pensamos escribirte, pero falta.',
+  mensaje: 'Falta el mensaje. El silencio no se puede archivar.',
+};
+
+function mensajeDeError(campo) {
+  if (campo.required && !campo.value.trim()) return CAMPO_VACIO[campo.name];
+  if (campo.validity.typeMismatch) return 'Eso no es un mail. Le falta, como mínimo, una @ con algo detrás.';
+  return '';
+}
+
+// El texto del error va justo debajo de su campo y se borra al corregirlo
+function pintarError(campo) {
+  const mensaje = mensajeDeError(campo);
+  const contenedor = campo.closest('.form__campo');
+  const id = `${campo.id}-error`;
+  let aviso = document.getElementById(id);
+
+  if (!mensaje) {
+    aviso?.remove();
+    campo.removeAttribute('aria-invalid');
+    campo.removeAttribute('aria-describedby');
+    return false;
+  }
+  if (!aviso) {
+    aviso = crear('p', 'form__error');
+    aviso.id = id;
+    contenedor.after(aviso);
+  }
+  aviso.textContent = mensaje;
+  campo.setAttribute('aria-invalid', 'true');
+  campo.setAttribute('aria-describedby', id);
+  return true;
+}
+
+// Valida y simula el envío: los datos no salen del navegador
+function iniciarFormulario(formulario) {
+  const campos = [...formulario.querySelectorAll('input, textarea')];
+  formulario.noValidate = true;
+
+  formulario.addEventListener('input', ({ target }) => {
+    if (target.hasAttribute('aria-invalid')) pintarError(target);
+  });
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const primerError = campos.filter(pintarError)[0];
+    if (primerError) {
+      primerError.focus();
+      return;
+    }
+
+    const respuesta = crear('div', 'form__respuesta');
+    respuesta.tabIndex = -1;
+    respuesta.append(
+      crear('p', '', RESPUESTAS_FORMULARIO[formulario.dataset.formulario]),
+      crear('p', '', opinarSobreFuente(formulario.elements.fuente.value.trim())),
+    );
+    formulario.reset();
+    formulario.classList.add('form--enviado');
+    formulario.append(respuesta);
+    respuesta.focus();
+  });
 }
 
 // 6. Resultado
@@ -156,6 +236,17 @@ function pintarResultado(ficha) {
 
   $('.relacionados__lista').append(...perfil.relacionados.map((id) => crearTarjeta(buscarPerfil(id))));
   ficha.hidden = false;
+  if (esTuyo) olvidarTestTerminado();
+}
+
+// Con el resultado en pantalla, el siguiente test empieza de cero. Uno a medias no se toca.
+function olvidarTestTerminado() {
+  try {
+    const { comentados } = JSON.parse(localStorage.getItem(CLAVE_TEST)) ?? {};
+    if (comentados === 4) localStorage.removeItem(CLAVE_TEST);
+  } catch {
+    // Sin almacenamiento no hay nada que borrar
+  }
 }
 
 // 7. Header fijo
@@ -202,5 +293,5 @@ if (fondo) pintarFondo(fondo);
 if (galeria) galeria.append(...PERFILES.map(crearTarjeta));
 if (ficha) pintarResultado(ficha);
 if (carga) iniciarCarga(carga);
-if ($('.test')) pintarPregunta(0);
-else iniciarHeader($('body > .header'));
+document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
+if (!$('.test')) iniciarHeader($('body > .header'));
