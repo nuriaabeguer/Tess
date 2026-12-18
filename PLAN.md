@@ -9,7 +9,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 ## Fases
 
 - [x] **0. Definición:** contexto, revisión de Figma, lógica del test y comportamientos
-- [ ] **1. Base:** todas las páginas fieles a Figma y responsive
+- [x] **1. Base:** todas las páginas fieles a Figma y responsive
 - [ ] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
 - [ ] **3. Animaciones y detalles:** página por página, empezando por el caracol
 - [ ] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
@@ -31,6 +31,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
 - [ ] Audio del confeti, con licencia de uso libre
 - [ ] Actualizar en Figma los textos de las preguntas 2, 4 y 14
+- [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
 - [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
 
 ### Por decidir
@@ -95,10 +96,25 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Se añaden las tipografías en `.woff2`. El archivo original de Overused Grotesk tenía esa extensión, pero era un TTF sin comprimir: se comprime y pasa de 195 a 101 KB, con el mismo resultado visual.
 - Se revisa la web de Archie para usar los mismos estados de botones, enlaces y campos.
 
+### 18 de diciembre de 2026: base de la web
+
+- El archivo de Figma pasa a ser «PEC 06 - IA». Se compara con el anterior pantalla por pantalla: solo cambian Inicio y la pregunta 14.
+- En la pregunta 14 se mantiene el texto acordado (suma a F), no el de Figma.
+- En el hero de inicio de Figma hay una copia de la pregunta 6 encima del título. Se trata como un descuido y se usa el título.
+- Se construyen las cinco páginas y la pantalla de carga, sin movimiento. Se toma como referencia 1440 px y después se adaptan los demás tamaños.
+- Los 16 resultados comparten una sola página, que se rellena con `js/perfiles.js`. Así un cambio de diseño se hace una vez y no 16.
+- Las posiciones de los objetos se guardan en porcentajes calculados desde Figma. En vertical, el fondo usa otra colocación en tres columnas.
+- Filtro amarillo: se obtiene la curva de grises de cada imagen comparando el original con lo que muestra Figma, y se aplica a la imagen completa, porque Figma las exportaba recortadas.
+- En móvil los títulos se alinean a la izquierda, porque repartidos dejaban huecos de hasta 8 letras. Nuria lo revisa y prefiere mantener el reparto a lo ancho de Figma, así que se recupera en todos los títulos, con las líneas equilibradas para que los huecos sean más parecidos.
+- El fondo del caracol se hace transparente para que funcione igual sobre amarillo y sobre blanco.
+- Primera revisión de Nuria: el footer ocupa justo la pantalla en escritorio y, en una columna, muestra primero el formulario y después los enlaces, como en Archie. También se quita el borde de las tarjetas de los perfiles.
+- Segunda revisión de Nuria: el header se queda fijo al hacer scroll y el footer lo tapa al llegar abajo. Toma el color de la sección que tiene debajo para que el menú se lea siempre. Después se baja su altura y se separan más los enlaces.
+- El post-it de ARCHIE se ancla por el centro a la cara del maniquí, con medidas que dependen del tamaño del maniquí. Antes usaba la esquina y medidas fijas, y en otras pantallas se movía de sitio.
+
 ## Uso de los agentes
 
 Se anota cada vez que un agente trabaja en el proyecto.
 
 | Fecha | Agente | Tarea | Resultado |
 |---|---|---|---|
-| | | Todavía no se ha usado ninguno | |
+| 18 dic 2026 | revisor-responsive | Revisar las cinco páginas en 11 anchos | 9 hallazgos: post-it que tapaba texto en tablet, huecos en textos justificados, zonas táctiles pequeñas y texto al 200 %, entre otros. Corregidos en `css/index.css`, salvo el opcional de los huecos en párrafos |

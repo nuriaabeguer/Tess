@@ -6,9 +6,9 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** definición terminada. La web todavía no está construida.
+> **Estado:** fase 1 (la base) terminada. Las cinco páginas están maquetadas; faltan la lógica del test, los formularios y las animaciones.
 
-- **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/Mf3KWZLXMbKD8vo2Eu2PZC/PEC-03---Design?node-id=41-1190)
+- **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
 - **Agentes:** [.claude/agents](.claude/agents)
 - **Skills:** [.claude/skills](.claude/skills)
@@ -21,8 +21,6 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
 ## Estructura
 
-Estructura prevista. Por ahora solo existen la documentación y la configuración.
-
 ```
 Tess/
 ├── index.html         Inicio
@@ -33,9 +31,11 @@ Tess/
 ├── css/
 │   └── index.css
 ├── js/
-│   └── index.js
+│   ├── index.js       Comportamiento de todas las páginas
+│   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
+│   └── preguntas.js   Preguntas y comentarios del test
 ├── fonts/
-├── media/
+├── media/             Imágenes en WebP (las gris-* son para el filtro)
 ├── .claude/
 │   ├── agents/        Definición de los agentes
 │   └── skills/        Definición de los ajustes
@@ -158,7 +158,7 @@ Las dos están en `fonts/`, en `.woff2` y con su licencia (SIL Open Font License
 
 ### Filtro amarillo de las imágenes
 
-Imágenes en blanco y negro con una capa `#FCF496` encima en modo *Lighten* (`mix-blend-mode: lighten`). Los ajustes de exposición, luces y sombras de Figma no tienen equivalente exacto en CSS, así que esas imágenes se exportan ya ajustadas.
+Imágenes en blanco y negro con una capa `#FCF496` encima en modo *Lighten* (`mix-blend-mode: lighten`). Los ajustes de exposición, luces y sombras de Figma no tienen equivalente exacto en CSS, así que las imágenes en blanco y negro se guardan con esos ajustes ya aplicados.
 
 Se usa en el hero de inicio, en el fondo del test y en el hover de las tarjetas de perfil.
 
@@ -217,6 +217,8 @@ Imágenes del caracol, en el orden de Figma:
 - Se corrigen las erratas de los textos.
 - Las preguntas 2, 4 y 14 usan textos nuevos, para que cada bloque tenga 3 preguntas de una letra y 2 de la otra.
 - La pantalla de carga dice «TESS» en lugar de «ARCHI».
+- El hero de inicio usa el título «Tenemos una teoría (rara) sobre ti». En Figma queda encima, por error, una copia de la pregunta 6.
+- El caracol de la carga mira hacia la derecha, que es hacia donde avanza.
 - Los relacionados de la piña incluyen el pollo de goma, no la propia piña.
 
 ## Reglas de trabajo
@@ -276,6 +278,8 @@ Resumidos, en orden:
 - Redacción de las preguntas 2, 4 y 14, aprobadas antes de usarse.
 - Propuesta de los «Detalles con personalidad», de los que se eligió una parte.
 - Este README, `PLAN.md`, los agentes y las skills.
+- El HTML, el CSS y el JavaScript de la base, a partir de las medidas de Figma.
+- La conversión de las imágenes de Figma a WebP y sus versiones para el filtro amarillo.
 
 ### Cambios hechos a mano
 
