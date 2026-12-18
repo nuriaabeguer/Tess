@@ -153,7 +153,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 ### 18 de diciembre de 2026: detalles del test
 
 - El post-it de las prisas dice los segundos reales, en letra. En móvil es más bajo y ancho para no tapar el comentario. Nuria lo prueba, no le convence y se elimina.
-- El caracol inspector pasa por detrás de la pregunta y no bloquea las casillas. Con movimiento reducido no sale. Nuria pide que salga antes (de 12 a 6 segundos), solo dos veces por test y la segunda en dirección contraria.
+- El caracol inspector pasa por detrás de la pregunta y no bloquea las casillas. Con movimiento reducido no sale. Nuria pide que salga antes (de 12 a 6 segundos), solo dos veces por test, la segunda en dirección contraria y con al menos 5 preguntas entre medias.
 - Nuria echa en falta el parallax en los post-its de About: se añade a los dos. El de Miguel Ángel se mueve menos, porque tiene texto justo debajo.
 - El título de la pestaña concuerda con el objeto: «Pato de goma (confirmado)», «Piña (confirmada)».
 
@@ -166,6 +166,18 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El confeti de la tarjeta no pisa ni los textos ni el objeto.
 - El popup no está en Figma. Se monta con piezas que ya existen: el amarillo, la X de la pantalla de carga y el botón de la web. Pendiente de que Nuria lo revise.
 - A Nuria no le convence el corte seco entre el último comentario y la pantalla amarilla. De tres propuestas (el caracol trae el amarillo, la carpeta amarilla o un fundido) elige la carpeta.
+- Durante los comentarios los objetos también reaccionan al ratón: a Nuria se le hacía raro verlos totalmente quietos. El flotado sigue parado.
+
+### 18 de diciembre de 2026: sala con profundidad
+
+- Nuria quiere más humor y más animación, pero con sentido y sin abrumar, y propone convertir la foto de los 16 objetos en un espacio 3D con vida.
+- Se hace primero una prueba fuera de la web, solo con la cámara y el globo. Nuria la aprueba y se pasa a Inicio.
+- El globo se recorta de la foto, porque sale de ella, y se rellena la pared que tapaba.
+- En la primera versión, 13 objetos se movían deformando su trozo de foto. Nuria lo prueba y lo descarta: se deformaba también el fondo. Se quedan el globo, el huevo, la piña, el teléfono y la bola de nieve, ahora separados del fondo por su silueta. El resto no hace nada.
+- Nuria ve raro el huevo: el recorte por color le cortaba la base. El huevo y las hojas de la piña se recortan de nuevo, trazados a mano.
+- Se rehacen la piña (se sacude las hojas y se le ponen de punta) y el teléfono (el auricular salta en su sitio).
+- Solo reacciona un objeto a la vez, y siempre por algo que hace el usuario.
+- Los enlaces a Archie se abren en otra pestaña.
 
 ## Uso de los agentes
 

@@ -78,9 +78,7 @@ function pintarFondo(contenedor) {
 
 // Frena (0) o reanuda (1) el flotado poco a poco
 let frenado;
-let flotando = true;
 function cambiarFlotado(destino) {
-  flotando = destino === 1;
   cancelAnimationFrame(frenado);
   const animaciones = $('.fondo__objetos')
     .getAnimations({ subtree: true })
@@ -110,7 +108,7 @@ function iniciarEmpuje(contenedor) {
 
   // Hacia dónde debe ir el objeto: nada en el centro y en el borde, y lo máximo a medio camino
   const destinoDe = ({ elemento, x, y }) => {
-    if (!raton || !flotando) return [0, 0];
+    if (!raton) return [0, 0];
     const caja = elemento.getBoundingClientRect();
     const dx = caja.left + caja.width / 2 - x - raton.x;
     const dy = caja.top + caja.height / 2 - y - raton.y;

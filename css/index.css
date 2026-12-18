@@ -972,10 +972,57 @@ body:has(.carga:not([hidden])) {
   .titulo {
     letter-spacing: 0.04em;
   }
+}
 
-  img {
+/* La foto normal queda debajo: si la sala con profundidad no puede funcionar, se ve ella */
+.sala {
+  position: relative;
+  z-index: 1; /* el globo sale volando por encima de la sección anterior */
+  -webkit-tap-highlight-color: transparent;
+
+  > img:first-child {
     width: 100%;
   }
+}
+
+.sala--delante {
+  z-index: 3;
+
+  .sala__globo {
+    pointer-events: none;
+  }
+}
+
+.sala__foto,
+.sala__efectos,
+.sala__hilo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sala__hilo {
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: #f3ecd2;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+  }
+}
+
+.sala__globo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14.84%;
+  max-width: none;
+  transform-origin: 54% 98%;
+  user-select: none;
 }
 
 .resultados__fila {

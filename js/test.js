@@ -11,6 +11,7 @@ const PAUSA_RESPUESTA = 350; // para que se vea la casilla marcada
 const PAUSA_OBJETOS = 900; // los objetos empiezan a moverse antes de la siguiente pregunta
 const DURACION_VIAJE = 1500;
 const PACIENCIA_INSPECTOR = 6000;
+const DESCANSO_INSPECTOR = 5; // preguntas que pasan, como mínimo, hasta que vuelve a salir
 
 // 1. Cálculo
 // ----------------------------------------------------------------------------
@@ -38,9 +39,9 @@ function calcularCodigo(respuestas) {
 // ----------------------------------------------------------------------------
 
 // «comentados» son los bloques cuyo comentario ya se ha visto entero
-// e «inspecciones», las veces que ha pasado el caracol
+// e «inspecciones», las preguntas en las que ha pasado el caracol
 function leerProgreso() {
-  const vacio = { respuestas: [], comentados: 0, inspecciones: 0 };
+  const vacio = { respuestas: [], comentados: 0, inspecciones: [] };
   try {
     const { respuestas, comentados, inspecciones } = JSON.parse(localStorage.getItem(CLAVE_TEST));
     const valido =
@@ -50,7 +51,7 @@ function leerProgreso() {
       comentados >= 0 &&
       comentados <= Math.floor(respuestas.length / PREGUNTAS_POR_BLOQUE);
     if (!valido) return vacio;
-    return { respuestas, comentados, inspecciones: Number(inspecciones) || 0 };
+    return { respuestas, comentados, inspecciones: Array.isArray(inspecciones) ? inspecciones : [] };
   } catch {
     return vacio;
   }
@@ -319,10 +320,10 @@ async function terminar(codigo) {
 async function pasarInspector() {
   if (inspeccionando || document.hidden || sinMovimiento.matches) return;
   inspeccionando = true;
-  progreso.inspecciones += 1;
+  progreso.inspecciones.push(progreso.respuestas.length);
   guardarProgreso();
 
-  const deVuelta = progreso.inspecciones === 2;
+  const deVuelta = progreso.inspecciones.length === 2;
   const sentido = deVuelta ? 'izquierda' : 'derecha';
   const [inicio, final] = deVuelta ? ['100vw', '-100%'] : ['-100%', '100vw'];
   const centro = 'calc(50vw - 50%)';
@@ -346,7 +347,9 @@ async function pasarInspector() {
 
 function esperarAlInspector() {
   clearTimeout(esperaInspector);
-  if (progreso.inspecciones < 2) esperaInspector = setTimeout(pasarInspector, PACIENCIA_INSPECTOR);
+  const { respuestas, inspecciones } = progreso;
+  const descansado = !inspecciones.length || respuestas.length - inspecciones.at(-1) >= DESCANSO_INSPECTOR;
+  if (inspecciones.length < 2 && descansado) esperaInspector = setTimeout(pasarInspector, PACIENCIA_INSPECTOR);
 }
 
 // Título de la pestaña: reclama al usuario si se va a mitad del test

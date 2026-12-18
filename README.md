@@ -35,6 +35,7 @@ Tess/
 │   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
 │   ├── confeti.js     Confeti del resultado
 │   ├── compartir.js   Tarjeta para compartir y su popup
+│   ├── sala.js        Sala de los 16 objetos de Inicio, con profundidad
 │   ├── personajes.js  Maniquí, Miguel Ángel y caracol de About
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
@@ -190,7 +191,7 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 
 - **Reclamación desestimada:** al enviar la hoja de reclamaciones, la respuesta es casi inmediata: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
-- **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Se puede responder mientras tanto.
+- **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Entre una y otra pasan al menos 5 preguntas. Se puede responder mientras tanto.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
 - **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con un número de expediente al azar. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
 
@@ -199,13 +200,14 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 Todas en CSS y JavaScript vanilla.
 
 - **Pantalla de carga:** el caracol avanza hacia la derecha sobre el número mientras sube el porcentaje. Al llegar al 100 % mira al usuario. Sigue la carga real, con una duración mínima de unos 2 segundos. Solo sale al entrar en la web.
-- **Objetos flotantes:** suben y bajan en bucle de forma sutil, cada uno a su ritmo. En el hero de inicio y en las preguntas del test. Durante los comentarios se frenan poco a poco y se quedan quietos.
-- **Empuje del ratón:** al pasar cerca, el ratón aparta un poco los objetos, que vuelven a su sitio. En Inicio y en el test; no en pantallas táctiles ni durante los comentarios.
+- **Objetos flotantes:** suben y bajan en bucle de forma sutil, cada uno a su ritmo. En el hero de inicio y en las preguntas del test. Durante los comentarios se frenan poco a poco y solo se mueven si el ratón los empuja.
+- **Empuje del ratón:** al pasar cerca, el ratón aparta un poco los objetos, que vuelven a su sitio. En Inicio y en el test, también durante los comentarios. No en pantallas táctiles.
 - **Parallax:** con el scroll, los objetos de Inicio se mueven cada uno a su velocidad y con retraso: se quedan atrás y luego alcanzan a la página. Los post-its de los resultados («Dato de archivo») y de About hacen lo mismo respecto al texto.
 - **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
 - **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
 - **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
 - **Sonido del confeti:** un matasuegras (o similar) que suena una vez junto con el confeti, corto (menos de 3 segundos) y a volumen moderado. Si el navegador bloquea el audio, el confeti sale igual, sin sonido.
+- **Sala de los 16 objetos (inicio):** la foto del grupo tiene profundidad y la cámara gira un poco con el ratón; en móvil se mece sola y acompaña al scroll. Algunos objetos reaccionan al pasar el ratón o tocarlos, de uno en uno: el teléfono suena, la piña se sacude las hojas, el huevo se tambalea y en la bola nieva. El globo levita y, si se toca, se suelta, sale volando de la foto y a los pocos segundos vuelve como si nada. Está hecho con WebGL, que ya viene en el navegador: una sola foto y un mapa en grises que indica lo cerca que está cada punto. Los objetos que se mueven tienen su silueta aparte y rellenado lo que hay detrás, para no arrastrar el fondo. Si no puede funcionar, se ve la foto normal.
 - **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.
 - **Miguel Ángel (About):** en reposo solo se ve el retrato. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
 - **Caracol de About:** camina despacio sobre «NO ESTAMOS LOCOS» hacia el lado donde está el ratón, sin salirse del título. Si el ratón se posa sobre él, se para y mira al usuario. En móvil camina hacia donde se toca la pantalla y mira al usuario al tocarlo.
