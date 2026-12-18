@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tess | Un test de personalidad un poco diferente</title>
+  <meta name="description" content="20 preguntas para descubrir qué objeto cotidiano encaja contigo: desde un cono de tráfico hasta un pollo de goma.">
+  <meta name="theme-color" content="#FDFBF9">
+  <link rel="preload" href="fonts/overused-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/perfiles.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <div class="carga" hidden>
+    <div class="header">
+      <span class="header__logo">TESS</span>
+      <button class="carga__cerrar" type="button" aria-label="Saltar la carga">X</button>
+    </div>
+    <div class="carga__centro">
+      <img class="carga__caracol" src="media/caracol-derecha.webp" width="600" height="285" alt="">
+      <p class="carga__porcentaje" role="status">0%</p>
+    </div>
+    <div class="pie">
+      <a href="#">Instagram</a>
+      <a href="#recomendacion">¿Algo que añadir?</a>
+    </div>
+  </div>
+  <header class="header">
+    <a class="header__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="resultados.html">Resultados</a>
+      <a href="about.html">About Tess</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="fondo" aria-hidden="true"><div class="fondo__objetos"></div></div>
+      <div class="hero__contenido">
+        <h1 class="reparto">
+        <span class="reparto__fila"><span>Tenemos</span> <span>una</span> <span>teoría</span></span>
+        <span class="reparto__fila"><span>(rara)</span> <span>sobre</span> <span>ti</span></span>
+        </h1>
+        <a class="boton" href="test.html">Hacer test</a>
+      </div>
+    </section>
+
+    <section class="presentacion">
+      <h2 class="titulo">Un test de personalidad un poco diferente.</h2>
+      <div class="texto">
+        <p>A través de 20 preguntas sobre tu forma de pensar, tomar decisiones y relacionarte con el mundo, iremos recopilando pistas para encontrar el objeto que mejor encaja contigo.</p>
+      </div>
+      <div class="texto presentacion__detalle">
+        <p>No hay respuestas correctas ni incorrectas, ni hace falta pensarse demasiado cada pregunta: responde con sinceridad y deja que hagamos nuestro trabajo. Al terminar, tendrás uno de los 16 resultados posibles, acompañado de una pequeña descripción y algún que otro dato curioso.</p>
+        <p>No te preocupes, no vamos a pedirte que rellenes un formulario de la Agencia Tributaria. Esto es bastante más entretenido.</p>
+      </div>
+    </section>
+
+    <section class="resultados">
+      <div class="resultados__fila">
+        <h2 class="resultados__etiqueta">Resultados</h2>
+        <p class="titulo">16 perfiles.</p>
+      </div>
+      <img src="media/grupo.webp" width="2560" height="1392" loading="lazy" alt="Los 16 objetos juntos en una habitación amarilla, sobre pedestales">
+      <div class="resultados__fila">
+        <p class="titulo">Ninguno especialmente normal.</p>
+        <a class="boton" href="resultados.html">Descubrir</a>
+      </div>
+    </section>
+
+    <section class="proyecto">
+      <div class="proyecto__texto">
+        <h2 class="titulo">Un proyecto de<br>dudosa necesidad.</h2>
+        <div class="texto">
+          <p>Detrás de TESS hay unas cuantas personas con demasiadas preguntas y una capacidad cuestionable para asociar seres humanos con objetos cotidianos.</p>
+          <p>Nos interesan las conexiones inesperadas, las ideas que no sabemos muy bien de dónde salen y esa sensación de que alguien tiene, inexplicablemente, energía de cono de tráfico.</p>
+          <p>No sabemos si es un don, una obsesión o algo que deberíamos consultar. Pero ya que estamos aquí, hemos decidido darle forma.</p>
+        </div>
+        <a class="boton" href="about.html">Conoce más sobre nosotros</a>
+      </div>
+      <div class="proyecto__maniqui">
+        <img src="media/maniqui.webp" width="818" height="1480" loading="lazy" alt="Maniquí de madera saludando, con un post-it en la cabeza">
+        <a class="proyecto__archie" href="https://archie-sigma-bay.vercel.app">ARCHIE</a>
+        <p class="proyecto__pregunta">¿Que quién nos ha metido en esto?</p>
+        <img class="proyecto__flecha" src="media/flecha.svg" width="101" height="73" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__contenido">
+      <nav class="footer__enlaces" aria-label="Pie de página">
+        <a href="test.html">Hacer test</a>
+        <a href="resultados.html">Resultados</a>
+        <a href="about.html">About Tess</a>
+      </nav>
+      <div class="footer__redes">
+        <p>Síguenos</p>
+        <a href="#">Instagram</a>
+      </div>
+      <a class="footer__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+      <section class="footer__formulario" id="recomendacion">
+        <div>
+          <h2 class="footer__titulo"><span>¿Alguna</span> <span>recomendación?</span></h2>
+          <div class="texto">
+            <p>¿Tienes alguna idea, sugerencia o algo que crees que debería mejorar? ¿Has echado algo en falta, se te ocurre una nueva función o simplemente quieres contarnos lo que piensas? Somos todo oídos (metafóricamente, claro). Déjanos tu propuesta, que prometemos leerla con mucha atención.</p>
+          </div>
+        </div>
+        <form class="form" data-formulario="recomendacion">
+          <div class="form__campos">
+            <div class="form__campo">
+              <label for="recomendacion-nombre">Nombre</label>
+              <input type="text" id="recomendacion-nombre" name="nombre" autocomplete="name" required>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-mail">Mail</label>
+              <input type="email" id="recomendacion-mail" name="mail" autocomplete="email" required>
+            </div>
+            <div class="form__campo form__campo--largo">
+              <label for="recomendacion-mensaje">Mensaje</label>
+              <textarea id="recomendacion-mensaje" name="mensaje" required></textarea>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-fuente">Fuente</label>
+              <input type="text" id="recomendacion-fuente" name="fuente">
+            </div>
+          </div>
+          <button class="form__boton" type="submit">Descubrir</button>
+        </form>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

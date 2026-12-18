@@ -1,0 +1,1767 @@
+/* ==========================================================================
+   TESS
+   1. Tipografías   2. Variables     3. Base          4. Componentes comunes
+   5. Header        6. Footer        7. Carga         8. Inicio
+   9. Test         10. Resultado    11. Galería      12. About
+   El diseño de Figma mide 1440 px de ancho. 1rem = 16px.
+   ========================================================================== */
+
+/* 1. Tipografías
+   ========================================================================== */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("../fonts/overused-grotesk-vf.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* 2. Variables
+   ========================================================================== */
+
+:root {
+  --blanco: #fdfbf9;
+  --negro: #1c1c1c;
+  --amarillo: #fcf496;
+  --oliva: #686852;
+
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --grotesk: "Overused Grotesk", system-ui, sans-serif;
+
+  /* Margen lateral: 80px en el diseño, 20px en móvil */
+  --margen: clamp(1.25rem, 5.55vw, 5rem);
+  --ancho: 80rem;
+  --alto-header: 5rem;
+  /* En pantallas grandes, los laterales crecen y el contenido se queda centrado */
+  --lateral: max(var(--margen), (100vw - var(--ancho)) / 2);
+
+  --texto: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --titulo-hero: clamp(2rem, 4.45vw, 4rem);
+  --titulo-seccion: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  --transicion: 0.3s ease;
+}
+
+@media (width < 48rem) or (height < 30rem) {
+  :root {
+    --alto-header: 4rem;
+  }
+}
+
+/* A partir del tamaño del diseño, todo crece un poco a la vez */
+@media (width > 90rem) {
+  html {
+    font-size: calc(100% + (100vw - 90rem) * 0.005);
+  }
+}
+
+/* 3. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  /* Para que el header fijo no tape lo que recibe el foco */
+  scroll-padding-top: var(--alto-header);
+}
+
+body {
+  min-height: 100svh;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--grotesk);
+  font-size: var(--texto);
+  line-height: 1.333;
+  letter-spacing: 0.098em;
+  -webkit-font-smoothing: antialiased;
+}
+
+strong {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Igual que en Figma: las cajas de texto empiezan en la mayúscula y acaban en la línea base */
+h1,
+h2,
+h3,
+p {
+  font-weight: inherit;
+  text-box: trim-both cap alphabetic;
+}
+
+a,
+button {
+  transition: opacity var(--transicion);
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+@media (hover: hover) {
+  a:hover,
+  button:hover {
+    opacity: 0.7;
+  }
+
+  a:active,
+  button:active {
+    opacity: 0.6;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 4. Componentes comunes
+   ========================================================================== */
+
+/* Título con las palabras repartidas a lo ancho de cada fila */
+.reparto {
+  display: grid;
+  gap: 1.75rem;
+  text-transform: uppercase;
+}
+
+.reparto__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+
+  > span {
+    white-space: nowrap;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Compensa el espaciado de la última letra para cuadrar a la derecha */
+  > span:last-child {
+    margin-right: -0.1em;
+  }
+}
+
+.reparto__fila--derecha {
+  justify-content: flex-end;
+}
+
+/* En móvil las filas se deshacen y el título ocupa las líneas que necesite, también repartidas
+   a lo ancho. «balance» iguala las líneas para que los huecos no sean muy distintos */
+@media (width < 48rem) {
+  .reparto {
+    display: block;
+    line-height: 1.2;
+    text-align: justify;
+    text-align-last: justify;
+    text-wrap: balance;
+  }
+
+  .reparto__fila {
+    display: inline;
+
+    /* Cada grupo de palabras va en bloque para que solo se abran los huecos entre grupos */
+    > span {
+      display: inline-block;
+      max-width: 100%;
+      white-space: normal;
+      text-box: normal;
+    }
+
+    > span:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+.texto {
+  display: grid;
+  align-content: start;
+  gap: 1.333em;
+  text-align: justify;
+
+  p {
+    text-box: normal;
+  }
+
+  /* El recorte se hace en el bloque entero para respetar los espacios entre párrafos */
+  p:first-child {
+    text-box: trim-start cap alphabetic;
+  }
+
+  p:last-child {
+    text-box: trim-end cap alphabetic;
+  }
+
+  p:only-child {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.titulo {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--titulo-seccion);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Con poco ancho, justificar deja huecos entre palabras */
+@media (width < 48rem) {
+  .texto {
+    text-align: left;
+  }
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.75rem clamp(2rem, 5.55vw, 5rem);
+  background: var(--oliva);
+  color: var(--blanco);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.375;
+  text-align: center;
+  text-transform: uppercase;
+
+  &:focus-visible {
+    outline-color: var(--negro);
+  }
+}
+
+@media (width < 48rem) {
+  .boton {
+    width: 100%;
+  }
+}
+
+.postit {
+  background: var(--amarillo);
+  color: var(--oliva);
+  font-family: var(--mono);
+  text-align: justify;
+  rotate: var(--giro, 0deg);
+  box-shadow: 4px 4px 4px rgb(0 0 0 / 0.25);
+}
+
+/* Por debajo del tamaño del diseño, el texto justificado deja huecos muy grandes */
+@media (width < 90rem) {
+  .postit {
+    text-align: left;
+  }
+}
+
+/* Objetos del fondo, con el filtro amarillo de Figma:
+   imagen en blanco y negro + capa amarilla en modo Lighten */
+.fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blanco);
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--amarillo);
+    mix-blend-mode: lighten;
+  }
+}
+
+.fondo__objetos {
+  position: absolute;
+  inset: 9.77% var(--lateral) 5.2%;
+  container-type: size;
+}
+
+.objeto {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  max-width: none;
+  translate: -50% -50%;
+  rotate: calc(var(--g) * 1deg);
+}
+
+.objeto--espejo {
+  scale: -1 1;
+}
+
+/* El ancho depende del lado que se quede corto, para que no se amontonen */
+.fondo .objeto {
+  width: calc(var(--w) * min(1cqw, 1.47cqh));
+}
+
+@container (aspect-ratio < 4 / 5) {
+  .fondo .objeto {
+    left: calc(var(--vx) * 1%);
+    top: calc(var(--vy) * 1%);
+    width: calc(var(--vw) * min(1cqw, 0.62cqh));
+    rotate: calc(var(--vg) * 1deg);
+  }
+}
+
+/* Tarjeta de perfil: a color en reposo; filtro amarillo y nombre al pasar el ratón */
+.tarjeta {
+  position: relative;
+  display: block;
+  aspect-ratio: 304 / 250;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blanco);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--amarillo);
+    mix-blend-mode: lighten;
+    opacity: 0;
+    transition: opacity var(--transicion);
+  }
+
+  &:focus-visible {
+    outline-color: var(--negro);
+  }
+}
+
+.tarjeta__gris {
+  opacity: 0;
+  transition: opacity var(--transicion);
+}
+
+.tarjeta__datos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(0.75rem, 2.43vw, 2.1875rem);
+  padding-inline: clamp(0.5rem, 1.04vw, 0.9375rem);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity var(--transicion);
+
+  > * {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.tarjeta__numero {
+  font-family: var(--mono);
+}
+
+.tarjeta__nombre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-weight: 700;
+}
+
+.tarjeta:focus-visible {
+  &::after,
+  .tarjeta__gris,
+  .tarjeta__datos {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .tarjeta:hover {
+    opacity: 1;
+
+    &::after,
+    .tarjeta__gris,
+    .tarjeta__datos {
+      opacity: 1;
+    }
+  }
+}
+
+/* Formularios */
+.form {
+  --linea: var(--negro);
+  --foco: var(--oliva);
+  display: grid;
+  gap: clamp(2.5rem, 5.55vw, 5rem);
+}
+
+.form__campos {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.form__campo {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  min-height: 2.8125rem;
+  border-bottom: 1px solid var(--linea);
+  transition: border-color var(--transicion);
+
+  &:focus-within {
+    border-color: var(--foco);
+  }
+
+  label {
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  input,
+  textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+    outline: 0;
+  }
+
+  input {
+    padding-top: 0.75rem;
+  }
+}
+
+.form__campo--largo {
+  display: block;
+
+  label {
+    display: block;
+    padding-top: 0.75rem;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    height: 7.25rem;
+    resize: none;
+  }
+}
+
+.form__boton {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  background: var(--amarillo);
+  color: var(--negro);
+  text-transform: uppercase;
+}
+
+/* 5. Header
+   ========================================================================== */
+
+/* Fijo al hacer scroll. El footer tiene un z-index mayor y lo tapa al llegar abajo */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--alto-header);
+  padding-inline: var(--lateral);
+
+  /* Fondo del color de la sección que tiene debajo (js/index.js, apartado 7) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      var(--color-arriba, var(--blanco)) var(--corte, 100%),
+      var(--color-abajo, var(--blanco)) var(--corte, 100%)
+    );
+    opacity: 0;
+    transition: opacity var(--transicion);
+  }
+}
+
+.header--con-fondo::before {
+  opacity: 1;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  letter-spacing: 0.55em;
+}
+
+.header__nav {
+  display: flex;
+  gap: clamp(0.75rem, 5.5vw - 0.35rem, 2rem);
+  font-size: clamp(0.8125rem, 0.65rem + 0.7vw, 1.125rem);
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+}
+
+/* 6. Footer
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  z-index: 3;
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+.footer__contenido {
+  display: grid;
+  grid-template:
+    "enlaces formulario" auto
+    "redes formulario" 1fr
+    "logo formulario" auto / 1fr minmax(0, 32.4375rem);
+  column-gap: 4rem;
+  min-height: 100svh;
+  padding: 5rem var(--lateral);
+}
+
+.footer__enlaces,
+.footer__redes {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+.footer__enlaces {
+  grid-area: enlaces;
+  margin-top: -1rem;
+}
+
+.footer__redes {
+  grid-area: redes;
+  align-self: center;
+
+  p {
+    font-weight: 600;
+    font-size: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.footer__logo {
+  grid-area: logo;
+  justify-self: start;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(3.5rem, 6.95vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: 0.55em;
+  text-box: trim-both cap alphabetic;
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
+}
+
+.footer__formulario {
+  grid-area: formulario;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.375rem;
+
+  .form {
+    --linea: var(--blanco);
+    --foco: var(--amarillo);
+  }
+}
+
+.footer__titulo {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: 4.0625rem;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.33vw, 3rem);
+  text-transform: uppercase;
+
+  span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  span:last-child {
+    justify-self: end;
+    margin-right: -0.1em;
+  }
+}
+
+/* En escritorio ocupa justo la pantalla. --falta es lo que le falta a la pantalla
+   para llegar a la altura de Figma (64rem) y se reparte entre los espacios. */
+@media (width >= 60rem) {
+  .footer__contenido {
+    --falta: max(0rem, 64rem - 100svh);
+    padding-block: max(2rem, 5rem - var(--falta) * 0.12);
+  }
+
+  .footer__titulo {
+    gap: max(1rem, 1.75rem - var(--falta) * 0.03);
+    margin-bottom: max(1.5rem, 4.0625rem - var(--falta) * 0.11);
+    font-size: clamp(1.75rem, min(3.33vw, 4.7svh), 3rem);
+  }
+
+  .footer__formulario {
+    gap: max(0.75rem, 3.375rem - var(--falta) * 0.12);
+
+    .form {
+      gap: max(1.25rem, 5rem - var(--falta) * 0.17);
+    }
+
+    .form__campos {
+      gap: max(0.25rem, 1.75rem - var(--falta) * 0.06);
+    }
+
+    textarea {
+      min-height: 0;
+      height: max(2rem, 7.25rem - var(--falta) * 0.23);
+    }
+  }
+}
+
+/* En una columna, primero el formulario y después los enlaces */
+@media (width < 60rem) {
+  .footer__contenido {
+    grid-template: "formulario" "enlaces" "redes" "logo" / minmax(0, 1fr);
+    gap: 4rem;
+    min-height: 0;
+    padding-block: 4rem;
+  }
+
+  .footer__titulo {
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    font-size: clamp(1.5rem, 7.2vw, 3rem);
+  }
+}
+
+/* Versión reducida: test y pantalla de carga */
+.pie {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding-inline: var(--lateral);
+  font-size: clamp(0.8125rem, 0.6rem + 0.65vw, 1.125rem);
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+@media (width < 24rem) {
+  .header__nav,
+  .pie {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* 7. Pantalla de carga
+   ========================================================================== */
+
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--amarillo);
+
+  .header__logo {
+    font-weight: 500;
+  }
+}
+
+.carga__cerrar {
+  display: grid;
+  place-items: center end;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.carga__centro {
+  position: relative;
+  place-self: center;
+}
+
+.carga__porcentaje {
+  font-family: var(--mono);
+  font-size: clamp(5rem, 10vw, 9.0625rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.carga__caracol {
+  position: absolute;
+  bottom: calc(100% - 0.55rem);
+  left: 50%;
+  width: clamp(6.5rem, 12.5vw, 11.25rem);
+}
+
+body:has(.carga:not([hidden])) {
+  overflow: hidden;
+}
+
+/* 8. Inicio
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 32rem;
+  max-height: 80rem;
+  margin-top: calc(var(--alto-header) * -1);
+  padding: var(--alto-header) var(--lateral) 4rem;
+}
+
+.hero__contenido {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  width: min(100%, 55.4375rem);
+
+  .reparto {
+    width: 100%;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: var(--titulo-hero);
+  }
+}
+
+.presentacion {
+  display: grid;
+  gap: 4rem;
+  padding: 5rem var(--lateral);
+
+  .titulo {
+    max-width: 32.5rem;
+  }
+}
+
+.presentacion__detalle {
+  justify-self: end;
+  width: min(100%, 39.1875rem);
+}
+
+.resultados {
+  display: grid;
+  gap: 2.375rem;
+  padding: 5.8rem var(--lateral);
+  background: var(--amarillo);
+
+  .titulo {
+    letter-spacing: 0.04em;
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+.resultados__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.resultados__etiqueta {
+  font-family: var(--mono);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  text-transform: uppercase;
+}
+
+.proyecto {
+  display: grid;
+  grid-template-columns: minmax(0, 39.1875rem) minmax(0, 36.5rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5rem var(--lateral);
+}
+
+.proyecto__texto {
+  display: grid;
+  justify-items: start;
+  gap: 4.5rem;
+
+  .boton {
+    font-size: var(--texto);
+  }
+}
+
+.proyecto__maniqui {
+  --x: 17.8%;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 584 / 740;
+
+  > img:first-child {
+    position: absolute;
+    left: var(--x);
+    height: 100%;
+    width: auto;
+  }
+}
+
+/* El centro del post-it va sobre el centro de la cara, y sus medidas (cqw) crecen
+   y encogen con el maniquí, así que se queda en su sitio en cualquier pantalla */
+.proyecto__archie {
+  position: absolute;
+  left: calc(var(--x) + 25.9%);
+  top: 13.8%;
+  translate: -50% -50%;
+  padding: 1.1cqw calc(6cqw - 0.55em) 1.1cqw 6cqw;
+  background: var(--amarillo);
+  color: var(--oliva);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: max(0.875rem, 4.11cqw);
+  line-height: 1.3;
+  letter-spacing: 0.55em;
+  rotate: -8.8deg;
+
+  /* Zona para pulsar de 44px aunque el papel sea más pequeño */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 2.75rem;
+    translate: 0 -50%;
+  }
+}
+
+.proyecto__pregunta {
+  position: absolute;
+  left: 58.4%;
+  top: 32.8%;
+  width: 12.1rem;
+  text-align: right;
+}
+
+.proyecto__flecha {
+  position: absolute;
+  left: 54.6%;
+  top: 34.7%;
+  width: 17.3%;
+}
+
+@media (width < 60rem) {
+  .presentacion,
+  .resultados {
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  .proyecto {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 4rem;
+  }
+
+  .proyecto__texto {
+    gap: 2.5rem;
+  }
+
+  .proyecto__maniqui {
+    width: min(100%, 36.5rem);
+    margin-inline: auto;
+  }
+}
+
+@media (width < 48rem) {
+  .hero {
+    height: calc(100svh - 1rem);
+  }
+
+  .proyecto__maniqui {
+    --x: 4%;
+  }
+
+  .proyecto__pregunta {
+    left: auto;
+    right: 0;
+    top: 37%;
+    width: 8.5rem;
+  }
+
+  .proyecto__flecha {
+    left: 44%;
+    top: 40%;
+    width: 13%;
+  }
+}
+
+/* 9. Test
+   ========================================================================== */
+
+.pagina-test {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+
+  .header {
+    height: 4rem;
+  }
+
+  .header__nav {
+    gap: clamp(0.75rem, 5.5vw - 0.35rem, 3rem);
+  }
+}
+
+.test {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem var(--lateral);
+}
+
+.test__pregunta {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 5.5vw, 5rem);
+  width: min(100%, 55.1875rem);
+
+  .reparto {
+    width: 100%;
+    font-weight: 600;
+    font-size: clamp(1.625rem, 3.33vw, 3rem);
+  }
+}
+
+.test__respuestas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 41.9375rem);
+}
+
+.test__extremo {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 2.6875rem;
+  background: var(--oliva);
+  color: var(--blanco);
+  font-family: var(--mono);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.test__casillas {
+  display: flex;
+  justify-content: space-between;
+  width: 21.75rem;
+}
+
+/* Zona táctil de 44px alrededor de la casilla de 39px */
+.test__casilla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+
+  input {
+    appearance: none;
+    width: 2.4375rem;
+    height: 2.4375rem;
+    border: 2px solid var(--oliva);
+    cursor: pointer;
+    transition: background-color var(--transicion), opacity var(--transicion);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:checked {
+      background: var(--oliva);
+    }
+
+    &:focus-visible {
+      outline-color: var(--negro);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .test__casilla input:hover {
+    opacity: 0.7;
+  }
+}
+
+.test__comentario {
+  width: min(100%, 55rem);
+  font-family: var(--mono);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+  line-height: 1.3;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+.pagina-test--amarilla {
+  background: var(--amarillo);
+
+  .fondo {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .test__pregunta {
+    gap: 3rem;
+  }
+
+  .test__respuestas {
+    flex-wrap: wrap;
+    row-gap: 1.25rem;
+  }
+
+  .test__casillas {
+    order: 3;
+    width: 100%;
+  }
+
+  .test__extremo {
+    width: 6rem;
+    height: 2.25rem;
+  }
+
+  .test__comentario {
+    text-align: left;
+  }
+}
+
+/* Móvil en horizontal */
+@media (height < 30rem) and (width >= 40rem) {
+  .test__pregunta {
+    gap: 1.75rem;
+
+    .reparto {
+      gap: 1rem;
+      font-size: 1.75rem;
+    }
+  }
+
+  .test__respuestas {
+    flex-wrap: nowrap;
+  }
+
+  .test__casillas {
+    order: 0;
+    width: 21.75rem;
+  }
+}
+
+/* 10. Resultado
+   ========================================================================== */
+
+.ficha {
+  display: grid;
+  gap: 4rem;
+  padding: 0 var(--lateral) 5rem;
+}
+
+.ficha__portada {
+  display: grid;
+  grid-template-columns: minmax(0, 634fr) minmax(0, 646fr);
+  align-items: end;
+}
+
+.ficha__imagen {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 634 / 736;
+}
+
+.ficha__datos {
+  display: grid;
+  gap: clamp(2.5rem, 4.45vw, 4rem);
+
+  .reparto {
+    padding-inline: 0.6875rem;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.17vw, 3.75rem);
+  }
+}
+
+.ficha__adjetivos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.1vw, 1rem);
+  list-style: none;
+
+  li {
+    display: grid;
+    place-items: center;
+    min-height: 2.625rem;
+    background: var(--oliva);
+    color: var(--blanco);
+    font-family: var(--mono);
+    font-size: clamp(0.8125rem, 0.97vw, 0.875rem);
+    text-transform: uppercase;
+  }
+}
+
+.ficha__frase {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ficha__historia {
+  display: grid;
+  grid-template-columns: minmax(0, 39.625rem) auto;
+  align-items: center;
+  column-gap: clamp(2.5rem, 6vw, 5.375rem);
+  justify-content: start;
+  min-height: 29.375rem;
+}
+
+.ficha__dato {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  width: clamp(20rem, 28.5vw, 25.625rem);
+  min-height: clamp(20rem, 28.5vw, 25.625rem);
+  margin: 1.875rem;
+  padding: 3.125rem 2.5rem;
+  font-size: 1rem;
+  line-height: 1.3;
+
+  h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: uppercase;
+  }
+}
+
+.ficha__dato--largo {
+  width: clamp(20rem, 34vw, 30.5625rem);
+  min-height: clamp(20rem, 34vw, 30.5625rem);
+}
+
+.ficha__talento {
+  display: grid;
+  justify-items: start;
+  gap: 2rem;
+
+  .boton {
+    margin-top: 2rem;
+  }
+}
+
+.relacionados {
+  display: grid;
+  gap: 2rem;
+  padding: 5rem var(--lateral);
+  background: var(--amarillo);
+
+  h2 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+}
+
+.relacionados__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  list-style: none;
+
+  .tarjeta {
+    aspect-ratio: 405.3 / 309;
+  }
+}
+
+.reclamaciones {
+  display: grid;
+  grid-template-columns: minmax(0, 32.625rem) minmax(0, 40.5rem);
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5rem var(--lateral);
+
+  .form__boton {
+    min-height: 4rem;
+    background: var(--oliva);
+    color: var(--blanco);
+
+    &:focus-visible {
+      outline-color: var(--negro);
+    }
+  }
+
+  .form__campo:first-child {
+    min-height: 1.625rem;
+
+    input {
+      margin-top: -1.125rem;
+    }
+  }
+}
+
+.reclamaciones__texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.reclamaciones__titulo {
+  display: grid;
+  gap: 1.5rem;
+
+  .reparto {
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.54vw, 3.1875rem);
+  }
+
+  .reparto__fila:first-child {
+    width: 5.92em;
+  }
+
+  p {
+    font-family: var(--mono);
+    font-size: clamp(1.0625rem, 1.66vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+}
+
+@media (width < 60rem) {
+  .ficha__portada,
+  .ficha__historia,
+  .reclamaciones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha__imagen {
+    width: min(100%, 26rem, 60svh);
+    margin-inline: auto;
+  }
+
+  .ficha__portada,
+  .ficha__historia {
+    row-gap: 2.5rem;
+  }
+
+  .ficha__datos .reparto {
+    padding-inline: 0;
+    font-size: clamp(2rem, 8vw, 3.75rem);
+  }
+
+  .ficha__dato {
+    justify-self: center;
+    width: min(100% - 2.5rem, 25.625rem);
+    min-height: 0;
+    margin: 1.5rem 0;
+    padding: 2.5rem 1.75rem;
+    text-align: left;
+  }
+
+  .ficha__frase {
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
+  }
+
+  .relacionados,
+  .reclamaciones {
+    padding-block: 4rem;
+  }
+
+  .reclamaciones__titulo .reparto {
+    font-size: clamp(1.75rem, 7.5vw, 3.1875rem);
+  }
+}
+
+@media (width < 36rem) {
+  /* Con poco ancho, el post-it es más alto y al girarlo se saldría */
+  .ficha__dato {
+    rotate: calc(var(--giro) * 0.5);
+  }
+
+  .ficha__adjetivos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relacionados__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 11. Galería
+   ========================================================================== */
+
+.portada {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--lateral);
+
+  .reparto {
+    width: min(100%, 60rem);
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: var(--titulo-hero);
+    letter-spacing: 0.04em;
+  }
+}
+
+.portada--galeria {
+  min-height: min(43.75rem, 100svh - 9rem);
+}
+
+.galeria {
+  padding: 5rem var(--lateral);
+  background: var(--amarillo);
+}
+
+.galeria__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+/* Los huecos vacíos del diseño */
+@media (width >= 48rem) {
+  .galeria__lista > :nth-child(1) {
+    grid-column: 2;
+  }
+
+  .galeria__lista > :nth-child(5) {
+    grid-column: 3;
+  }
+
+  .galeria__lista > :nth-child(10) {
+    grid-column: 1;
+  }
+
+  .galeria__lista > :nth-child(15) {
+    grid-column: 3;
+  }
+}
+
+@media (width < 48rem) {
+  .galeria {
+    padding-block: 3rem;
+  }
+
+  .galeria__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+/* 12. About
+   ========================================================================== */
+
+.portada--about {
+  align-content: center;
+  min-height: min(57.5rem, 100svh - var(--alto-header));
+  padding-bottom: 6.5rem;
+}
+
+.about__titular {
+  position: relative;
+  display: grid;
+  gap: 4rem;
+  width: min(100%, 56.25rem);
+
+  .reparto--secundario {
+    font-weight: 500;
+    font-size: clamp(1.125rem, 2.22vw, 2rem);
+    letter-spacing: 0.1em;
+    text-transform: none;
+  }
+}
+
+.about__caracol {
+  position: absolute;
+  bottom: calc(100% - 0.3rem);
+  left: 35.2%;
+  width: clamp(8rem, 18.5vw, 16.625rem);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 36.875rem) minmax(0, 39.1875rem);
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 5rem var(--lateral) 6.25rem;
+}
+
+.about__ancho {
+  grid-column: 1 / -1;
+}
+
+.about__derecha {
+  grid-column: 2;
+}
+
+.about__retrato {
+  position: relative;
+
+  > img:first-child {
+    width: 100%;
+  }
+
+  .postit {
+    --giro: -8.2deg;
+    position: absolute;
+    left: max(24.7%, 8.5rem);
+    top: 101%;
+    width: 17.85rem;
+    padding: 1.875rem;
+    translate: -50% -50%;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    display: grid;
+    gap: 1.3em;
+
+    p {
+      text-box: normal;
+    }
+  }
+}
+
+/* En reposo solo se ve el retrato */
+.about__extintor {
+  position: absolute;
+  left: 57.4%;
+  top: 51.1%;
+  width: 39.4%;
+  translate: -50% -50%;
+  rotate: -15.4deg;
+  opacity: 0;
+  transition: opacity var(--transicion);
+}
+
+@media (hover: hover) {
+  .about__retrato:hover .about__extintor {
+    opacity: 1;
+  }
+}
+
+.about__final {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 39.1875rem) minmax(0, 33.5rem);
+  justify-content: space-between;
+  gap: 3rem;
+
+  > .texto {
+    gap: 4rem;
+
+    p {
+      text-box: trim-both cap alphabetic;
+    }
+  }
+}
+
+.about__archie {
+  --giro: 6.5deg;
+  justify-self: start;
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  width: min(100%, 27.75rem);
+  min-height: 28rem;
+  margin: 1.4rem;
+  padding: 3.125rem 2.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+
+  .texto {
+    gap: 1.3em;
+    max-width: 21.4rem;
+  }
+
+  b {
+    font-weight: 500;
+    letter-spacing: 0.55em;
+  }
+
+  .boton {
+    width: 100%;
+    padding-inline: 1rem;
+    color: var(--amarillo);
+    font-family: var(--grotesk);
+  }
+
+  .boton b {
+    margin-left: 0.3em;
+    font-family: var(--mono);
+  }
+}
+
+@media (width < 60rem) {
+  .about,
+  .about__final {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .about {
+    padding-block: 4rem;
+  }
+
+  .about__derecha {
+    grid-column: 1;
+  }
+
+  .about__retrato {
+    width: min(100%, 36.875rem);
+    margin-bottom: 8rem;
+  }
+
+  .about__final > .texto {
+    gap: 2.5rem;
+  }
+
+  .about__archie {
+    justify-self: center;
+    width: min(100% - 2.5rem, 27.75rem);
+    min-height: 0;
+  }
+}
+
+@media (width < 48rem) {
+  .about__titular {
+    gap: 2rem;
+  }
+
+  .about__retrato {
+    margin-bottom: 5.5rem;
+  }
+
+  .about__retrato .postit {
+    left: 38%;
+    width: 14rem;
+    padding: 1.25rem;
+    font-size: 1.125rem;
+    text-align: left;
+  }
+
+  .about__archie {
+    padding: 2.5rem 1.5rem;
+    font-size: 1.125rem;
+    text-align: left;
+  }
+}
+
+/* Texto muy ampliado en móvil (200 %)
+   ========================================================================== */
+
+@media (width < 15rem) {
+  .header {
+    position: relative;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 4.5rem;
+    row-gap: 0;
+  }
+
+  .header__nav,
+  .pie,
+  .test__casillas {
+    flex-wrap: wrap;
+  }
+
+  main,
+  footer,
+  .carga {
+    overflow-wrap: anywhere;
+  }
+
+  .form,
+  .form__campos,
+  .hero,
+  .hero__contenido,
+  .presentacion,
+  .resultados,
+  .proyecto__texto,
+  .ficha,
+  .ficha__datos,
+  .ficha__talento,
+  .ficha__dato,
+  .relacionados,
+  .relacionados__lista,
+  .reclamaciones__titulo,
+  .about__titular,
+  .footer__titulo,
+  .portada,
+  .about__archie,
+  .texto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__logo {
+    font-size: 17.5vw;
+  }
+
+  .boton {
+    padding-inline: 1rem;
+  }
+
+  .postit {
+    rotate: none;
+  }
+
+  .ficha__dato,
+  .about__archie {
+    width: auto;
+    margin-inline: 0;
+    padding-inline: 1rem;
+  }
+
+  .about__retrato {
+    margin-bottom: 0;
+
+    .postit {
+      position: static;
+      width: auto;
+      margin: 1rem 0;
+      translate: none;
+    }
+  }
+
+  .about__caracol {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Movimiento reducido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

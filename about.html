@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Tess</title>
+  <meta name="description" content="No estamos locos. Bueno, depende a quién le preguntes...">
+  <meta name="theme-color" content="#FDFBF9">
+  <link rel="preload" href="fonts/overused-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/perfiles.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="resultados.html">Resultados</a>
+      <a href="about.html" aria-current="page">About Tess</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada portada--about">
+      <div class="about__titular">
+        <img class="about__caracol" src="media/caracol-izquierda.webp" width="600" height="285" alt="">
+        <h1 class="reparto">
+        <span class="reparto__fila"><span>No</span> <span>estamos</span> <span>locos</span></span>
+        </h1>
+        <p class="reparto reparto--secundario">
+        <span class="reparto__fila"><span>Bueno,</span> <span>depende</span> <span>a quién</span> <span>le preguntes...</span></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="texto about__ancho">
+        <p>Hay gente que escucha música y ve colores. Otros ven letras y saborean palabras. Kandinsky escuchaba una orquesta y aquello se convertía en una explosión de formas y colores. Nabokov veía colores en las letras. Scriabin quería que la música también se pudiera ver.</p>
+      </div>
+
+      <div class="about__retrato">
+        <img src="media/miguel-angel.webp" width="1180" height="1368" loading="lazy" alt="Retrato al óleo de Miguel Ángel">
+        <img class="about__extintor" src="media/extintor.webp" width="520" height="1200" loading="lazy" alt="">
+        <div class="postit">
+          <p>MIGUEL ÁNGEL, UN EXTINTOR HECHO HOMBRE.</p>
+          <p>No preguntes, míralo.</p>
+        </div>
+      </div>
+      <div class="texto">
+        <p>La sinestesia existe. Y, aunque no todos tenemos esa suerte (o ese lío), nos gusta pensar que compartimos un poquito de esa manera tan particular de entender el mundo.</p>
+        <p>Porque, seamos sinceros, ¿nunca has visto a alguien y has pensado que es un bulldog? ¿O una piña? ¿Nunca has conocido a una persona que, sin saber muy bien por qué, tiene exactamente la energía de un extintor?</p>
+        <p>Nosotros sí. Constantemente.<br>Y no pensamos pedir ayuda.</p>
+      </div>
+
+      <div class="texto about__derecha">
+        <p>En <strong>TESS</strong> nos interesan esas asociaciones que aparecen de la nada, esas conexiones imposibles de justificar y esa extraña sensación de que algo encaja aunque, objetivamente, no tenga ningún sentido.</p>
+      </div>
+
+      <div class="texto about__ancho">
+        <p>Así que hemos decidido llevarlo un poco más lejos: coger todo eso que hace que seas tú, meterlo en unas cuantas preguntas y traducirlo a algo mucho más fácil de entender.</p>
+      </div>
+
+      <div class="about__final">
+        <div class="texto">
+          <p>¿Ciencia? Bueno, tampoco nos pongamos exigentes.</p>
+          <p>No pretendemos descubrir quién eres realmente, ni resolver tus conflictos existenciales. Para eso ya hay otros profesionales (y seguramente cobran más).</p>
+          <p>Y si al terminar piensas «pues sí, totalmente», habremos cumplido nuestra misión.</p>
+          <p>Si piensas «esto no tiene ningún sentido», también.</p>
+        </div>
+        <div class="postit about__archie">
+          <div class="texto">
+            <p>La culpa de todo la tiene <b>ARCHIE</b>. Donde empezó la curiosidad.</p>
+            <p>Historias, datos absurdos y preguntas que nadie había pedido.</p>
+            <p><b>TESS</b> es solo un daño colateral.</p>
+          </div>
+          <a class="boton" href="https://archie-sigma-bay.vercel.app"><span>Descubre <b>ARCHIE</b></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__contenido">
+      <nav class="footer__enlaces" aria-label="Pie de página">
+        <a href="test.html">Hacer test</a>
+        <a href="resultados.html">Resultados</a>
+        <a href="about.html">About Tess</a>
+      </nav>
+      <div class="footer__redes">
+        <p>Síguenos</p>
+        <a href="#">Instagram</a>
+      </div>
+      <a class="footer__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+      <section class="footer__formulario" id="recomendacion">
+        <div>
+          <h2 class="footer__titulo"><span>¿Alguna</span> <span>recomendación?</span></h2>
+          <div class="texto">
+            <p>¿Tienes alguna idea, sugerencia o algo que crees que debería mejorar? ¿Has echado algo en falta, se te ocurre una nueva función o simplemente quieres contarnos lo que piensas? Somos todo oídos (metafóricamente, claro). Déjanos tu propuesta, que prometemos leerla con mucha atención.</p>
+          </div>
+        </div>
+        <form class="form" data-formulario="recomendacion">
+          <div class="form__campos">
+            <div class="form__campo">
+              <label for="recomendacion-nombre">Nombre</label>
+              <input type="text" id="recomendacion-nombre" name="nombre" autocomplete="name" required>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-mail">Mail</label>
+              <input type="email" id="recomendacion-mail" name="mail" autocomplete="email" required>
+            </div>
+            <div class="form__campo form__campo--largo">
+              <label for="recomendacion-mensaje">Mensaje</label>
+              <textarea id="recomendacion-mensaje" name="mensaje" required></textarea>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-fuente">Fuente</label>
+              <input type="text" id="recomendacion-fuente" name="fuente">
+            </div>
+          </div>
+          <button class="form__boton" type="submit">Descubrir</button>
+        </form>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

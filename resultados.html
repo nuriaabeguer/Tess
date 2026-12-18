@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados | Tess</title>
+  <meta name="description" content="16 objetos. Ninguna explicación convincente.">
+  <meta name="theme-color" content="#FDFBF9">
+  <link rel="preload" href="fonts/overused-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/perfiles.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="resultados.html" aria-current="page">Resultados</a>
+      <a href="about.html">About Tess</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada portada--galeria">
+      <h1 class="reparto">
+      <span class="reparto__fila"><span>16</span> <span>objetos.</span> <span>Ninguna</span></span>
+      <span class="reparto__fila"><span>explicación</span> <span>convincente</span></span>
+      </h1>
+    </section>
+
+    <section class="galeria" aria-label="Los 16 perfiles">
+      <ul class="galeria__lista"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__contenido">
+      <nav class="footer__enlaces" aria-label="Pie de página">
+        <a href="test.html">Hacer test</a>
+        <a href="resultados.html">Resultados</a>
+        <a href="about.html">About Tess</a>
+      </nav>
+      <div class="footer__redes">
+        <p>Síguenos</p>
+        <a href="#">Instagram</a>
+      </div>
+      <a class="footer__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
+      <section class="footer__formulario" id="recomendacion">
+        <div>
+          <h2 class="footer__titulo"><span>¿Alguna</span> <span>recomendación?</span></h2>
+          <div class="texto">
+            <p>¿Tienes alguna idea, sugerencia o algo que crees que debería mejorar? ¿Has echado algo en falta, se te ocurre una nueva función o simplemente quieres contarnos lo que piensas? Somos todo oídos (metafóricamente, claro). Déjanos tu propuesta, que prometemos leerla con mucha atención.</p>
+          </div>
+        </div>
+        <form class="form" data-formulario="recomendacion">
+          <div class="form__campos">
+            <div class="form__campo">
+              <label for="recomendacion-nombre">Nombre</label>
+              <input type="text" id="recomendacion-nombre" name="nombre" autocomplete="name" required>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-mail">Mail</label>
+              <input type="email" id="recomendacion-mail" name="mail" autocomplete="email" required>
+            </div>
+            <div class="form__campo form__campo--largo">
+              <label for="recomendacion-mensaje">Mensaje</label>
+              <textarea id="recomendacion-mensaje" name="mensaje" required></textarea>
+            </div>
+            <div class="form__campo">
+              <label for="recomendacion-fuente">Fuente</label>
+              <input type="text" id="recomendacion-fuente" name="fuente">
+            </div>
+          </div>
+          <button class="form__boton" type="submit">Descubrir</button>
+        </form>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>
