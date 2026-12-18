@@ -6,7 +6,12 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** en preparación. Fase 1 pendiente de empezar.
+> **Estado:** definición terminada. La web todavía no está construida.
+
+- **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/Mf3KWZLXMbKD8vo2Eu2PZC/PEC-03---Design?node-id=41-1190)
+- **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
+- **Agentes:** [.claude/agents](.claude/agents)
+- **Skills:** [.claude/skills](.claude/skills)
 
 ## Tecnología
 
@@ -16,7 +21,7 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
 ## Estructura
 
-Obligatorio: `index.html`, `css/index.css` y `js/index.js`. El resto es la propuesta inicial y puede cambiar.
+Estructura prevista. Por ahora solo existen la documentación y la configuración.
 
 ```
 Tess/
@@ -31,6 +36,12 @@ Tess/
 │   └── index.js
 ├── fonts/
 ├── media/
+├── .claude/
+│   ├── agents/        Definición de los agentes
+│   └── skills/        Definición de los ajustes
+├── .gitattributes
+├── .gitignore
+├── PLAN.md            Historial del proyecto
 └── README.md
 ```
 
@@ -215,38 +226,65 @@ Imágenes del caracol, en el orden de Figma:
 - Si falta un detalle, preguntar antes de decidirlo.
 - El proyecto se entrega con un repositorio de GitHub. Hacer commit, push o pull solo cuando se pida.
 
-## Fases
+## Proceso con IA
 
-- [ ] **1. Base:** todas las páginas fieles a Figma y responsive
-- [ ] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
-- [ ] **3. Animaciones:** página por página, empezando por el caracol
-- [ ] **4. Repaso final:** móvil, pantallas grandes y detalles
+El diseño de Figma se hizo antes y sin delegarlo en la IA que programa la web. La IA lo interpreta y lo construye; las decisiones se toman y se revisan a mano.
 
-## Pendiente
+### Herramientas
 
-Fecha objetivo: **23 de diciembre de 2026**.
+| Herramienta | Uso |
+|---|---|
+| Claude Code (Claude Opus 5.5) | Análisis del diseño, lógica del test, documentación y código |
+| Conector de Figma para Claude | Lectura del diseño: medidas, textos, colores e imágenes |
 
-### Para empezar
+### Agentes
 
-- [ ] Archivo de Overused Grotesk dentro de la carpeta `Tess`
-- [ ] Enlace de la web de Archie (también marca el estilo de botones, casillas y errores)
-- [ ] Crear y vincular el repositorio de GitHub
-- [ ] Rúbrica
-- [ ] Preguntar al profesor: librerías, documentar el uso de la IA, contenido del README y si hay que publicar la web
+| Agente | Función |
+|---|---|
+| [maquetador](.claude/agents/maquetador.md) | Pasa las pantallas de Figma a HTML y CSS |
+| [programador-test](.claude/agents/programador-test.md) | Programa el test, los formularios y las animaciones |
+| [revisor-responsive](.claude/agents/revisor-responsive.md) | Revisa cada página en todos los tamaños |
+| [revisor-calidad](.claude/agents/revisor-calidad.md) | Revisa código, accesibilidad, textos y rúbrica |
 
-### Diseños y archivos
+El registro de cuándo trabaja cada uno está en [PLAN.md](PLAN.md#uso-de-los-agentes).
 
-- [ ] Favicon: caracol con fondo amarillo
-- [ ] Sello de expediente
-- [ ] Tarjeta para compartir (1080 × 1920 px) y su popup
-- [ ] Audio del confeti, con licencia de uso libre
-- [ ] Actualizar en Figma los textos de las preguntas 2, 4 y 14
+### Skills
 
-### Por decidir
+| Skill | Ajuste que define |
+|---|---|
+| [figma-a-web](.claude/skills/figma-a-web/SKILL.md) | Cómo pasar una pantalla de Figma a código |
+| [responsive](.claude/skills/responsive/SKILL.md) | Tamaños y lista de comprobación |
+| [filtro-amarillo](.claude/skills/filtro-amarillo/SKILL.md) | Cómo reproducir el filtro de las imágenes |
+| [tono-tess](.claude/skills/tono-tess/SKILL.md) | Cómo escribir los textos nuevos |
 
-- [ ] Colores del confeti
-- [ ] Enlace de Instagram (de momento, `#`)
+### Prompts principales
 
-### Por comprobar
+Resumidos, en orden:
 
-- [ ] Recorte del brazo del maniquí (si no funciona, hacen falta dos imágenes)
+1. **Contexto.** Documento con la idea, la estructura, el test, los 16 perfiles, el tono y las normas. «Figma es la fuente de verdad. No inventes secciones, componentes ni contenido. Si falta un detalle, pregunta.»
+2. **Revisión del diseño.** «Este es el enlace de Figma. Dime si entiendes todo y cómo sería la lógica de los resultados. No edites nada.»
+3. **Descarte de objetos.** «Las imágenes del fondo se van descartando según las respuestas, hasta que en las últimas preguntas queden 2 o 3.»
+4. **Animaciones.** Lista por páginas con qué se mueve, cuándo y qué sensación debe dar.
+5. **Personalidad.** «Quiero que dé sensación de: no sé qué estoy haciendo, no entiendo nada, pero me gusta. Muy random, con un toque muy sutil de seriedad.»
+6. **Dudas antes de empezar.** «Hazme todas las preguntas posibles, así ambos tenemos las cosas claras.»
+
+### Partes hechas con IA
+
+- Propuesta de puntuación, letras de cada pregunta y comprobación de empates.
+- Redacción de las preguntas 2, 4 y 14, aprobadas antes de usarse.
+- Propuesta de los «Detalles con personalidad», de los que se eligió una parte.
+- Este README, `PLAN.md`, los agentes y las skills.
+
+### Cambios hechos a mano
+
+_Pendiente: se anotarán aquí los cambios hechos a mano en el código y los textos._
+
+## Comparación con el proyecto manual
+
+El proyecto manual es **Archie**. _Pendiente: se completará al terminar la web._
+
+- **Qué ha sido más rápido con IA:**
+- **Qué ha sido más difícil de controlar:**
+- **Qué partes del código se han tenido que corregir:**
+- **Qué resultado visual es más fiel al diseño de la PEC 3:**
+- **Qué se ha aprendido al comparar ambos procesos:**
