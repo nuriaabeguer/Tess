@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/index.css">
   <script src="js/perfiles.js" defer></script>
   <script src="js/index.js" defer></script>
+  <script src="js/personajes.js" defer></script>
 </head>
 <body>
   <div class="carga" hidden>
@@ -20,13 +21,20 @@
     </div>
     <div class="carga__centro">
       <img class="carga__caracol" src="media/caracol-derecha.webp" width="600" height="285" alt="">
-      <p class="carga__porcentaje" role="status">0%</p>
+      <img class="carga__caracol carga__caracol--mira" src="media/caracol-mira-derecha.webp" width="597" height="285" alt="">
+      <p class="carga__porcentaje" role="progressbar" aria-label="Cargando">0%</p>
     </div>
     <div class="pie">
       <a href="#">Instagram</a>
       <a href="#recomendacion">¿Algo que añadir?</a>
     </div>
   </div>
+  <!-- Se decide aquí, y no en index.js, para que la portada no asome antes que la carga -->
+  <script>
+    try {
+      document.querySelector('.carga').hidden = Boolean(sessionStorage.getItem('tess-carga'));
+    } catch {}
+  </script>
   <header class="header">
     <a class="header__logo" href="index.html" aria-label="Tess, inicio">TESS</a>
     <nav class="header__nav" aria-label="Principal">
@@ -82,6 +90,7 @@
       </div>
       <div class="proyecto__maniqui">
         <img src="media/maniqui.webp" width="818" height="1480" loading="lazy" alt="Maniquí de madera saludando, con un post-it en la cabeza">
+        <img class="proyecto__brazo" src="media/maniqui.webp" width="818" height="1480" loading="lazy" alt="">
         <a class="proyecto__archie" href="https://archie-sigma-bay.vercel.app">ARCHIE</a>
         <p class="proyecto__pregunta">¿Que quién nos ha metido en esto?</p>
         <img class="proyecto__flecha" src="media/flecha.svg" width="101" height="73" alt="">

@@ -331,8 +331,9 @@ button {
 /* Objetos del fondo, con el filtro amarillo de Figma:
    imagen en blanco y negro + capa amarilla en modo Lighten */
 .fondo {
+  --margen: 0rem; /* espacio extra por debajo para que el parallax no corte los objetos */
   position: absolute;
-  inset: 0;
+  inset: 0 0 calc(var(--margen) * -1);
   overflow: hidden;
   isolation: isolate;
   background: var(--blanco);
@@ -349,7 +350,8 @@ button {
 
 .fondo__objetos {
   position: absolute;
-  inset: 9.77% var(--lateral) 5.2%;
+  --alto: calc(100% - var(--margen));
+  inset: calc(var(--alto) * 0.0977) var(--lateral) calc(var(--alto) * 0.052 + var(--margen));
   container-type: size;
 }
 
@@ -368,19 +370,40 @@ button {
 }
 
 /* El ancho depende del lado que se quede corto, para que no se amontonen.
-   La posición va en translate para poder animarla con fluidez */
+   La posición va en translate para poder animarla con fluidez. Ahí se suman el empuje del ratón
+   (--ex, --ey) y el parallax (posición del scroll × profundidad + retraso × inercia) */
 .fondo .objeto {
+  --desvio-x: calc(var(--ex, 0px) - 50%);
+  --parallax: calc((var(--scroll, 0) * var(--profundidad) + var(--retraso-scroll, 0) * var(--inercia)) * 1cqh);
+  --desvio-y: calc(var(--ey, 0px) + var(--parallax) - 50%);
   left: 0;
   top: 0;
-  translate: calc(var(--x) * 1cqw - 50%) calc(var(--y) * 1cqh - 50%);
+  translate: calc(var(--x) * 1cqw + var(--desvio-x)) calc(var(--y) * 1cqh + var(--desvio-y));
   width: calc(var(--w) * min(1cqw, 1.47cqh));
 }
 
 @container (aspect-ratio < 4 / 5) {
   .fondo .objeto {
-    translate: calc(var(--vx) * 1cqw - 50%) calc(var(--vy) * 1cqh - 50%);
+    translate: calc(var(--vx) * 1cqw + var(--desvio-x)) calc(var(--vy) * 1cqh + var(--desvio-y));
     width: calc(var(--vw) * min(1cqw, 0.62cqh));
     rotate: calc(var(--vg) * 1deg);
+  }
+}
+
+/* Usa transform porque translate y rotate ya llevan la posición de cada objeto */
+@media (prefers-reduced-motion: no-preference) {
+  .fondo .objeto {
+    animation: flotar var(--ritmo, 5s) ease-in-out var(--fase, 0s) infinite alternate;
+  }
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(calc(var(--flote) * 1cqh)) rotate(-1deg);
+  }
+
+  to {
+    transform: translateY(calc(var(--flote) * -1cqh)) rotate(1deg);
   }
 }
 
@@ -825,13 +848,14 @@ button {
 }
 
 .carga__centro {
+  font-size: clamp(5rem, 10vw, 9.0625rem);
   position: relative;
   place-self: center;
 }
 
 .carga__porcentaje {
   font-family: var(--mono);
-  font-size: clamp(5rem, 10vw, 9.0625rem);
+  font-size: 1em;
   line-height: 1;
   letter-spacing: 0;
 }
@@ -841,6 +865,24 @@ button {
   bottom: calc(100% - 0.55rem);
   left: 50%;
   width: clamp(6.5rem, 12.5vw, 11.25rem);
+  max-width: none;
+  /* Avanza con el porcentaje sin salirse del número */
+  translate: calc(-50% + (var(--avance, 0) * 0.9 - 0.35) * 1em);
+}
+
+/* Al 100 % deja de caminar y mira al usuario */
+.carga__caracol--mira,
+.carga--completa .carga__caracol {
+  visibility: hidden;
+}
+
+.carga--completa .carga__caracol--mira {
+  visibility: visible;
+}
+
+.carga--sale {
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 
 body:has(.carga:not([hidden])) {
@@ -859,6 +901,11 @@ body:has(.carga:not([hidden])) {
   max-height: 80rem;
   margin-top: calc(var(--alto-header) * -1);
   padding: var(--alto-header) var(--lateral) 4rem;
+}
+
+/* Ocupa parte del espacio en blanco con el que empieza la sección siguiente (4rem en móvil) */
+.hero .fondo {
+  --margen: 3.5rem;
 }
 
 .hero__contenido {
@@ -946,11 +993,38 @@ body:has(.carga:not([hidden])) {
   container-type: inline-size;
   aspect-ratio: 584 / 740;
 
-  > img:first-child {
+  > img:first-child,
+  .proyecto__brazo {
     position: absolute;
     left: var(--x);
     height: 100%;
     width: auto;
+  }
+
+  /* La misma imagen dos veces: el cuerpo sin antebrazo y el antebrazo, que gira sobre el codo */
+  > img:first-child {
+    clip-path: polygon(0 0, 64% 0, 64% 22.2%, 100% 22.2%, 100% 100%, 0 100%);
+  }
+
+  .proyecto__brazo {
+    clip-path: polygon(66% 1%, 78% 1%, 81% 22%, 80% 24.8%, 77% 25.5%, 75% 24.8%, 75% 22.7%, 72.5% 22.1%, 70.9% 17%, 70.6% 11.5%, 66% 9%);
+    transform-origin: 75.8% 23.8%;
+  }
+}
+
+.proyecto__maniqui--saluda .proyecto__brazo {
+  animation: saludar 2.2s ease-in-out;
+}
+
+@keyframes saludar {
+  20%,
+  60% {
+    rotate: -16deg;
+  }
+
+  40%,
+  80% {
+    rotate: 12deg;
   }
 }
 
@@ -1165,6 +1239,32 @@ body:has(.carga:not([hidden])) {
   white-space: pre-line;
 }
 
+/* Máquina de escribir: el texto entero ocupa su sitio desde el principio y se va descubriendo */
+.test__por-escribir {
+  visibility: hidden;
+}
+
+.test__cursor {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.1em;
+    bottom: 0;
+    width: 0.1em;
+    height: 1.1em;
+    background: currentColor;
+    animation: parpadeo 1s steps(1) infinite;
+  }
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
 .pagina-test--amarilla {
   background: var(--amarillo);
 
@@ -1293,6 +1393,9 @@ body:has(.carga:not([hidden])) {
 }
 
 .ficha__dato {
+  --recorrido: 7rem; /* parallax: cuánto se separa del texto al recorrer la pantalla */
+  --inercia: 2.25rem; /* cuánto se queda atrás mientras se hace scroll */
+  translate: 0 calc(var(--retraso-scroll, 0) * var(--inercia) - var(--scroll, 0) * var(--recorrido));
   display: grid;
   align-content: center;
   gap: 2rem;
@@ -1431,6 +1534,8 @@ body:has(.carga:not([hidden])) {
   }
 
   .ficha__dato {
+    --recorrido: 2.25rem;
+    --inercia: 0.75rem;
     justify-self: center;
     width: min(100% - 2.5rem, 25.625rem);
     min-height: 0;
@@ -1466,6 +1571,15 @@ body:has(.carga:not([hidden])) {
   .relacionados__lista {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.confeti {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* 11. Galería
@@ -1557,8 +1671,17 @@ body:has(.carga:not([hidden])) {
 .about__caracol {
   position: absolute;
   bottom: calc(100% - 0.3rem);
-  left: 35.2%;
-  width: clamp(8rem, 18.5vw, 16.625rem);
+  /* En móvil y tablet es más grande en proporción, sin quedarse sin recorrido */
+  --ancho: clamp(18.5vw, min(6.7rem + 12.7vw, 13rem), 16.625rem);
+  left: calc((100% - var(--ancho)) * var(--lugar, 0.5));
+  width: var(--ancho);
+}
+
+/* En móvil horizontal no cabe más grande sin chocar con el menú */
+@media (height < 30rem) {
+  .about__caracol {
+    --ancho: 7rem;
+  }
 }
 
 .about {
@@ -1613,6 +1736,10 @@ body:has(.carga:not([hidden])) {
   rotate: -15.4deg;
   opacity: 0;
   transition: opacity var(--transicion);
+}
+
+.about__retrato--revelado .about__extintor {
+  opacity: 1;
 }
 
 @media (hover: hover) {

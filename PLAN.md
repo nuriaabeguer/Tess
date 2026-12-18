@@ -43,7 +43,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Por comprobar
 
-- [ ] Recorte del brazo del maniquí (si no funciona, hacen falta dos imágenes)
+- [x] Recorte del brazo del maniquí: funciona con una sola imagen
 
 ### Documentación
 
@@ -128,6 +128,26 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Comprobado: ninguna de las 7.776 combinaciones de un bloque empata, los 16 perfiles se alcanzan y quedan 16, 8, 4 y 2 objetos.
 - Si alguien va al menú con el teclado mientras se lee un comentario, la pregunta nueva ya no le quita el foco. Antes podía responderla sin querer.
 - Se acepta un límite: con el test abierto en dos pestañas a la vez, se guarda el progreso de la última que responde.
+
+### 18 de diciembre de 2026: animaciones de la carga y de los objetos
+
+- El porcentaje no se adelanta nunca a lo que se ha cargado de verdad. Con todo descargado llega al 100 % en unos 2 segundos, incluida la duda del 78 %, y el caracol mira 1 segundo antes de dar paso a Inicio.
+- La carga se muestra u oculta con un script corto dentro de `index.html`, para que la portada no asome antes.
+- Cada objeto flota con duración, altura y punto de partida propios. El flotado usa `transform`, porque `translate` y `rotate` ya guardan su posición en el descarte.
+- En los comentarios se baja la velocidad de la animación poco a poco, en lugar de pararla de golpe.
+- Nuria revisa: el flotado casi no se aprecia, así que se aumenta. Pide además que el ratón empuje los objetos y que haya parallax en Inicio y en los post-its de los resultados.
+- El empuje es mayor a medio camino entre el centro y el borde del objeto. Así no da un salto cuando el ratón lo cruza por el centro.
+- El parallax tampoco se aprecia a la primera: se amplía y se le añade retraso respecto al scroll, como pide Nuria. El de los post-its se limita para que no tapen texto a la vista (comprobado en los 16 perfiles y en 7 tamaños).
+- La máquina de escribir reserva el sitio del texto entero, para que las líneas no salten mientras se escribe. El lector de pantalla recibe la frase completa, no letra a letra.
+- Nuria alarga los comentarios (se quedan 3 segundos una vez escritos) y cambia el confeti: en lugar de caer desde arriba, sale disparado de las esquinas de abajo.
+- El confeti se dibuja en un `canvas` que se elimina al terminar. De momento usa los colores de Tess.
+- Con movimiento reducido no hay flotado, empuje, parallax, máquina de escribir ni confeti.
+
+### 18 de diciembre de 2026: maniquí, Miguel Ángel y caracol de About
+
+- El maniquí saluda con una sola imagen, usada dos veces: el cuerpo sin antebrazo y el antebrazo recortado, que gira sobre el codo. El saludo siempre termina, aunque el ratón se vaya a mitad.
+- El maniquí saluda con el hover y también al aparecer con el scroll, en todas las pantallas. Sin ratón, el extintor sale cuando el retrato llega al centro de la pantalla.
+- El caracol recorre un 5,5 % del título por segundo, así tarda lo mismo en móvil que en una pantalla grande. No sale del título. Nuria lo ve pequeño en móvil y tablet, así que se amplía ahí sin quitarle recorrido.
 
 ## Uso de los agentes
 

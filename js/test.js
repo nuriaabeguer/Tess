@@ -73,7 +73,6 @@ const SITIOS = {
   2: [[[18, 26], [28, 16]], [[80, 74], [72, 83]]],
 };
 
-const azar = (minimo, maximo) => minimo + Math.random() * (maximo - minimo);
 const sigueEnJuego = (objeto, codigo) =>
   [...codigo].every((letra) => objeto.dataset.codigo.includes(letra));
 
@@ -149,7 +148,7 @@ function mostrarPregunta({ conFoco = true } = {}) {
   const focoLibre = document.activeElement === document.body || formulario.contains(document.activeElement);
   formulario.reset();
   pintarPregunta(progreso.respuestas.length);
-  comentario.textContent = '';
+  borrarTexto();
   formulario.hidden = false;
   ocupado = false;
   // El foco vuelve a la primera casilla para seguir con el teclado y que se lea la pregunta nueva
@@ -202,13 +201,39 @@ function iniciarRespuestas() {
 // 5. Comentarios y resultado
 // ----------------------------------------------------------------------------
 
-const esperar = (tiempo) => new Promise((resolver) => setTimeout(resolver, tiempo));
-const tiempoDeLectura = (texto) => 1200 + texto.length * 35;
+const RITMO_TECLA = 32;
+const PAUSA_LECTURA = 3000; // con el texto ya escrito
+
+// Escribe letra a letra, con una pausa mayor al final de cada frase
+async function escribir(texto) {
+  const escrito = crear('span');
+  const pendiente = crear('span', 'test__por-escribir', texto);
+  comentario.replaceChildren(escrito, crear('span', 'test__cursor'), pendiente);
+
+  for (let i = 1; i <= texto.length; i += 1) {
+    const letra = texto[i - 1];
+    escrito.textContent = texto.slice(0, i);
+    pendiente.textContent = texto.slice(i);
+    const finDeFrase = /[.,?!]/.test(letra) && texto[i] !== '.';
+    await esperar(finDeFrase ? 260 : RITMO_TECLA);
+  }
+}
 
 async function mostrarTexto(texto) {
   formulario.hidden = true;
-  comentario.textContent = texto;
-  await esperar(tiempoDeLectura(texto));
+  aviso.textContent = texto; // el lector de pantalla lo recibe entero, no letra a letra
+  if (sinMovimiento.matches) {
+    comentario.textContent = texto;
+    await esperar(texto.length * RITMO_TECLA);
+  } else {
+    await escribir(texto);
+  }
+  await esperar(PAUSA_LECTURA);
+}
+
+function borrarTexto() {
+  comentario.textContent = '';
+  aviso.textContent = '';
 }
 
 // Decide qué toca según lo respondido: pregunta, comentario de un bloque o resultado
@@ -217,12 +242,14 @@ async function continuar(opciones) {
   const codigo = calcularCodigo(respuestas);
 
   if (codigo.length > comentados) {
+    cambiarFlotado(0);
     await mostrarTexto(COMENTARIOS[codigo.at(-1)]);
     progreso.comentados = codigo.length;
     guardarProgreso();
     if (codigo.length < PAREJAS.length) {
-      comentario.textContent = '';
+      borrarTexto();
       descartarObjetos(codigo);
+      cambiarFlotado(1);
       await esperar(PAUSA_OBJETOS);
     }
   }
@@ -245,6 +272,7 @@ async function terminar(codigo) {
 
 const formulario = $('.test__pregunta');
 const comentario = $('.test__comentario');
+const aviso = $('.test__aviso');
 const progreso = leerProgreso();
 let ocupado = false;
 

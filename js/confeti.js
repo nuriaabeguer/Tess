@@ -1,0 +1,75 @@
+// CONFETI
+// Dos cañones lo disparan desde las esquinas de abajo al llegar al resultado después de hacer el test
+
+const COLORES_CONFETI = ['#fcf496', '#fcf496', '#686852', '#1c1c1c'];
+const FRENO_AIRE = 0.0022;
+
+function lanzarConfeti() {
+  if (sinMovimiento.matches) return;
+
+  const lienzo = crear('canvas', 'confeti');
+  const pincel = lienzo.getContext('2d');
+  const densidad = Math.min(2, devicePixelRatio);
+  const ancho = innerWidth;
+  const alto = innerHeight;
+  lienzo.width = ancho * densidad;
+  lienzo.height = alto * densidad;
+  lienzo.setAttribute('aria-hidden', 'true');
+  pincel.scale(densidad, densidad);
+  document.body.append(lienzo);
+
+  // Cada papel sale de una esquina con la fuerza justa para llegar a una altura y una distancia al azar
+  const caida = 0.32 * Math.max(0.8, alto / 900); // velocidad máxima al caer, en píxeles por milisegundo
+  const cantidad = Math.min(260, Math.max(110, Math.round(ancho / 5)));
+  let papeles = Array.from({ length: cantidad }, (_, i) => {
+    const izquierda = i % 2 === 0;
+    const altura = azar(0.35, 0.95) * alto;
+    const distancia = azar(0.03, 0.7) * ancho;
+    return {
+      x: izquierda ? -10 : ancho + 10,
+      y: alto + 10,
+      vx: distancia * FRENO_AIRE * (izquierda ? 1 : -1),
+      vy: -(altura * FRENO_AIRE + caida * 2.2),
+      caida: caida * azar(0.8, 1.2),
+      espera: azar(0, 350), // el disparo no sale todo de golpe
+      ancho: azar(7, 13),
+      alto: azar(10, 20),
+      vaiven: azar(0.02, 0.07),
+      fase: azar(0, Math.PI * 2),
+      giro: azar(0, Math.PI * 2),
+      velocidadGiro: azar(-0.006, 0.006),
+      color: COLORES_CONFETI[Math.floor(azar(0, COLORES_CONFETI.length))],
+    };
+  });
+
+  let antes = performance.now();
+  const paso = (ahora) => {
+    const tiempo = Math.min(40, ahora - antes);
+    antes = ahora;
+    pincel.clearRect(0, 0, ancho, alto);
+
+    papeles.forEach((papel) => {
+      papel.espera -= tiempo;
+      if (papel.espera > 0) return;
+      // El aire frena el impulso hasta que el papel cae a velocidad constante, balanceándose
+      papel.vx -= papel.vx * FRENO_AIRE * tiempo;
+      papel.vy += (papel.caida - papel.vy) * FRENO_AIRE * tiempo;
+      papel.fase += 0.003 * tiempo;
+      papel.x += (papel.vx + Math.sin(papel.fase) * papel.vaiven) * tiempo;
+      papel.y += papel.vy * tiempo;
+      papel.giro += papel.velocidadGiro * tiempo;
+      pincel.save();
+      pincel.translate(papel.x, papel.y);
+      pincel.rotate(papel.giro);
+      pincel.scale(1, Math.cos(papel.fase * 2)); // el papel se da la vuelta al caer
+      pincel.fillStyle = papel.color;
+      pincel.fillRect(-papel.ancho / 2, -papel.alto / 2, papel.ancho, papel.alto);
+      pincel.restore();
+    });
+
+    papeles = papeles.filter((papel) => papel.vy < 0 || papel.y < alto + 30);
+    if (papeles.length) requestAnimationFrame(paso);
+    else lienzo.remove();
+  };
+  requestAnimationFrame(paso);
+}

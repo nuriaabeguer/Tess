@@ -6,7 +6,7 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** fases 1 (la base) y 2 (el test) hechas. Faltan las animaciones y los detalles.
+> **Estado:** fases 1 (la base) y 2 (el test) hechas. En la 3 (animaciones y detalles) están listos la pantalla de carga, los objetos del fondo, la máquina de escribir, el confeti (sin sonido), el maniquí, Miguel Ángel y el caracol de About.
 
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
@@ -33,6 +33,8 @@ Tess/
 ├── js/
 │   ├── index.js       Comportamiento de todas las páginas
 │   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
+│   ├── confeti.js     Confeti del resultado
+│   ├── personajes.js  Maniquí, Miguel Ángel y caracol de About
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
 ├── fonts/
@@ -198,11 +200,13 @@ Todas en CSS y JavaScript vanilla.
 
 - **Pantalla de carga:** el caracol avanza hacia la derecha sobre el número mientras sube el porcentaje. Al llegar al 100 % mira al usuario. Sigue la carga real, con una duración mínima de unos 2 segundos. Solo sale al entrar en la web.
 - **Objetos flotantes:** suben y bajan en bucle de forma sutil, cada uno a su ritmo. En el hero de inicio y en las preguntas del test. Durante los comentarios se frenan poco a poco y se quedan quietos.
+- **Empuje del ratón:** al pasar cerca, el ratón aparta un poco los objetos, que vuelven a su sitio. En Inicio y en el test; no en pantallas táctiles ni durante los comentarios.
+- **Parallax:** con el scroll, los objetos de Inicio se mueven cada uno a su velocidad y con retraso: se quedan atrás y luego alcanzan a la página. Los post-its de «Dato de archivo» de los resultados hacen lo mismo respecto al texto.
 - **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
 - **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
-- **Confeti:** cae una vez al llegar al resultado tras hacer el test. No sale al abrir un perfil desde la galería. Parte de los colores de Tess; quizá se añada alguno.
+- **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
 - **Sonido del confeti:** un matasuegras (o similar) que suena una vez junto con el confeti, corto (menos de 3 segundos) y a volumen moderado. Si el navegador bloquea el audio, el confeti sale igual, sin sonido.
-- **Maniquí (inicio):** saluda al hacer hover. El post-it «ARCHIE» va pegado a la cabeza. En móvil saluda al aparecer en pantalla.
+- **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.
 - **Miguel Ángel (About):** en reposo solo se ve el retrato. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
 - **Caracol de About:** camina despacio sobre «NO ESTAMOS LOCOS» hacia el lado donde está el ratón, sin salirse del título. Si el ratón se posa sobre él, se para y mira al usuario. En móvil camina hacia donde se toca la pantalla y mira al usuario al tocarlo.
 - **Accesibilidad:** con «reducir movimiento» activado en el dispositivo, las animaciones se suavizan o se quitan.

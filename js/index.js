@@ -8,8 +8,13 @@
 // ----------------------------------------------------------------------------
 
 const CLAVE_TEST = 'tess-test'; // progreso del test guardado en el navegador
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+const DURACION_CARGA = 1300; // lo que tarda el porcentaje en subir si todo está ya cargado
 
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
+
+const azar = (minimo, maximo) => minimo + Math.random() * (maximo - minimo);
+const esperar = (tiempo) => new Promise((resolver) => setTimeout(resolver, tiempo));
 
 function crear(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
@@ -57,8 +62,155 @@ function pintarFondo(contenedor) {
     const [vx, vy, vw, vg] = perfil.imagen.fondoVertical;
     Object.entries({ vx, vy, vw, vg }).forEach(([clave, valor]) => objeto.style.setProperty(`--${clave}`, valor));
     objeto.dataset.codigo = perfil.codigo;
+    // Cada objeto flota a su ritmo: duración, altura y punto de partida distintos
+    const ritmo = azar(4, 7);
+    objeto.style.setProperty('--ritmo', `${ritmo}s`);
+    objeto.style.setProperty('--fase', `${-azar(0, ritmo * 2)}s`);
+    objeto.style.setProperty('--flote', azar(1.5, 2.6));
+    // Parallax: los de arriba se quedan atrás con el scroll y los de abajo se adelantan,
+    // para que el borde del hero no los corte
+    const altura = Math.max(perfil.imagen.fondo[1], vy);
+    objeto.style.setProperty('--profundidad', altura < 55 ? azar(20, 65) : azar(-45, -5));
+    objeto.style.setProperty('--inercia', azar(5, 18));
     contenedor.append(objeto);
   });
+}
+
+// Frena (0) o reanuda (1) el flotado poco a poco
+let frenado;
+let flotando = true;
+function cambiarFlotado(destino) {
+  flotando = destino === 1;
+  cancelAnimationFrame(frenado);
+  const animaciones = $('.fondo__objetos')
+    .getAnimations({ subtree: true })
+    .filter((animacion) => animacion.animationName === 'flotar');
+  const inicial = animaciones[0]?.playbackRate;
+  const comienzo = performance.now();
+
+  const paso = (ahora) => {
+    const progreso = Math.min(1, (ahora - comienzo) / 1500);
+    const velocidad = inicial + (destino - inicial) * progreso;
+    animaciones.forEach((animacion) => {
+      animacion.playbackRate = velocidad;
+    });
+    if (progreso < 1) frenado = requestAnimationFrame(paso);
+  };
+  if (animaciones.length) frenado = requestAnimationFrame(paso);
+}
+
+// El ratón aparta un poco los objetos al pasar y luego vuelven a su sitio, como con un muelle
+const EMPUJE = 34; // desplazamiento máximo, en píxeles
+
+function iniciarEmpuje(contenedor) {
+  const objetos = [...contenedor.children].map((elemento) => ({ elemento, x: 0, y: 0, vx: 0, vy: 0 }));
+  let raton = null;
+  let antes = 0;
+  let activo = false;
+
+  // Hacia dónde debe ir el objeto: nada en el centro y en el borde, y lo máximo a medio camino
+  const destinoDe = ({ elemento, x, y }) => {
+    if (!raton || !flotando) return [0, 0];
+    const caja = elemento.getBoundingClientRect();
+    const dx = caja.left + caja.width / 2 - x - raton.x;
+    const dy = caja.top + caja.height / 2 - y - raton.y;
+    const distancia = Math.hypot(dx, dy) || 1;
+    const radio = Math.max(caja.width, caja.height) / 2 + 60;
+    if (distancia > radio) return [0, 0];
+    const fuerza = EMPUJE * Math.sin((distancia / radio) * Math.PI);
+    return [(dx / distancia) * fuerza, (dy / distancia) * fuerza];
+  };
+
+  const paso = (ahora) => {
+    const ritmo = Math.min(2, (ahora - antes) / 16.7); // igual de rápido en pantallas de 60 y 120 Hz
+    antes = ahora;
+    // Mientras cambian de sitio al cerrar un bloque, no se tocan
+    const deViaje = contenedor.classList.contains('fondo__objetos--viaje');
+    const destinos = deViaje ? [] : objetos.map(destinoDe);
+    let enMovimiento = deViaje;
+
+    destinos.forEach(([dx, dy], i) => {
+      const objeto = objetos[i];
+      objeto.vx = (objeto.vx + (dx - objeto.x) * 0.05 * ritmo) * 0.84 ** ritmo;
+      objeto.vy = (objeto.vy + (dy - objeto.y) * 0.05 * ritmo) * 0.84 ** ritmo;
+      objeto.x += objeto.vx * ritmo;
+      objeto.y += objeto.vy * ritmo;
+      const quieto = Math.hypot(objeto.vx, objeto.vy) < 0.02 && Math.hypot(dx - objeto.x, dy - objeto.y) < 0.2;
+      if (quieto && !dx && !dy) objeto.x = objeto.y = 0;
+      if (!quieto) enMovimiento = true;
+      objeto.elemento.style.setProperty('--ex', `${objeto.x.toFixed(2)}px`);
+      objeto.elemento.style.setProperty('--ey', `${objeto.y.toFixed(2)}px`);
+    });
+
+    activo = enMovimiento;
+    if (activo) requestAnimationFrame(paso);
+  };
+  const despertar = () => {
+    if (activo || sinMovimiento.matches) return;
+    activo = true;
+    antes = performance.now();
+    requestAnimationFrame(paso);
+  };
+
+  addEventListener('pointermove', (evento) => {
+    if (evento.pointerType !== 'mouse') return;
+    raton = { x: evento.clientX, y: evento.clientY };
+    despertar();
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    raton = null;
+    despertar();
+  });
+}
+
+// Con el scroll, los objetos del hero van cada uno a su velocidad y los post-its de «Dato de archivo»
+// se separan del texto. Además, todos van con retraso: se quedan atrás y luego alcanzan a la página.
+function iniciarParallax() {
+  const hero = $('.hero');
+  const postit = $('.ficha__dato');
+  if (!hero && !postit) return;
+
+  const objetos = hero && $('.fondo__objetos', hero);
+  let alcanzado = scrollY; // sigue al scroll, pero más despacio
+  let antes = 0;
+  let activo = false;
+
+  const pintar = () => {
+    const tope = innerHeight * 0.5;
+    const retraso = Math.min(tope, Math.max(-tope, scrollY - alcanzado)) / tope; // de −1 a 1
+    if (hero) {
+      const avance = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+      objetos.style.setProperty('--scroll', avance.toFixed(4));
+      objetos.style.setProperty('--retraso-scroll', retraso.toFixed(4));
+    }
+    if (postit) {
+      // −1 al entrar por abajo, 0 en el centro de la pantalla y 1 al salir por arriba
+      const { top } = postit.parentElement.getBoundingClientRect();
+      const centro = top + postit.offsetTop - postit.parentElement.offsetTop + postit.offsetHeight / 2;
+      const posicion = 1 - (centro / innerHeight) * 2;
+      postit.style.setProperty('--scroll', Math.min(1, Math.max(-1, posicion)).toFixed(4));
+      postit.style.setProperty('--retraso-scroll', retraso.toFixed(4));
+    }
+  };
+  const paso = (ahora) => {
+    const ritmo = Math.min(2, (ahora - antes) / 16.7);
+    antes = ahora;
+    alcanzado += (scrollY - alcanzado) * (1 - 0.93 ** ritmo);
+    activo = Math.abs(scrollY - alcanzado) > 0.5;
+    if (!activo) alcanzado = scrollY;
+    pintar();
+    if (activo) requestAnimationFrame(paso);
+  };
+  const despertar = () => {
+    if (activo || sinMovimiento.matches) return;
+    activo = true;
+    antes = performance.now();
+    requestAnimationFrame(paso);
+  };
+
+  addEventListener('scroll', despertar, { passive: true });
+  addEventListener('resize', despertar);
+  despertar();
 }
 
 // 3. Tarjetas de perfil (galería y relacionados)
@@ -99,25 +251,65 @@ function iniciarCarga(carga) {
 
   const porcentaje = $('.carga__porcentaje', carga);
   const imagenes = [...document.images].filter((imagen) => imagen.loading !== 'lazy');
-  const total = imagenes.length;
   let cargadas = 0;
+  let cerrada = false;
 
+  const mostrar = (valor) => {
+    const entero = Math.floor(valor);
+    porcentaje.textContent = `${entero}%`;
+    porcentaje.setAttribute('aria-valuenow', entero);
+    carga.style.setProperty('--avance', valor / 100);
+  };
   const cerrar = () => {
+    cerrada = true;
     carga.hidden = true;
   };
-  const avanzar = () => {
-    cargadas += 1;
-    porcentaje.textContent = `${Math.round((cargadas / total) * 100)}%`;
-    if (cargadas === total) setTimeout(cerrar, 600);
+
+  // Sube hasta un valor sin adelantarse nunca a lo que se ha cargado de verdad
+  const subir = (desde, hasta) =>
+    new Promise((resolver) => {
+      let valor = desde;
+      let antes = performance.now();
+      const paso = (ahora) => {
+        if (cerrada) return;
+        const real = (cargadas / imagenes.length) * 100;
+        const tope = Math.min(hasta, Math.max(real, valor));
+        valor = Math.min(tope, valor + ((ahora - antes) / DURACION_CARGA) * 100);
+        antes = ahora;
+        mostrar(valor);
+        if (valor < hasta) requestAnimationFrame(paso);
+        else resolver();
+      };
+      requestAnimationFrame(paso);
+    });
+
+  const animar = async () => {
+    await subir(0, 78);
+    await esperar(200);
+    mostrar(77); // se lo piensa
+    await esperar(450);
+    await subir(77, 100);
+    carga.classList.add('carga--completa');
+    await esperar(900);
+    carga.classList.add('carga--sale');
+    await esperar(400);
+    cerrar();
   };
 
   carga.hidden = false;
   $('.carga__cerrar', carga).addEventListener('click', cerrar);
   imagenes.forEach((imagen) => {
-    if (imagen.complete) return avanzar();
+    const avanzar = () => {
+      cargadas += 1;
+    };
+    if (imagen.complete) {
+      avanzar();
+      return;
+    }
     imagen.addEventListener('load', avanzar, { once: true });
     imagen.addEventListener('error', avanzar, { once: true });
   });
+  animar();
 }
 
 // 5. Formularios (recomendación y reclamación)
@@ -236,17 +428,21 @@ function pintarResultado(ficha) {
 
   $('.relacionados__lista').append(...perfil.relacionados.map((id) => crearTarjeta(buscarPerfil(id))));
   ficha.hidden = false;
-  if (esTuyo) olvidarTestTerminado();
+  // Solo al llegar del test: si se recarga la página, no vuelve a caer
+  if (esTuyo && olvidarTestTerminado()) setTimeout(lanzarConfeti, 500);
 }
 
 // Con el resultado en pantalla, el siguiente test empieza de cero. Uno a medias no se toca.
+// Devuelve si se acaba de terminar un test.
 function olvidarTestTerminado() {
   try {
     const { comentados } = JSON.parse(localStorage.getItem(CLAVE_TEST)) ?? {};
-    if (comentados === 4) localStorage.removeItem(CLAVE_TEST);
+    if (comentados !== 4) return false;
+    localStorage.removeItem(CLAVE_TEST);
   } catch {
     // Sin almacenamiento no hay nada que borrar
   }
+  return true;
 }
 
 // 7. Header fijo
@@ -289,9 +485,13 @@ const galeria = $('.galeria__lista');
 const ficha = $('.ficha');
 const carga = $('.carga');
 
-if (fondo) pintarFondo(fondo);
+if (fondo) {
+  pintarFondo(fondo);
+  iniciarEmpuje(fondo);
+}
 if (galeria) galeria.append(...PERFILES.map(crearTarjeta));
 if (ficha) pintarResultado(ficha);
 if (carga) iniciarCarga(carga);
+iniciarParallax();
 document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
 if (!$('.test')) iniciarHeader($('body > .header'));
