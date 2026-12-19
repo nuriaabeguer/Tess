@@ -36,6 +36,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [ ] Cambiar en Figma el botón de los dos formularios a «Enviar»
 - [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
 - [x] Imagen para compartir el enlace de la web (1200 × 628 px)
+- [ ] Crear la base de datos del contador en Vercel y comprobar que empieza en 001
 - [ ] Publicar la web y poner su dirección completa en los metadatos (`og:url`, `og:image` y `twitter:image`)
 - [ ] Añadir en Figma el botón «Hacer test» del header
 - [ ] Corregir en Figma los cuatro textos del repaso final (About, huevo, globo y pollo)
@@ -231,6 +232,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Nuria aprueba corregir cuatro textos que venían de Figma: «depende de a quién» en About, «la usaba» en el huevo, «los átomos de helio» en el globo y «Nº 1» en el pollo.
 - Se añaden los metadatos para compartir el enlace, como en Archie. Nuria diseña la imagen en Figma. Los títulos y las descripciones son los que ya tenía cada página.
 - Nuria pide un botón «Hacer test» en el header, con el estilo del botón del hero y en todas las páginas menos en el test. En móvil no cabe en una línea: el botón va junto al logo y los enlaces, debajo. Después pide bajar un poco la letra del menú: de 18 a 16 px en escritorio y de 13 a 12 px en móvil.
+- Nuria pide que el número de usuario sea real y que empiece en 001. Se hace un contador propio en Vercel, en lugar de usar uno ajeno, para no depender de otro servicio. Las pruebas llevan su propia cuenta, para no gastar números, y los robots no cuentan.
 - Última comprobación: sin librerías, frameworks ni recursos de otros servidores, sin enlaces internos rotos, los 16 perfiles abren bien y un test completo llega a su resultado.
 - Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
 

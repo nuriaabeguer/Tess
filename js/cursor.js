@@ -27,6 +27,7 @@ function iniciarCursor() {
   let y = -100;
   let encima = null; // el elemento que hay debajo del ratón
   let dormido = false;
+  let etiqueta = ''; // hasta saber el número, la ficha no sale
   let sueno;
   let zetas;
 
@@ -34,8 +35,13 @@ function iniciarCursor() {
 
   const presentar = () => {
     [ficha, texto].forEach((elemento) => elemento.getAnimations().forEach((animacion) => animacion.cancel()));
-    texto.textContent = `Usuario Nº ${numeroDeUsuario()}`;
+    texto.textContent = etiqueta;
+    ficha.hidden = !etiqueta;
   };
+  numeroDeUsuario().then((numero) => {
+    etiqueta = `Usuario Nº ${numero}`;
+    presentar();
+  });
 
   // Al dormirse, el texto se funde y la ficha se estira hasta su nuevo ancho, sin saltos
   const anotarInactivo = () => {

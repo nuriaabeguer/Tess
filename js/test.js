@@ -208,13 +208,14 @@ function iniciarRespuestas() {
 
 // Sala de espera: antes de la primera pregunta se da un turno, justo el siguiente
 async function esperarTurno() {
-  const numero = Number(numeroDeUsuario());
+  const numero = await numeroDeUsuario();
+  const anterior = conCeros(numero - 1);
   const turno = crear('dl', 'test__turno');
   turno.setAttribute('aria-hidden', 'true');
-  const atendido = crear('dd', '', numero - 1);
+  const atendido = crear('dd', '', anterior);
   turno.append(crear('dt', '', 'Su número:'), crear('dd', '', numero), crear('dt', '', 'Atendiendo al:'), atendido);
   $('.test').append(turno);
-  aviso.textContent = `Su número: ${numero}. Atendiendo al: ${numero - 1}.`;
+  aviso.textContent = `Su número: ${numero}. Atendiendo al: ${anterior}.`;
   await esperar(1900);
 
   atendido.textContent = numero;
