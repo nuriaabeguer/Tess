@@ -23,10 +23,10 @@ Tess nunca se ríe. Se comporta como una institución muy seria que ha dedicado 
 |---|---|
 | Reclamación enviada | «Su reclamación ha sido estudiada con detenimiento. Desestimada.» |
 | Recomendación enviada | «Recomendación archivada. Quizá la leamos.» |
-| Respuestas muy rápidas | «Has contestado en cuatro segundos. Lo haremos constar.» |
+| Cursor quieto | «Inactivo. Se hará constar.» |
 | Fuente vacía | «Sin fuentes. Como casi todo en internet.» |
 | Compartir | «Tras un riguroso análisis, se confirma que soy un pato de goma.» |
 
 ## Tú o usted
 
-Los textos de Figma tutean. El «usted» se reserva para los avisos oficiales: reclamaciones y título de la pestaña.
+Los textos de Figma tutean. El «usted» se reserva para los avisos oficiales: reclamaciones, título de la pestaña, sala de espera e informe del caracol.

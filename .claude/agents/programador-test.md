@@ -21,7 +21,7 @@ Eres el programador de Tess. Escribes JavaScript vanilla claro, sin librerías.
 ## Comprobaciones obligatorias
 
 - Los 16 perfiles se pueden alcanzar.
-- Los empates de un bloque se resuelven siempre con la pregunta clave.
+- Los empates de un bloque se resuelven con la pregunta clave. Si en ella se ha respondido «No sé», con la primera del bloque que no lo sea.
 - Quedan 16, 8, 4 y 2 objetos en cada tramo, y el resultado está siempre entre los 2 últimos.
 - El test se puede hacer solo con el teclado.
 - No hay errores en la consola.

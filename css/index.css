@@ -137,11 +137,6 @@ button {
   cursor: pointer;
 }
 
-fieldset {
-  border: 0;
-  min-width: 0;
-}
-
 [hidden] {
   display: none !important;
 }
@@ -149,7 +144,6 @@ fieldset {
 /* Igual que en Figma: las cajas de texto empiezan en la mayúscula y acaban en la línea base */
 h1,
 h2,
-h3,
 p {
   font-weight: inherit;
   text-box: trim-both cap alphabetic;
@@ -595,6 +589,11 @@ button {
   font-size: 0.875rem;
   line-height: 1.3;
   letter-spacing: 0;
+}
+
+/* El contorno del teclado es del color del texto: aquí sería negro sobre negro */
+.footer .form__boton:focus-visible {
+  outline-color: var(--blanco);
 }
 
 /* Al enviar, la respuesta ocupa el sitio de los campos y el formulario no cambia de altura */
@@ -1798,7 +1797,7 @@ body:has(.form--triturando) .header {
   }
 }
 
-/* Guarda su sitio hasta que cae, para que el título no salte */
+/* En tablet y móvil va entre el objeto y el título */
 @media (width < 60rem) {
   .sello {
     width: clamp(13rem, 66vw, 21rem);
@@ -1806,6 +1805,7 @@ body:has(.form--triturando) .header {
   }
 }
 
+/* Guarda su sitio hasta que cae, para que el título no salte */
 .sello--espera {
   visibility: hidden;
 }

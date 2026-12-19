@@ -181,7 +181,16 @@ function iniciarCompartir(perfil) {
   $('.ficha__compartir').addEventListener('click', async () => {
     popup.showModal();
     tarjeta ??= prepararTarjeta(perfil);
-    const { informe, papeles, archivo } = await tarjeta;
+    let preparada;
+    try {
+      preparada = await tarjeta;
+    } catch {
+      // Si no carga una imagen, se cierra y al volver a pulsar se intenta otra vez
+      tarjeta = undefined;
+      popup.close();
+      return;
+    }
+    const { informe, papeles, archivo } = preparada;
     // En móvil se abre el menú de compartir; en ordenador se descarga
     const seComparte = archivo && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [archivo] });
     boton.textContent = seComparte ? 'Compartir' : 'Descargar';

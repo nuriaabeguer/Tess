@@ -24,16 +24,17 @@ function crear(etiqueta, clase, texto) {
 }
 
 // El mismo número durante toda la visita: es el turno del test, la ficha del cursor y el expediente del sello
+let numeroAsignado;
 function numeroDeUsuario() {
-  const numero = String(Math.floor(azar(200, 1000)));
+  numeroAsignado ??= String(Math.floor(azar(200, 1000)));
   try {
     const guardado = sessionStorage.getItem('tess-usuario');
     if (guardado) return guardado;
-    sessionStorage.setItem('tess-usuario', numero);
+    sessionStorage.setItem('tess-usuario', numeroAsignado);
   } catch {
     // Sin almacenamiento, el número cambia en cada página
   }
-  return numero;
+  return numeroAsignado;
 }
 
 const buscarPerfil = (id) => PERFILES.find((perfil) => perfil.id === id);
@@ -580,7 +581,11 @@ function iniciarInforme(footer) {
 
   if (footer) {
     footer.append(caracol, informe);
+    // Sale ya en su sitio, sin recorrer de golpe lo andado en otras páginas
+    caracol.style.transition = 'none';
     pintar();
+    caracol.getBoundingClientRect();
+    caracol.style.transition = '';
     caracol.addEventListener('mouseenter', () => mirar(true));
     caracol.addEventListener('mouseleave', () => mirar(false));
   }

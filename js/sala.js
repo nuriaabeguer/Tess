@@ -333,7 +333,7 @@ async function iniciarSala(sala) {
     const caja = sala.getBoundingClientRect();
     const x = ((raton.x - caja.left) / caja.width) * ANCHO_SALA;
     const y = ((raton.y - caja.top) / caja.height) * ALTO_SALA;
-      return REACCIONES.find(({ alcance: [cx, cy, rx, ry], cerca }) => {
+    return REACCIONES.find(({ alcance: [cx, cy, rx, ry], cerca }) => {
       const centro = pantalla(cx, cy, cerca);
       return Math.hypot((x - centro.x) / rx, (y - centro.y) / ry) < 1;
     }) ?? null;

@@ -398,5 +398,10 @@ if (progreso.comentados) {
   descartarObjetos(calcularCodigo(progreso.respuestas).slice(0, Math.min(progreso.comentados, 3)), { animado: false });
 }
 // Quien tiene el test a medias ya hizo cola
-const cola = progreso.respuestas.length ? Promise.resolve() : esperarTurno();
-cola.then(() => continuar({ conFoco: false }));
+const hayCola = !progreso.respuestas.length;
+const cola = hayCola ? esperarTurno() : Promise.resolve();
+cola.then(() => {
+  continuar({ conFoco: false });
+  // La primera pregunta sale más tarde que la página: se avisa al lector de pantalla
+  if (hayCola) aviso.textContent = $('#test-titulo').textContent;
+});

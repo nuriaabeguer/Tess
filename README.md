@@ -6,12 +6,14 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** fases 1 (la base) y 2 (el test) hechas. En la 3 (animaciones y detalles) están listos la pantalla de carga, los objetos del fondo, la máquina de escribir, el confeti (sin sonido), el maniquí, Miguel Ángel, el caracol de About, el caracol inspector, el título de la pestaña, el sello, la tarjeta para compartir y el favicon. Falta el sonido.
+> **Estado:** web terminada y en repaso final. Falta el sonido del confeti.
 
+- **Repositorio:** [github.com/nuriaabeguer/Tess](https://github.com/nuriaabeguer/Tess)
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
 - **Agentes:** [.claude/agents](.claude/agents)
 - **Skills:** [.claude/skills](.claude/skills)
+- **Proyecto manual:** [Archie](https://archie-sigma-bay.vercel.app) ([comparación](#comparación-con-el-proyecto-manual))
 
 ## Tecnología
 
@@ -36,7 +38,7 @@ Tess/
 │   ├── trituradora.js  Trituradora de la hoja de reclamaciones
 │   ├── confeti.js     Confeti del resultado
 │   ├── compartir.js   Tarjeta para compartir y su popup
-│   ├── cursor.js      Ficha del cursor, que se duerme si nadie lo mueve
+│   ├── cursor.js      Cursor con ficha, que se duerme si nadie lo mueve
 │   ├── sala.js        Sala de los 16 objetos de Inicio, con profundidad
 │   ├── personajes.js  Maniquí, Miguel Ángel, caracol de About y gnomo
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
@@ -230,7 +232,10 @@ Imágenes del caracol, en el orden de Figma:
 ## Cambios respecto a Figma
 
 - Se corrigen las erratas de los textos.
-- Las preguntas 2, 4 y 14 usan textos nuevos, para que cada bloque tenga 3 preguntas de una letra y 2 de la otra.
+- 13 de las 20 preguntas usan textos nuevos, para que el resultado se acerque más al tipo de cada persona y cada bloque tenga 3 preguntas de una letra y 2 de la otra.
+- Cada pregunta tiene 7 casillas, y encima se ve por cuál se va («1 / 20»).
+- El botón de los formularios dice «Enviar», y la hoja de reclamaciones no pide «Fuente».
+- Los «Detalles con personalidad» no están en Figma: se propusieron y se aprobaron uno a uno.
 - La pantalla de carga dice «TESS» en lugar de «ARCHI».
 - El hero de inicio usa el título «Tenemos una teoría (rara) sobre ti». En Figma queda encima, por error, una copia de la pregunta 6.
 - El caracol de la carga mira hacia la derecha, que es hacia donde avanza.
@@ -255,6 +260,7 @@ El diseño de Figma se hizo antes y sin delegarlo en la IA que programa la web. 
 |---|---|
 | Claude Code (Claude Opus 5.5) | Análisis del diseño, lógica del test, documentación y código |
 | Conector de Figma para Claude | Lectura del diseño: medidas, textos, colores e imágenes |
+| IA de generación de imágenes (_pendiente: nombre_) | Todas las imágenes de la web |
 
 ### Agentes
 
@@ -286,28 +292,36 @@ Resumidos, en orden:
 4. **Animaciones.** Lista por páginas con qué se mueve, cuándo y qué sensación debe dar.
 5. **Personalidad.** «Quiero que dé sensación de: no sé qué estoy haciendo, no entiendo nada, pero me gusta. Muy random, con un toque muy sutil de seriedad.»
 6. **Dudas antes de empezar.** «Hazme todas las preguntas posibles, así ambos tenemos las cosas claras.»
+7. **Cursor.** «Quiero que no tenga sentido, pero que siga la estética de la web. Hagamos una lluvia de ideas.»
+8. **Correcciones.** «Has separado el sello demasiado de las imágenes y lo has hecho muy pequeño. En pantalla grande está perfecto.»
 
 ### Partes hechas con IA
 
 - Propuesta de puntuación, letras de cada pregunta y comprobación de empates.
-- Redacción de las preguntas 2, 4 y 14, aprobadas antes de usarse.
 - Propuesta de los «Detalles con personalidad», de los que se eligió una parte.
 - Este README, `PLAN.md`, los agentes y las skills.
 - El HTML, el CSS y el JavaScript de la base, a partir de las medidas de Figma.
 - La lógica del test y de los formularios, siguiendo las reglas acordadas.
+- Las animaciones y los «Detalles con personalidad».
+- Todas las correcciones del código, a petición de Nuria.
 - La redacción de 13 de las 20 preguntas, a partir de las pruebas de Nuria, en las que el resultado no coincidía con su tipo. Se inspiran en los temas que mide 16 Personalidades, con frases propias.
 - La conversión de las imágenes de Figma a WebP y sus versiones para el filtro amarillo.
 
 ### Cambios hechos a mano
 
-_Pendiente: se anotarán aquí los cambios hechos a mano en el código y los textos._
+Nuria no ha escrito ni modificado código a mano: todos los cambios se han pedido a la IA y se han revisado en el navegador. Lo que no ha hecho la IA que programa la web:
+
+- El diseño completo en Figma.
+- La idea, los 16 perfiles y los textos de partida.
+- Las imágenes, generadas aparte con IA.
+- La elección de cada detalle: qué propuestas se quedan, cuáles se descartan y cómo se ajustan.
 
 ## Comparación con el proyecto manual
 
-El proyecto manual es [**Archie**](https://archie-sigma-bay.vercel.app). _Pendiente: se completará al terminar la web._
+El proyecto manual es [**Archie**](https://archie-sigma-bay.vercel.app).
 
-- **Qué ha sido más rápido con IA:**
-- **Qué ha sido más difícil de controlar:**
-- **Qué partes del código se han tenido que corregir:**
-- **Qué resultado visual es más fiel al diseño de la PEC 3:**
-- **Qué se ha aprendido al comparar ambos procesos:**
+- **Qué ha sido más rápido con IA:** hacer el código, con muchísima diferencia.
+- **Qué ha sido más difícil de controlar:** los pequeños detalles de diseño. El entendimiento con la IA ha sido bueno, pero ha habido que pedirle correcciones.
+- **Qué partes del código se han tenido que corregir:** sobre todo detalles visuales, como el header y el footer, el tamaño y la posición del sello en tablet y móvil, o la forma en que se duerme el cursor. Cada corrección está en [PLAN.md](PLAN.md#historial).
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** los dos son fieles. Tess añade animaciones que al principio no estaban pensadas.
+- **Qué se ha aprendido al comparar ambos procesos:** que, con conocimientos de diseño, la IA es un complemento perfecto para llevar el diseño a la realidad.

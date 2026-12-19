@@ -39,7 +39,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 ### Por decidir
 
 - [ ] Estilo de la casilla marcada y de los errores de formulario (Archie no los tiene)
-- [ ] Colores del confeti
+- [x] Colores del confeti: los de Tess
 - [ ] Enlace de Instagram (de momento, `#`)
 
 ### Por comprobar
@@ -48,9 +48,9 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Documentación
 
-- [ ] Confirmar con qué herramienta se generaron las imágenes
-- [ ] Anotar los cambios hechos a mano
-- [ ] Escribir la comparación con el proyecto manual (Archie)
+- [ ] Poner el nombre de la IA con la que se generaron las imágenes
+- [x] Anotar los cambios hechos a mano
+- [x] Escribir la comparación con el proyecto manual (Archie)
 
 ## Historial
 
@@ -217,6 +217,13 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - No se duerme al escribir, con el popup abierto ni mientras pasa el caracol inspector.
 - El turno de la sala de espera, la ficha y el sello comparten el mismo número durante toda la visita.
 
+### 19 de diciembre de 2026: repaso final
+
+- El agente revisor-calidad revisa el código, los textos y la documentación. Se corrigen cinco fallos: el contorno de «Enviar» que no se veía con el teclado, la primera pregunta que no se anunciaba al lector de pantalla, el número de usuario que cambiaba con el almacenamiento bloqueado, la tarjeta de compartir en blanco si fallaba una imagen y el caracol del footer, que corría al cargar la página.
+- El agente revisor-responsive no llega a terminar. La medición se hace directamente: seis páginas en diez tamaños, de 320 a 2560 px, sin desplazamiento horizontal, imágenes rotas ni errores.
+- También se miden la tarjeta de compartir y los comentarios del test en siete tamaños, y el texto al 200 % en cinco: nada se sale de la pantalla. Quedan por probar Safari, Firefox, un móvil y un lector de pantalla reales.
+- Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
+
 ## Uso de los agentes
 
 Se anota cada vez que un agente trabaja en el proyecto.
@@ -225,3 +232,5 @@ Se anota cada vez que un agente trabaja en el proyecto.
 |---|---|---|---|
 | 18 dic 2026 | revisor-responsive | Revisar las cinco páginas en 11 anchos | 9 hallazgos: post-it que tapaba texto en tablet, huecos en textos justificados, zonas táctiles pequeñas y texto al 200 %, entre otros. Corregidos en `css/index.css`, salvo el opcional de los huecos en párrafos |
 | 18 dic 2026 | revisor-calidad | Revisar el código del test y de los formularios | 7 hallazgos: formulario sin respuesta con el almacenamiento bloqueado, foco que se movía solo, casillas que no respondían a un lector de pantalla y textos que podían no leerse, entre otros. Corregidos, salvo el de las dos pestañas, que se acepta. Falta probarlo con un lector de pantalla real |
+| 19 dic 2026 | revisor-calidad | Revisión final del código, los textos y la documentación | 5 fallos corregidos y documentación puesta al día. Quedan 4 textos por decidir |
+| 19 dic 2026 | revisor-responsive | Revisión final en todos los tamaños | Sin terminar: se cerró la sesión. La medición se hizo sin el agente |
