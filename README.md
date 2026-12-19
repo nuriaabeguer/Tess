@@ -33,6 +33,7 @@ Tess/
 ├── js/
 │   ├── index.js       Comportamiento de todas las páginas
 │   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
+│   ├── trituradora.js  Trituradora de la hoja de reclamaciones
 │   ├── confeti.js     Confeti del resultado
 │   ├── compartir.js   Tarjeta para compartir y su popup
 │   ├── sala.js        Sala de los 16 objetos de Inicio, con profundidad
@@ -175,7 +176,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 ## Comportamientos acordados
 
 - **Formularios:** validan los campos y simulan el envío. No mandan datos a ningún sitio. Al enviar una recomendación: «Recomendación archivada. Quizá la leamos.»
-- **Campo «Fuente»:** pide una URL o algo que fundamente lo que se escribe. Es opcional y responde con alguna broma según lo que se ponga o si se deja vacío.
+- **Campo «Fuente»:** solo en el formulario del footer. Pide una URL o algo que fundamente lo que se escribe. Es opcional y responde con alguna broma según lo que se ponga o si se deja vacío.
 - **Progreso del test:** se guarda en el navegador. Si se recarga la página o falla la conexión, continúa donde estaba.
 - **Perfil abierto desde la galería o desde los relacionados:** usa la misma página, pero el título es «Un cono de tráfico» en lugar de «¡Eres un cono de tráfico!», el botón es «Hacer test» en lugar de «Compartir resultado» y no aparecen la hoja de reclamaciones, el sello, el confeti ni el sonido.
 - **Estados de botones, enlaces y campos:** como en [Archie](https://archie-sigma-bay.vercel.app). Botones y enlaces bajan la opacidad a 0,7 con el hover y a 0,6 al pulsar, con transición suave y contorno visible con el teclado. En los campos, la línea inferior se vuelve amarilla al escribir.
@@ -189,7 +190,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 
 Tess nunca se ríe: se comporta como una institución muy seria que ha concluido que eres un pato de goma. Los textos son provisionales.
 
-- **Reclamación desestimada:** al enviar la hoja de reclamaciones, la respuesta es casi inmediata: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
+- **Reclamación desestimada:** al enviar la hoja de reclamaciones, pasa por la trituradora y a los 3 segundos llega la respuesta: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
 - **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Entre una y otra pasan al menos 5 preguntas. Se puede responder mientras tanto.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
@@ -208,6 +209,7 @@ Todas en CSS y JavaScript vanilla.
 - **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
 - **Sonido del confeti:** un matasuegras (o similar) que suena una vez junto con el confeti, corto (menos de 3 segundos) y a volumen moderado. Si el navegador bloquea el audio, el confeti sale igual, sin sonido.
 - **Sala de los 16 objetos (inicio):** la foto del grupo tiene profundidad y la cámara gira un poco con el ratón; en móvil se mece sola y acompaña al scroll. Algunos objetos reaccionan al pasar el ratón o tocarlos, de uno en uno: el teléfono suena, la piña se sacude las hojas, el huevo se tambalea y en la bola nieva. El globo levita y, si se toca, se suelta, sale volando de la foto y a los pocos segundos vuelve como si nada. Está hecho con WebGL, que ya viene en el navegador: una sola foto y un mapa en grises que indica lo cerca que está cada punto. Los objetos que se mueven tienen su silueta aparte y rellenado lo que hay detrás, para no arrastrar el fondo. Si no puede funcionar, se ve la foto normal.
+- **Trituradora de reclamaciones:** al enviar la hoja, lo escrito baja convertido en papel hasta el botón «Enviar», que se lo traga, se atasca un momento y lo saca por debajo hecho tiras. Las tiras caen por delante del footer. Con movimiento reducido, la respuesta sale directamente.
 - **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.
 - **Miguel Ángel (About):** en reposo solo se ve el retrato. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
 - **Caracol de About:** camina despacio sobre «NO ESTAMOS LOCOS» hacia el lado donde está el ratón, sin salirse del título. Si el ratón se posa sobre él, se para y mira al usuario. En móvil camina hacia donde se toca la pantalla y mira al usuario al tocarlo.

@@ -179,6 +179,14 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Solo reacciona un objeto a la vez, y siempre por algo que hace el usuario.
 - Los enlaces a Archie se abren en otra pestaña.
 
+### 19 de diciembre de 2026: trituradora de reclamaciones
+
+- De la lluvia de ideas, Nuria elige la trituradora. No se añade ninguna pieza nueva al diseño: la trituradora es el propio botón «Enviar» y los textos son los que ya había.
+- Cada tira es una copia de la hoja recortada a su columna, así que lleva su trozo de lo que se ha escrito.
+- Nuria quita la casilla «Fuente» de la hoja de reclamaciones: ahí no aporta nada. Se queda en el formulario del footer.
+- En la primera prueba las tiras asomaban antes de tiempo y parecían una hoja entera. Se esconden hasta que toca y se separan entre sí.
+- La respuesta tarda ahora unos 3 segundos en lugar de ser inmediata. Con movimiento reducido sigue siéndolo.
+
 ## Uso de los agentes
 
 Se anota cada vez que un agente trabaja en el proyecto.

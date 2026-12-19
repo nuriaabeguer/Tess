@@ -376,8 +376,9 @@ function iniciarFormulario(formulario) {
   formulario.addEventListener('input', ({ target }) => {
     if (target.hasAttribute('aria-invalid')) pintarError(target);
   });
-  formulario.addEventListener('submit', (evento) => {
+  formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    if (formulario.classList.contains('form--triturando')) return;
     const primerError = campos.filter(pintarError)[0];
     if (primerError) {
       primerError.focus();
@@ -386,10 +387,12 @@ function iniciarFormulario(formulario) {
 
     const respuesta = crear('div', 'form__respuesta');
     respuesta.tabIndex = -1;
-    respuesta.append(
-      crear('p', '', RESPUESTAS_FORMULARIO[formulario.dataset.formulario]),
-      crear('p', '', opinarSobreFuente(formulario.elements.fuente.value.trim())),
-    );
+    respuesta.append(crear('p', '', RESPUESTAS_FORMULARIO[formulario.dataset.formulario]));
+    // Solo el formulario del footer pide una fuente
+    const { fuente } = formulario.elements;
+    if (fuente) respuesta.append(crear('p', '', opinarSobreFuente(fuente.value.trim())));
+    // La hoja de reclamaciones pasa antes por la trituradora (js/trituradora.js)
+    if (formulario.dataset.formulario === 'reclamacion' && !sinMovimiento.matches) await triturar(formulario);
     formulario.reset();
     formulario.classList.add('form--enviado');
     formulario.append(respuesta);

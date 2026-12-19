@@ -598,7 +598,7 @@ button {
 }
 
 /* Al enviar, la respuesta ocupa el sitio de los campos y el formulario no cambia de altura */
-.form--enviado > :not(.form__respuesta) {
+.form--enviado > :not(.form__respuesta, .trituradora) {
   visibility: hidden;
 }
 
@@ -1610,6 +1610,66 @@ html:has(.pagina-test) {
     line-height: 1.3;
     letter-spacing: 0.035em;
     text-transform: uppercase;
+  }
+}
+
+/* La trituradora (js/trituradora.js): la hoja entra por arriba del botón y sale por debajo en tiras */
+.reclamaciones:has(.form--triturando) {
+  position: relative;
+  /* Las tiras cuelgan por delante del footer */
+  z-index: 4;
+}
+
+body:has(.form--triturando) .header {
+  z-index: 5;
+}
+
+.form--triturando {
+  > .form__campos {
+    visibility: hidden;
+  }
+
+  > .form__boton {
+    position: relative;
+    z-index: 1;
+    visibility: visible;
+    /* Deja sitio para ver salir las tiras */
+    scroll-margin-bottom: 11rem;
+  }
+}
+
+.trituradora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.trituradora__entrada,
+.trituradora__salida {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.trituradora__entrada {
+  clip-path: inset(-10rem -10rem 0);
+}
+
+.trituradora__salida {
+  clip-path: inset(0 -10rem -100rem);
+  transform-origin: 50% 0;
+}
+
+.trituradora__hoja {
+  position: absolute;
+  top: calc(var(--margen-hoja) * -1);
+  inset-inline: calc(var(--margen-hoja) * -1);
+  padding: var(--margen-hoja);
+  background: var(--amarillo);
+  transform-origin: 50% 0;
+
+  .trituradora__salida & {
+    top: 0;
+    transform: translateY(-100%);
   }
 }
 
