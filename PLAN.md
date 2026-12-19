@@ -37,6 +37,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
 - [x] Imagen para compartir el enlace de la web (1200 × 628 px)
 - [ ] Publicar la web y poner su dirección completa en los metadatos (`og:url`, `og:image` y `twitter:image`)
+- [ ] Añadir en Figma el botón «Hacer test» del header
 - [ ] Corregir en Figma los cuatro textos del repaso final (About, huevo, globo y pollo)
 - [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
 
@@ -229,6 +230,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Nuria aporta el sonido del matasuegras. Se le quita el silencio de los extremos, se pasa de 39 a 16 KB y suena con el disparo del confeti.
 - Nuria aprueba corregir cuatro textos que venían de Figma: «depende de a quién» en About, «la usaba» en el huevo, «los átomos de helio» en el globo y «Nº 1» en el pollo.
 - Se añaden los metadatos para compartir el enlace, como en Archie. Nuria diseña la imagen en Figma. Los títulos y las descripciones son los que ya tenía cada página.
+- Nuria pide un botón «Hacer test» en el header, con el estilo del botón del hero y en todas las páginas menos en el test. En móvil no cabe en una línea: el botón va junto al logo y los enlaces, debajo. Después pide bajar un poco la letra del menú: de 18 a 16 px en escritorio y de 13 a 12 px en móvil.
 - Última comprobación: sin librerías, frameworks ni recursos de otros servidores, sin enlaces internos rotos, los 16 perfiles abren bien y un test completo llega a su resultado.
 - Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
 

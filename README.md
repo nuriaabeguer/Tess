@@ -236,6 +236,7 @@ Imágenes del caracol, en el orden de Figma:
 - Cada pregunta tiene 7 casillas, y encima se ve por cuál se va («1 / 20»).
 - El botón de los formularios dice «Enviar», y la hoja de reclamaciones no pide «Fuente».
 - Los «Detalles con personalidad» no están en Figma: se propusieron y se aprobaron uno a uno.
+- El header lleva un botón «Hacer test» en todas las páginas, menos en el test.
 - La pantalla de carga dice «TESS» en lugar de «ARCHI».
 - El hero de inicio usa el título «Tenemos una teoría (rara) sobre ti». En Figma queda encima, por error, una copia de la pregunta 6.
 - El caracol de la carga mira hacia la derecha, que es hacia donde avanza.
