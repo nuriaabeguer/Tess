@@ -6,7 +6,7 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** web terminada y en repaso final.
+> **Estado:** web terminada.
 
 - **Repositorio:** [github.com/nuriaabeguer/Tess](https://github.com/nuriaabeguer/Tess)
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
@@ -18,7 +18,7 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 ## Tecnología
 
 - HTML, CSS y JavaScript vanilla.
-- Sin librerías ni frameworks.
+- Sin librerías ni frameworks. La web no carga código, tipografías ni imágenes de otros servidores.
 - Responsive: de móviles a pantallas grandes.
 
 ## Estructura
@@ -191,7 +191,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 
 ## Detalles con personalidad
 
-Tess nunca se ríe: se comporta como una institución muy seria que ha concluido que eres un pato de goma. Los textos son provisionales.
+Tess nunca se ríe: se comporta como una institución muy seria que ha concluido que eres un pato de goma.
 
 - **Reclamación desestimada:** al enviar la hoja de reclamaciones, pasa por la trituradora y a los 3 segundos llega la respuesta: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
@@ -213,8 +213,8 @@ Todas en CSS y JavaScript vanilla.
 - **Parallax:** con el scroll, los objetos de Inicio se mueven cada uno a su velocidad y con retraso: se quedan atrás y luego alcanzan a la página. Los post-its de los resultados («Dato de archivo») y de About hacen lo mismo respecto al texto.
 - **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
 - **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
-- **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
-- **Sonido del confeti:** un matasuegras que suena una vez junto con el confeti, de menos de 1 segundo y a medio volumen. Si el navegador bloquea el audio, el confeti sale igual, sin sonido. Con movimiento reducido no hay ni confeti ni sonido. El archivo original es de Universfield.
+- **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Usa los colores de Tess.
+- **Sonido del confeti:** un matasuegras que suena una vez junto con el confeti, de menos de 1 segundo y a medio volumen. Si el navegador bloquea el audio, el confeti sale igual, sin sonido. Con movimiento reducido no hay ni confeti ni sonido. El archivo original es de Universfield, descargado de [Pixabay](https://pixabay.com).
 - **Sala de los 16 objetos (inicio):** la foto del grupo tiene profundidad y la cámara gira un poco con el ratón; en móvil se mece sola y acompaña al scroll. Algunos objetos reaccionan al pasar el ratón o tocarlos, de uno en uno: el teléfono suena, la piña se sacude las hojas, el huevo se tambalea y en la bola nieva. El globo levita y, si se toca, se suelta, sale volando de la foto y a los pocos segundos vuelve como si nada. Está hecho con WebGL, que ya viene en el navegador: una sola foto y un mapa en grises que indica lo cerca que está cada punto. Los objetos que se mueven tienen su silueta aparte y rellenado lo que hay detrás, para no arrastrar el fondo. Si no puede funcionar, se ve la foto normal.
 - **Trituradora de reclamaciones:** al enviar la hoja, lo escrito baja convertido en papel hasta el botón «Enviar», que se lo traga, se atasca un momento y lo saca por debajo hecho tiras. Las tiras caen por delante del footer. Con movimiento reducido, la respuesta sale directamente.
 - **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.

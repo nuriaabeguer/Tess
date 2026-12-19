@@ -11,7 +11,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [x] **0. Definición:** contexto, revisión de Figma, lógica del test y comportamientos
 - [x] **1. Base:** todas las páginas fieles a Figma y responsive
 - [x] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
-- [ ] **3. Animaciones y detalles:** página por página, empezando por el caracol
+- [x] **3. Animaciones y detalles:** página por página, empezando por el caracol
 - [ ] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
 
 ## Pendiente
@@ -22,7 +22,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [x] Archivo de Overused Grotesk dentro de la carpeta `Tess`
 - [x] Enlace de la web de Archie
 - [x] Descargar IBM Plex Mono (Regular, Medium y Bold) de Google Fonts
-- [ ] Confirmar con el profesor si se permiten librerías (por ahora, no se usan)
+- [x] Librerías: no se usa ninguna
 
 ### Diseños y archivos
 
@@ -31,17 +31,18 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [x] Tarjeta para compartir (1080 × 1920 px)
 - [ ] Revisar el popup de la tarjeta: no está en Figma
 - [x] Audio del confeti
-- [ ] Confirmar de qué web sale el audio y su licencia
+- [x] Origen del audio: Pixabay, autor Universfield
 - [ ] Actualizar en Figma las preguntas (lista en el README), las 7 casillas y el contador «1 / 20»
 - [ ] Cambiar en Figma el botón de los dos formularios a «Enviar»
 - [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
+- [ ] Corregir en Figma los cuatro textos del repaso final (About, huevo, globo y pollo)
 - [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
 
 ### Por decidir
 
 - [ ] Estilo de la casilla marcada y de los errores de formulario (Archie no los tiene)
 - [x] Colores del confeti: los de Tess
-- [ ] Enlace de Instagram (de momento, `#`)
+- [x] Enlace de Instagram: lleva a la pantalla de inicio de sesión general, porque Tess es ficticia y no tiene cuenta
 
 ### Por comprobar
 
@@ -224,6 +225,8 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El agente revisor-responsive no llega a terminar. La medición se hace directamente: seis páginas en diez tamaños, de 320 a 2560 px, sin desplazamiento horizontal, imágenes rotas ni errores.
 - También se miden la tarjeta de compartir y los comentarios del test en siete tamaños, y el texto al 200 % en cinco: nada se sale de la pantalla. Quedan por probar Safari, Firefox, un móvil y un lector de pantalla reales.
 - Nuria aporta el sonido del matasuegras. Se le quita el silencio de los extremos, se pasa de 39 a 16 KB y suena con el disparo del confeti.
+- Nuria aprueba corregir cuatro textos que venían de Figma: «depende de a quién» en About, «la usaba» en el huevo, «los átomos de helio» en el globo y «Nº 1» en el pollo.
+- Última comprobación: sin librerías, frameworks ni recursos de otros servidores, sin enlaces internos rotos, los 16 perfiles abren bien y un test completo llega a su resultado.
 - Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
 
 ## Uso de los agentes
@@ -234,5 +237,5 @@ Se anota cada vez que un agente trabaja en el proyecto.
 |---|---|---|---|
 | 18 dic 2026 | revisor-responsive | Revisar las cinco páginas en 11 anchos | 9 hallazgos: post-it que tapaba texto en tablet, huecos en textos justificados, zonas táctiles pequeñas y texto al 200 %, entre otros. Corregidos en `css/index.css`, salvo el opcional de los huecos en párrafos |
 | 18 dic 2026 | revisor-calidad | Revisar el código del test y de los formularios | 7 hallazgos: formulario sin respuesta con el almacenamiento bloqueado, foco que se movía solo, casillas que no respondían a un lector de pantalla y textos que podían no leerse, entre otros. Corregidos, salvo el de las dos pestañas, que se acepta. Falta probarlo con un lector de pantalla real |
-| 19 dic 2026 | revisor-calidad | Revisión final del código, los textos y la documentación | 5 fallos corregidos y documentación puesta al día. Quedan 4 textos por decidir |
+| 19 dic 2026 | revisor-calidad | Revisión final del código, los textos y la documentación | 5 fallos corregidos, 4 textos corregidos tras consultarlo con Nuria y documentación puesta al día |
 | 19 dic 2026 | revisor-responsive | Revisión final en todos los tamaños | Sin terminar: se cerró la sesión. La medición se hizo sin el agente |
