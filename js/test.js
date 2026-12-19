@@ -206,6 +206,26 @@ function iniciarRespuestas() {
   formulario.addEventListener('submit', (evento) => evento.preventDefault());
 }
 
+// Sala de espera: antes de la primera pregunta se da un turno, justo el siguiente
+async function esperarTurno() {
+  const numero = Number(numeroDeUsuario());
+  const turno = crear('dl', 'test__turno');
+  turno.setAttribute('aria-hidden', 'true');
+  const atendido = crear('dd', '', numero - 1);
+  turno.append(crear('dt', '', 'Su número:'), crear('dd', '', numero), crear('dt', '', 'Atendiendo al:'), atendido);
+  $('.test').append(turno);
+  aviso.textContent = `Su número: ${numero}. Atendiendo al: ${numero - 1}.`;
+  await esperar(1900);
+
+  atendido.textContent = numero;
+  if (!sinMovimiento.matches) {
+    atendido.animate({ translate: ['0 60%', '0 0'], opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+  }
+  await esperar(700);
+  turno.remove();
+  borrarTexto();
+}
+
 // 5. Comentarios y resultado
 // ----------------------------------------------------------------------------
 
@@ -377,4 +397,6 @@ iniciarTitulo();
 if (progreso.comentados) {
   descartarObjetos(calcularCodigo(progreso.respuestas).slice(0, Math.min(progreso.comentados, 3)), { animado: false });
 }
-continuar({ conFoco: false });
+// Quien tiene el test a medias ya hizo cola
+const cola = progreso.respuestas.length ? Promise.resolve() : esperarTurno();
+cola.then(() => continuar({ conFoco: false }));

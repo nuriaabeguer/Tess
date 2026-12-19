@@ -187,6 +187,36 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - En la primera prueba las tiras asomaban antes de tiempo y parecían una hoja entera. Se esconden hasta que toca y se separan entre sí.
 - La respuesta tarda ahora unos 3 segundos en lugar de ser inmediata. Con movimiento reducido sigue siéndolo.
 
+### 19 de diciembre de 2026: sala de espera, informe del caracol y ojos de Miguel Ángel
+
+- Nuria elige tres ideas más de la lluvia de ideas. La pregunta 21 / 20 y el gnomo no los acaba de visualizar: con una explicación más detallada, se queda solo con el gnomo.
+- La sala de espera usa la misma letra que los comentarios del test, con los objetos flotando detrás.
+- El caracol del footer avanza a 1 mm por segundo, la velocidad de uno real, así que los centímetros que se leen son los que recorre en la pantalla.
+- Los ojos de Miguel Ángel se recortan de su propio retrato. Donde estaba el iris se reconstruye el blanco del ojo y los párpados van por encima, para que la mirada no se salga.
+
+### 19 de diciembre de 2026: el gnomo
+
+- Sale solo una vez por página y no en el test, para no distraer ni competir con los caracoles.
+- Espera a que el ratón esté lejos para asomar. En pantallas táctiles no se asusta al deslizar el dedo, solo si se toca.
+- En About salía abajo del todo y se sube a la altura del retrato. En móvil, en Inicio, el gorro tocaba el texto: ahí es más pequeño y va a la derecha.
+- Comprobado con medidas en 9 anchos, de 320 a 1920 px: no pisa ningún texto ni post-it.
+
+### 19 de diciembre de 2026: el sello en tablet y móvil
+
+- Nuria ve el sello pequeño y demasiado separado del objeto. Las medidas para pantallas pequeñas no se aplicaban, porque en el CSS iban antes que las generales.
+- Ahora es más grande y sube lo que sobra debajo de cada objeto, así queda a la misma distancia en los 16 perfiles. En pantalla grande no cambia.
+
+### 19 de diciembre de 2026: el cursor
+
+- Nuria quiere un cursor absurdo que siga la estética. De seis ideas elige dos, la ficha de usuario y el cursor que se duerme, y pide añadirle zetas. Las prueba juntas en una maqueta y la aprueba.
+- La flecha era una imagen del CSS y solo se cambiaba por una copia al dormirse. Nuria ve a veces los dos a la vez, porque el del sistema no siempre se esconde con el ratón quieto. Ahora la web dibuja siempre el suyo, como en la maqueta, y el del sistema solo queda en los campos de texto y en el popup.
+- Sobre los enlaces la flecha se volvía amarilla. Nuria prefiere la mano de siempre, así que se dibuja una a juego con la flecha.
+- La ficha se escondía a los pocos segundos para no tapar texto. A Nuria no le convence y se queda siempre visible.
+- A Nuria no le salían las zetas: con el ratón quieto, el navegador avisa igualmente de movimientos mínimos y eso lo despertaba. Ahora solo cuenta a partir de 4 píxeles.
+- Con la ficha fija, dormirse daba un golpe: el texto cambiaba en seco y la mano pasaba a ser flecha. Ahora el texto se funde, la ficha se estira y la mano también se tumba.
+- No se duerme al escribir, con el popup abierto ni mientras pasa el caracol inspector.
+- El turno de la sala de espera, la ficha y el sello comparten el mismo número durante toda la visita.
+
 ## Uso de los agentes
 
 Se anota cada vez que un agente trabaja en el proyecto.

@@ -1,5 +1,5 @@
 // PERSONAJES
-// 1. Maniquí de Inicio  2. Miguel Ángel  3. Caracol de About
+// 1. Maniquí de Inicio  2. Miguel Ángel  3. Caracol de About  4. Gnomo
 
 // 1. Maniquí: saluda al pasar el ratón y cada vez que aparece con el scroll
 // ----------------------------------------------------------------------------
@@ -30,6 +30,41 @@ function iniciarRetrato(retrato) {
     },
     { rootMargin: '-45% 0px -45% 0px' },
   ).observe(retrato);
+  iniciarOjos(retrato);
+}
+
+// Los ojos siguen al ratón (o al dedo). Son tres capas sobre el cuadro: el blanco de los ojos,
+// el iris, que se mueve, y los párpados, que lo tapan.
+const GIRO_OJOS = { izquierda: 12, derecha: 20, vertical: 5 }; // en píxeles de la imagen original
+
+async function iniciarOjos(retrato) {
+  if (sinMovimiento.matches) return;
+  const ojos = crear('div', 'about__ojos');
+  const capas = ['fondo', 'iris', 'parpados'].map((nombre) => {
+    const capa = crear('img');
+    capa.alt = '';
+    capa.src = `media/miguel-angel-${nombre}.webp`;
+    return capa;
+  });
+  ojos.append(...capas);
+  try {
+    await Promise.all(capas.map((capa) => capa.decode()));
+  } catch {
+    return; // sin las tres capas, se queda el cuadro tal cual
+  }
+  $('img', retrato).after(ojos);
+
+  const mirar = ({ clientX, clientY }) => {
+    const { left, top, width, height } = ojos.getBoundingClientRect();
+    const lejos = innerWidth * 0.35; // a esta distancia, la mirada ya no gira más
+    const limitar = (valor) => Math.min(1, Math.max(-1, valor / lejos));
+    const x = limitar(clientX - left - width / 2);
+    const y = limitar(clientY - top - height / 2);
+    ojos.style.setProperty('--mirada-x', (x * (x < 0 ? GIRO_OJOS.izquierda : GIRO_OJOS.derecha)).toFixed(2));
+    ojos.style.setProperty('--mirada-y', (y * GIRO_OJOS.vertical).toFixed(2));
+  };
+  addEventListener('pointermove', mirar, { passive: true });
+  addEventListener('pointerdown', mirar, { passive: true });
 }
 
 // 3. Caracol: camina sobre el título hacia el ratón y, si se posa encima, se para y mira
@@ -109,9 +144,94 @@ function iniciarCaracol(caracol) {
   });
 }
 
+// 4. Gnomo: asoma una vez en cada página y se esconde en cuanto alguien se acerca
+// ----------------------------------------------------------------------------
+
+const DISTANCIA_SUSTO = 90; // del borde del gnomo al ratón, en píxeles
+const ESPERA_GNOMO = 900;
+
+// Detrás de qué se esconde en cada página. La postura de cada sitio está en el CSS.
+function buscarEscondite() {
+  const inicio = $('.resultados');
+  if (inicio) return [inicio, 'sobre-amarillo'];
+  const about = $('.about');
+  if (about) return [about, 'de-lado'];
+  const relacionados = $('.relacionados');
+  if (relacionados) return [relacionados, 'boca-abajo'];
+  const tarjetas = $('.galeria__lista');
+  if (!tarjetas) return [];
+  // Con cuatro columnas hay un hueco encima de la cuarta tarjeta; con menos, se asoma por la primera
+  const columnas = getComputedStyle(tarjetas).gridTemplateColumns.split(' ').length;
+  return [tarjetas.children[columnas === 4 ? 3 : 0], 'sobre-tarjeta'];
+}
+
+function iniciarGnomo() {
+  const [escondite, postura] = buscarEscondite();
+  if (!escondite) return;
+
+  const gnomo = crear('div', `gnomo gnomo--${postura}`);
+  const imagen = crear('img');
+  imagen.alt = '';
+  imagen.src = 'media/gnomo.webp';
+  gnomo.append(imagen);
+  escondite.append(gnomo);
+
+  let puntero = null;
+  let aLaVista = false;
+  let asomado = false;
+  let espera;
+
+  const estaCerca = () => {
+    if (!puntero) return false;
+    const { left, right, top, bottom } = gnomo.getBoundingClientRect();
+    const dx = Math.max(left - puntero.x, 0, puntero.x - right);
+    const dy = Math.max(top - puntero.y, 0, puntero.y - bottom);
+    return Math.hypot(dx, dy) < DISTANCIA_SUSTO;
+  };
+  // Solo sale si está a la vista y no hay nadie cerca
+  const intentar = () => {
+    clearTimeout(espera);
+    if (!aLaVista || asomado) return;
+    espera = setTimeout(() => {
+      if (estaCerca()) {
+        intentar();
+        return;
+      }
+      asomado = true;
+      gnomo.classList.add('gnomo--asoma');
+    }, ESPERA_GNOMO);
+  };
+  const vigilante = new IntersectionObserver(
+    ([entrada]) => {
+      aLaVista = entrada.isIntersecting;
+      intentar();
+    },
+    { threshold: 1, rootMargin: '-64px 0px 0px' },
+  );
+  const oyentes = new AbortController();
+  const comprobar = () => {
+    if (!asomado || !estaCerca()) return;
+    gnomo.classList.remove('gnomo--asoma');
+    vigilante.disconnect();
+    oyentes.abort(); // hasta la próxima página
+  };
+  const seguir = ({ clientX, clientY }) => {
+    puntero = { x: clientX, y: clientY };
+    comprobar();
+  };
+
+  vigilante.observe(gnomo);
+  const opciones = { passive: true, signal: oyentes.signal };
+  // En pantallas táctiles solo se asusta si lo tocan, no al deslizar el dedo
+  addEventListener('pointermove', (evento) => evento.pointerType === 'mouse' && seguir(evento), opciones);
+  addEventListener('click', seguir, opciones);
+  addEventListener('scroll', comprobar, opciones);
+}
+
 const maniqui = $('.proyecto__maniqui');
 const retrato = $('.about__retrato');
 const caracolAbout = $('.about__caracol');
 if (maniqui) iniciarManiqui(maniqui);
 if (retrato) iniciarRetrato(retrato);
 if (caracolAbout) iniciarCaracol(caracolAbout);
+iniciarGnomo();

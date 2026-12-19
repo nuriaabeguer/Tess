@@ -1,6 +1,6 @@
 // TESS
 // 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo
-// 8. Inicio de cada página
+// 8. Caracol del footer  9. Inicio de cada página
 
 // El test tiene su propio archivo: js/test.js
 
@@ -21,6 +21,19 @@ function crear(etiqueta, clase, texto) {
   if (clase) elemento.className = clase;
   if (texto) elemento.textContent = texto;
   return elemento;
+}
+
+// El mismo número durante toda la visita: es el turno del test, la ficha del cursor y el expediente del sello
+function numeroDeUsuario() {
+  const numero = String(Math.floor(azar(200, 1000)));
+  try {
+    const guardado = sessionStorage.getItem('tess-usuario');
+    if (guardado) return guardado;
+    sessionStorage.setItem('tess-usuario', numero);
+  } catch {
+    // Sin almacenamiento, el número cambia en cada página
+  }
+  return numero;
 }
 
 const buscarPerfil = (id) => PERFILES.find((perfil) => perfil.id === id);
@@ -444,14 +457,25 @@ function pintarResultado(ficha) {
   iniciarCompartir(perfil);
   // Solo al llegar del test: si se recarga la página, el sello ya está puesto y no hay confeti
   const recienTerminado = olvidarTestTerminado();
-  ponerSello(recienTerminado);
+  ponerSello(perfil, recienTerminado);
+}
+
+// Parte del recuadro de la imagen que queda vacía por debajo del objeto. Cada objeto tiene su altura,
+// y en móvil y tablet el sello se acerca lo que sobra (css/index.css, apartado 10).
+function huecoBajoObjeto({ imagen }) {
+  const [, y, ancho, giro] = imagen.ficha;
+  const [w, h] = imagen.medidas;
+  const angulo = Math.abs(giro * Math.PI) / 180;
+  const altura = (ancho / 100) * (Math.sin(angulo) + (h / w) * Math.cos(angulo)) * (634 / 736);
+  return Math.max(0, 1 - y / 100 - altura / 2);
 }
 
 // El sello cae sobre el título y, con el golpe, salta el confeti
-async function ponerSello(recienTerminado) {
+async function ponerSello(perfil, recienTerminado) {
   const sello = $('.sello');
-  $('.sello__numero', sello).textContent = numeroDeExpediente(recienTerminado);
+  $('.sello__numero', sello).textContent = numeroDeUsuario();
   sello.hidden = false;
+  $('.ficha__portada').style.setProperty('--sobra', huecoBajoObjeto(perfil).toFixed(3));
   if (recienTerminado) {
     sello.classList.add('sello--espera');
     $('img', sello).loading = 'eager';
@@ -467,19 +491,6 @@ async function ponerSello(recienTerminado) {
   ];
   await sello.animate(golpe, { duration: 420, easing: 'ease-in' }).finished;
   lanzarConfeti();
-}
-
-// Cada test terminado tiene su número, que se mantiene al recargar
-function numeroDeExpediente(nuevo) {
-  const numero = String(Math.floor(azar(1, 1000))).padStart(3, '0');
-  try {
-    const guardado = sessionStorage.getItem('tess-expediente');
-    if (guardado && !nuevo) return guardado;
-    sessionStorage.setItem('tess-expediente', numero);
-  } catch {
-    // Sin almacenamiento, el número cambia al recargar
-  }
-  return numero;
 }
 
 // Con el resultado en pantalla, el siguiente test empieza de cero. Uno a medias no se toca.
@@ -527,7 +538,65 @@ function iniciarHeader(header) {
   actualizar();
 }
 
-// 8. Inicio de cada página
+// 8. Caracol del footer
+// ----------------------------------------------------------------------------
+
+// Camina por el borde del footer a la velocidad de un caracol de verdad: 1 mm por segundo.
+// La distancia es la de toda la visita, aunque se cambie de página.
+const CM_POR_SEGUNDO = 0.1;
+const PIXELES_POR_CM = 96 / 2.54;
+
+function iniciarInforme(footer) {
+  let segundos = 0;
+  try {
+    segundos = Number(sessionStorage.getItem('tess-visita')) || 0;
+  } catch {
+    // Sin almacenamiento, cada página cuenta por su lado
+  }
+
+  const caracol = crear('img', 'footer__caracol');
+  caracol.alt = '';
+  const informe = crear('p', 'footer__informe');
+  let mirando = false;
+
+  const pintar = () => {
+    const distancia = segundos * CM_POR_SEGUNDO;
+    const texto = distancia < 100 ? `${Math.floor(distancia)} cm` : `${(distancia / 100).toFixed(2).replace('.', ',')} m`;
+    informe.textContent = `Durante su visita, el caracol ha recorrido ${texto}.`;
+
+    // Al llegar al final del borde, da la vuelta
+    const recorrido = Math.max(1, footer.clientWidth - caracol.offsetWidth);
+    const tramo = (distancia * PIXELES_POR_CM) % (recorrido * 2);
+    const deVuelta = tramo > recorrido;
+    const ruta = `media/caracol-${mirando ? 'mira-' : ''}${deVuelta ? 'izquierda' : 'derecha'}.webp`;
+    if (caracol.getAttribute('src') !== ruta) caracol.src = ruta;
+    caracol.style.translate = `${deVuelta ? recorrido * 2 - tramo : tramo}px`;
+  };
+  // Si el ratón se posa encima, se para y mira
+  const mirar = (valor) => {
+    mirando = valor;
+    pintar();
+  };
+
+  if (footer) {
+    footer.append(caracol, informe);
+    pintar();
+    caracol.addEventListener('mouseenter', () => mirar(true));
+    caracol.addEventListener('mouseleave', () => mirar(false));
+  }
+  setInterval(() => {
+    if (document.hidden || mirando) return;
+    segundos += 1;
+    try {
+      sessionStorage.setItem('tess-visita', segundos);
+    } catch {
+      // Se sigue contando en esta página
+    }
+    if (footer) pintar();
+  }, 1000);
+}
+
+// 9. Inicio de cada página
 // ----------------------------------------------------------------------------
 
 const fondo = $('.fondo__objetos');
@@ -544,4 +613,5 @@ if (ficha) pintarResultado(ficha);
 if (carga) iniciarCarga(carga);
 iniciarParallax();
 document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
+iniciarInforme($('.footer')); // en el test no hay footer, pero el tiempo también cuenta
 if (!$('.test')) iniciarHeader($('body > .header'));

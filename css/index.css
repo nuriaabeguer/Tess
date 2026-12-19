@@ -769,6 +769,28 @@ button {
   }
 }
 
+/* Informe del caracol (js/index.js): camina por el borde y debajo se cuenta lo que lleva andado */
+.footer__caracol {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 0.15rem);
+  width: clamp(4.5rem, 7vw, 6.5rem);
+  aspect-ratio: 600 / 285;
+  object-fit: contain;
+  object-position: bottom;
+  transition: translate 1s linear;
+}
+
+.footer__informe {
+  position: absolute;
+  top: 0.6rem;
+  inset-inline: var(--lateral);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
 /* En escritorio ocupa justo la pantalla. --falta es lo que le falta a la pantalla
    para llegar a la altura de Figma (64rem) y se reparte entre los espacios. */
 @media (width >= 60rem) {
@@ -798,6 +820,13 @@ button {
       min-height: 0;
       height: max(2rem, 7.25rem - var(--falta) * 0.23);
     }
+  }
+}
+
+/* Con poca altura, los enlaces dejan sitio al informe del caracol */
+@media (width >= 60rem) and (height < 50rem) {
+  .footer__enlaces {
+    margin-top: 0;
   }
 }
 
@@ -1301,6 +1330,21 @@ body:has(.carga:not([hidden])) {
   }
 }
 
+/* Sala de espera: el número asignado y el que se está atendiendo */
+.test__turno {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.6em 1.2em;
+  font-family: var(--mono);
+  font-size: clamp(1.25rem, 1rem + 1.6vw, 2.5rem);
+  line-height: 1.3;
+
+  dd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .test__comentario {
   width: min(100%, 55rem);
   font-family: var(--mono);
@@ -1681,17 +1725,19 @@ body:has(.form--triturando) .header {
   }
 
   .ficha__imagen {
-    width: min(100%, 26rem, 60svh);
+    --lado: min(100vw - 2 * var(--margen), 26rem, 60svh);
+    width: min(100%, var(--lado));
     margin-inline: auto;
+  }
+
+  /* El sello sube lo que sobra debajo de cada objeto: se queda cerca sin pisarlo */
+  .ficha__portada:has(.sello:not([hidden])) .ficha__imagen {
+    margin-bottom: calc(var(--lado) * 736 / 634 * var(--sobra, 0) * -1);
   }
 
   .ficha__portada,
   .ficha__historia {
     row-gap: 2.5rem;
-  }
-
-  .sello {
-    margin-block: 0;
   }
 
   .ficha__datos .reparto {
@@ -1753,6 +1799,13 @@ body:has(.form--triturando) .header {
 }
 
 /* Guarda su sitio hasta que cae, para que el título no salte */
+@media (width < 60rem) {
+  .sello {
+    width: clamp(13rem, 66vw, 21rem);
+    margin-block: 0 0.25rem;
+  }
+}
+
 .sello--espera {
   visibility: hidden;
 }
@@ -1988,6 +2041,31 @@ html:has(.compartir[open]) {
   }
 }
 
+/* Los ojos que siguen al ratón (js/personajes.js). El recorte mide 400 × 75 px
+   y empieza en el punto 530, 590 de una imagen de 1180 px de ancho */
+.about__ojos {
+  position: absolute;
+  left: 44.915%;
+  top: 0;
+  width: 33.898%;
+  aspect-ratio: 400 / 75;
+  margin-top: 50%;
+  overflow: hidden;
+  pointer-events: none;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img:nth-child(2) {
+    translate: calc(var(--mirada-x, 0) / 400 * 100%) calc(var(--mirada-y, 0) / 75 * 100%);
+    transition: translate 0.25s ease-out;
+  }
+}
+
 /* En reposo solo se ve el retrato */
 .about__extintor {
   position: absolute;
@@ -2116,6 +2194,186 @@ html:has(.compartir[open]) {
     font-size: 1.125rem;
     text-align: left;
   }
+}
+
+/* Gnomo (js/personajes.js)
+   ========================================================================== */
+
+/* Una ventana que termina justo en el borde de su escondite: lo que queda debajo no se ve */
+.gnomo {
+  --talla: clamp(3.25rem, 1.7rem + 5vw, 5.75rem);
+  position: absolute;
+  bottom: 100%;
+  width: var(--talla);
+  height: calc(var(--talla) * 1.27);
+  overflow: hidden;
+  pointer-events: none;
+
+  img {
+    width: 100%;
+    translate: 0 53%;
+    /* Se esconde rápido */
+    transition: translate 0.16s ease-in;
+  }
+}
+
+.gnomo--asoma img {
+  translate: 0 0;
+  transition: translate 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.resultados,
+.relacionados,
+.about,
+.galeria__lista > li {
+  position: relative;
+}
+
+.gnomo--sobre-amarillo {
+  left: max(var(--lateral), 22%);
+}
+
+/* En una columna tiene el texto justo encima */
+@media (width < 60rem) {
+  .gnomo--sobre-amarillo {
+    --talla: 2.75rem;
+    left: 72%;
+  }
+}
+
+.gnomo--sobre-tarjeta {
+  right: 14%;
+}
+
+/* Cuelga del borde de arriba de la sección */
+.gnomo--boca-abajo {
+  --talla: clamp(2.75rem, 1.6rem + 4vw, 5rem);
+  inset: 0 max(var(--lateral), 12%) auto auto;
+  rotate: 180deg;
+}
+
+/* Sale tumbado por el lado derecho de la pantalla, a la altura del retrato */
+.gnomo--de-lado {
+  grid-row: 2 / 3;
+  right: 0;
+  bottom: calc(var(--talla) + 2rem);
+  rotate: -90deg;
+  transform-origin: 100% 100%;
+}
+
+/* Cursor (js/cursor.js)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  dialog {
+    cursor: url("../media/cursor.png") 2 2, auto;
+    cursor: image-set(url("../media/cursor.png") 1x, url("../media/cursor-2x.png") 2x) 2 2, auto;
+  }
+
+  a,
+  button,
+  .test__casilla,
+  .test__casilla input {
+    cursor: url("../media/cursor-mano.png") 10 2, pointer;
+    cursor: image-set(url("../media/cursor-mano.png") 1x, url("../media/cursor-mano-2x.png") 2x) 10 2, pointer;
+  }
+
+  input:not([type="radio"]),
+  textarea {
+    cursor: text;
+  }
+
+  /* Cuando js/cursor.js dibuja el suyo, el del sistema se esconde. En los campos se queda el de escribir
+     y en el popup, que va por encima de todo, se quedan las imágenes de arriba */
+  .cursor-propio,
+  .cursor-propio :not(input:not([type="radio"]), textarea, dialog, dialog *) {
+    cursor: none !important;
+  }
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: translate;
+}
+
+.cursor--dentro:not(.cursor--escribe) {
+  visibility: visible;
+
+  body:has(dialog[open]) & {
+    visibility: hidden;
+  }
+}
+
+.cursor__dibujo {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 22px;
+  max-width: none;
+  transform-origin: 3px 3px;
+  transition: transform 0.15s ease-out;
+
+  .cursor-dormido & {
+    transform: translate(4px, 16px) rotate(-68deg);
+    transition: transform 1.4s cubic-bezier(0.5, 0, 0.6, 1);
+  }
+}
+
+.cursor__dibujo--mano {
+  left: -10px;
+  width: 27px;
+  transform-origin: 10px 3px;
+}
+
+.cursor:not(.cursor--mano) .cursor__dibujo--mano,
+.cursor--mano .cursor__dibujo--flecha {
+  display: none;
+}
+
+.cursor__ficha {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  padding: 0.4rem 0.5rem;
+  background: var(--amarillo);
+  color: var(--negro);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  rotate: -3deg;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 0.25);
+
+  .cursor--izquierda & {
+    left: auto;
+    right: 4px;
+  }
+
+  .cursor--arriba & {
+    top: -34px;
+  }
+}
+
+.cursor__zeta {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  color: var(--oliva);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  /* El borde claro hace que se lean también sobre el negro del footer */
+  -webkit-text-stroke: 2px var(--blanco);
+  paint-order: stroke fill;
 }
 
 /* Texto muy ampliado en móvil (200 %)

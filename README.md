@@ -36,8 +36,9 @@ Tess/
 │   ├── trituradora.js  Trituradora de la hoja de reclamaciones
 │   ├── confeti.js     Confeti del resultado
 │   ├── compartir.js   Tarjeta para compartir y su popup
+│   ├── cursor.js      Ficha del cursor, que se duerme si nadie lo mueve
 │   ├── sala.js        Sala de los 16 objetos de Inicio, con profundidad
-│   ├── personajes.js  Maniquí, Miguel Ángel y caracol de About
+│   ├── personajes.js  Maniquí, Miguel Ángel, caracol de About y gnomo
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
 ├── fonts/
@@ -193,8 +194,12 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 - **Reclamación desestimada:** al enviar la hoja de reclamaciones, pasa por la trituradora y a los 3 segundos llega la respuesta: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
 - **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Entre una y otra pasan al menos 5 preguntas. Se puede responder mientras tanto.
+- **Sala de espera:** antes de la primera pregunta se da un turno: «Su número: 847. Atendiendo al: 846». A los 2 segundos avanza y empieza el test. El número es el mismo durante toda la visita (también sale en la ficha del cursor y en el sello) y no hay cola si el test está a medias.
+- **Informe del caracol:** en el borde del footer camina un caracol y debajo se lee «Durante su visita, el caracol ha recorrido 14 cm.» El dato es cierto: avanza 1 mm por segundo, como uno de verdad, y cuenta toda la visita aunque se cambie de página. Si el ratón se posa encima, se para y mira.
+- **El gnomo te sigue:** asoma una vez en cada página, siempre en un sitio distinto: sobre el amarillo en Inicio, detrás de una tarjeta en Resultados, tumbado por el lateral en About y boca abajo en la página del perfil. Si se acerca el ratón, o se toca en móvil, se esconde y no vuelve hasta la página siguiente. En el test no sale.
+- **Cursor con ficha:** la flecha lleva una etiqueta, «Usuario Nº 847», siempre pegada. Sobre los enlaces y botones se convierte en una mano con el mismo dibujo. Si nadie la mueve en 4 segundos se tumba, suelta zetas y la etiqueta dice «Inactivo. Se hará constar.» Solo con ratón. En los campos de texto y con movimiento reducido se queda el cursor normal, y en la tarjeta de compartir no lleva etiqueta.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
-- **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con un número de expediente al azar. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
+- **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con el número del usuario como número de expediente. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
 
 ## Animaciones
 
@@ -211,7 +216,7 @@ Todas en CSS y JavaScript vanilla.
 - **Sala de los 16 objetos (inicio):** la foto del grupo tiene profundidad y la cámara gira un poco con el ratón; en móvil se mece sola y acompaña al scroll. Algunos objetos reaccionan al pasar el ratón o tocarlos, de uno en uno: el teléfono suena, la piña se sacude las hojas, el huevo se tambalea y en la bola nieva. El globo levita y, si se toca, se suelta, sale volando de la foto y a los pocos segundos vuelve como si nada. Está hecho con WebGL, que ya viene en el navegador: una sola foto y un mapa en grises que indica lo cerca que está cada punto. Los objetos que se mueven tienen su silueta aparte y rellenado lo que hay detrás, para no arrastrar el fondo. Si no puede funcionar, se ve la foto normal.
 - **Trituradora de reclamaciones:** al enviar la hoja, lo escrito baja convertido en papel hasta el botón «Enviar», que se lo traga, se atasca un momento y lo saca por debajo hecho tiras. Las tiras caen por delante del footer. Con movimiento reducido, la respuesta sale directamente.
 - **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.
-- **Miguel Ángel (About):** en reposo solo se ve el retrato. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
+- **Miguel Ángel (About):** en reposo solo se ve el retrato, que sigue al ratón con los ojos. Son tres capas sobre el cuadro: el blanco de los ojos, el iris y los párpados. Con hover aparece el extintor sobre la cara, con opacidad del 100 %. En móvil aparece con el scroll.
 - **Caracol de About:** camina despacio sobre «NO ESTAMOS LOCOS» hacia el lado donde está el ratón, sin salirse del título. Si el ratón se posa sobre él, se para y mira al usuario. En móvil camina hacia donde se toca la pantalla y mira al usuario al tocarlo.
 - **Accesibilidad:** con «reducir movimiento» activado en el dispositivo, las animaciones se suavizan o se quitan.
 
