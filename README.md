@@ -6,7 +6,7 @@ Tess es una web interactiva inspirada en las 16 personalidades (MBTI). Tras 20 p
 
 El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
-> **Estado:** web terminada y en repaso final. Falta el sonido del confeti.
+> **Estado:** web terminada y en repaso final.
 
 - **Repositorio:** [github.com/nuriaabeguer/Tess](https://github.com/nuriaabeguer/Tess)
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
@@ -44,7 +44,7 @@ Tess/
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
 ├── fonts/
-├── media/             Imágenes en WebP (las gris-* son para el filtro)
+├── media/             Imágenes en WebP (las gris-* son para el filtro) y el sonido
 ├── .claude/
 │   ├── agents/        Definición de los agentes
 │   └── skills/        Definición de los ajustes
@@ -214,7 +214,7 @@ Todas en CSS y JavaScript vanilla.
 - **Descarte de objetos:** cuando el comentario termina, los descartados salen de la pantalla y todos los demás cambian de posición, además de levitar. Cada uno sigue su propia trayectoria, con giros leves y pequeños desfases: dinámico y un poco caótico, pero sin excesos. Al llegar a su sitio, vuelven a flotar.
 - **Comentarios y pantalla amarilla:** efecto máquina de escribir, con cursor de texto.
 - **Confeti:** al llegar al resultado tras hacer el test, dos cañones lo disparan una vez desde las esquinas de abajo y luego cae. No sale al abrir un perfil desde la galería ni al recargar. Parte de los colores de Tess; quizá se añada alguno.
-- **Sonido del confeti:** un matasuegras (o similar) que suena una vez junto con el confeti, corto (menos de 3 segundos) y a volumen moderado. Si el navegador bloquea el audio, el confeti sale igual, sin sonido.
+- **Sonido del confeti:** un matasuegras que suena una vez junto con el confeti, de menos de 1 segundo y a medio volumen. Si el navegador bloquea el audio, el confeti sale igual, sin sonido. Con movimiento reducido no hay ni confeti ni sonido. El archivo original es de Universfield.
 - **Sala de los 16 objetos (inicio):** la foto del grupo tiene profundidad y la cámara gira un poco con el ratón; en móvil se mece sola y acompaña al scroll. Algunos objetos reaccionan al pasar el ratón o tocarlos, de uno en uno: el teléfono suena, la piña se sacude las hojas, el huevo se tambalea y en la bola nieva. El globo levita y, si se toca, se suelta, sale volando de la foto y a los pocos segundos vuelve como si nada. Está hecho con WebGL, que ya viene en el navegador: una sola foto y un mapa en grises que indica lo cerca que está cada punto. Los objetos que se mueven tienen su silueta aparte y rellenado lo que hay detrás, para no arrastrar el fondo. Si no puede funcionar, se ve la foto normal.
 - **Trituradora de reclamaciones:** al enviar la hoja, lo escrito baja convertido en papel hasta el botón «Enviar», que se lo traga, se atasca un momento y lo saca por debajo hecho tiras. Las tiras caen por delante del footer. Con movimiento reducido, la respuesta sale directamente.
 - **Maniquí (inicio):** saluda al hacer hover y cada vez que aparece con el scroll. El post-it «ARCHIE» va pegado a la cabeza.

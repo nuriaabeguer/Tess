@@ -4,8 +4,18 @@
 const COLORES_CONFETI = ['#fcf496', '#fcf496', '#686852', '#1c1c1c'];
 const FRENO_AIRE = 0.0022;
 
-function lanzarConfeti() {
+// Se carga antes del golpe del sello, para que suene justo con el disparo
+function prepararMatasuegras() {
+  const sonido = new Audio('media/confeti.m4a');
+  sonido.preload = 'auto';
+  sonido.volume = 0.5;
+  return sonido;
+}
+
+function lanzarConfeti(sonido) {
   if (sinMovimiento.matches) return;
+  // Si el navegador no deja sonar sin un clic en esta página, el confeti sale en silencio
+  if (!document.hidden) sonido?.play().catch(() => {});
 
   const lienzo = crear('canvas', 'confeti');
   const pincel = lienzo.getContext('2d');

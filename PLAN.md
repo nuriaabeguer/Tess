@@ -30,7 +30,8 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [x] Sello de expediente
 - [x] Tarjeta para compartir (1080 × 1920 px)
 - [ ] Revisar el popup de la tarjeta: no está en Figma
-- [ ] Audio del confeti, con licencia de uso libre
+- [x] Audio del confeti
+- [ ] Confirmar de qué web sale el audio y su licencia
 - [ ] Actualizar en Figma las preguntas (lista en el README), las 7 casillas y el contador «1 / 20»
 - [ ] Cambiar en Figma el botón de los dos formularios a «Enviar»
 - [ ] Quitar en Figma la copia de la pregunta 6 que tapa el título de Inicio
@@ -222,6 +223,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El agente revisor-calidad revisa el código, los textos y la documentación. Se corrigen cinco fallos: el contorno de «Enviar» que no se veía con el teclado, la primera pregunta que no se anunciaba al lector de pantalla, el número de usuario que cambiaba con el almacenamiento bloqueado, la tarjeta de compartir en blanco si fallaba una imagen y el caracol del footer, que corría al cargar la página.
 - El agente revisor-responsive no llega a terminar. La medición se hace directamente: seis páginas en diez tamaños, de 320 a 2560 px, sin desplazamiento horizontal, imágenes rotas ni errores.
 - También se miden la tarjeta de compartir y los comentarios del test en siete tamaños, y el texto al 200 % en cinco: nada se sale de la pantalla. Quedan por probar Safari, Firefox, un móvil y un lector de pantalla reales.
+- Nuria aporta el sonido del matasuegras. Se le quita el silencio de los extremos, se pasa de 39 a 16 KB y suena con el disparo del confeti.
 - Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
 
 ## Uso de los agentes

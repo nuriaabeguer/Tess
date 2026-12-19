@@ -477,6 +477,7 @@ async function ponerSello(perfil, recienTerminado) {
   $('.sello__numero', sello).textContent = numeroDeUsuario();
   sello.hidden = false;
   $('.ficha__portada').style.setProperty('--sobra', huecoBajoObjeto(perfil).toFixed(3));
+  const sonido = recienTerminado && !sinMovimiento.matches ? prepararMatasuegras() : null;
   if (recienTerminado) {
     sello.classList.add('sello--espera');
     $('img', sello).loading = 'eager';
@@ -491,7 +492,7 @@ async function ponerSello(perfil, recienTerminado) {
     { opacity: 1, scale: 1 },
   ];
   await sello.animate(golpe, { duration: 420, easing: 'ease-in' }).finished;
-  lanzarConfeti();
+  lanzarConfeti(sonido);
 }
 
 // Con el resultado en pantalla, el siguiente test empieza de cero. Uno a medias no se toca.
