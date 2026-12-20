@@ -54,7 +54,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### Documentación
 
-- [ ] Poner el nombre de la IA con la que se generaron las imágenes
+- [x] IA de las imágenes: ChatGPT y Gemini
 - [x] Anotar los cambios hechos a mano
 - [x] Escribir la comparación con el proyecto manual (Archie)
 

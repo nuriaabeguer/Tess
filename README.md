@@ -263,7 +263,7 @@ El diseño de Figma se hizo antes y sin delegarlo en la IA que programa la web. 
 |---|---|
 | Claude Code (Claude Opus 5.5) | Análisis del diseño, lógica del test, documentación y código |
 | Conector de Figma para Claude | Lectura del diseño: medidas, textos, colores e imágenes |
-| IA de generación de imágenes (_pendiente: nombre_) | Todas las imágenes de la web |
+| ChatGPT y Gemini | Todas las imágenes de la web |
 | Vercel | Publicación de la web, conectada al repositorio de GitHub |
 
 ### Agentes
@@ -317,7 +317,7 @@ Nuria no ha escrito ni modificado código a mano: todos los cambios se han pedid
 
 - El diseño completo en Figma.
 - La idea, los 16 perfiles y los textos de partida.
-- Las imágenes, generadas aparte con IA.
+- Las imágenes, generadas aparte con ChatGPT y Gemini.
 - La elección de cada detalle: qué propuestas se quedan, cuáles se descartan y cómo se ajustan.
 
 ## Comparación con el proyecto manual
