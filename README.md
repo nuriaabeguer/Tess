@@ -8,6 +8,7 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
 > **Estado:** web terminada.
 
+- **Web publicada:** [tess-nuria15.vercel.app](https://tess-nuria15.vercel.app)
 - **Repositorio:** [github.com/nuriaabeguer/Tess](https://github.com/nuriaabeguer/Tess)
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
@@ -19,7 +20,6 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
 - HTML, CSS y JavaScript vanilla.
 - Sin librerías ni frameworks. La web no carga código, tipografías ni imágenes de otros servidores.
-- Un contador propio en Vercel, también en JavaScript sin librerías, con una base de datos Redis (Upstash) que solo guarda la cuenta.
 - Responsive: de móviles a pantallas grandes.
 
 ## Estructura
@@ -44,8 +44,6 @@ Tess/
 │   ├── personajes.js  Maniquí, Miguel Ángel, caracol de About y gnomo
 │   ├── perfiles.js    Textos, imágenes y posiciones de los 16 perfiles
 │   └── preguntas.js   Preguntas y comentarios del test
-├── api/
-│   └── numero.js      Contador de usuarios (se ejecuta en Vercel)
 ├── fonts/
 ├── media/             Imágenes en WebP (las gris-* son para el filtro) y el sonido
 ├── .claude/
@@ -189,6 +187,7 @@ Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los
 - **Galería en móvil:** dos columnas, sin los huecos vacíos del diseño de escritorio.
 - **Pantallas muy grandes:** los fondos ocupan todo el ancho y el contenido tiene un ancho máximo.
 - **Favicon:** el caracol sobre fondo amarillo.
+- **Al compartir el enlace:** sale la imagen del caracol sobre TESS, diseñada en Figma, con el título y la descripción de cada página (metadatos Open Graph y de X, como en Archie).
 - **Compartir resultado:** abre un popup con una tarjeta vertical para compartir, al estilo del Wrapped de Spotify, con el objeto y la frase «Tras un riguroso análisis, se confirma que soy un pato de goma» (cambia según el perfil). En móvil se comparte como imagen; en ordenador se descarga. La tarjeta se dibuja en un `canvas` de 1080 × 1920 px a partir de una sola plantilla de Figma, con confeti que cae al abrirla y que también sale en la imagen. Para descargarla, la web tiene que estar publicada o en un servidor local: si se abre el HTML directamente, el navegador no lo permite y el botón no aparece.
 - **Hover de las tarjetas de perfil:** en reposo se ve el objeto a color. Al pasar el ratón se activa el filtro amarillo y aparecen el número («Personalidad Nº 01») y el nombre («Un cono de tráfico»). Funciona igual en «Todos los resultados» y en «Resultados relacionados». Cada tarjeta enlaza a la página de su perfil. En móvil no hay hover: se ve la imagen a color y al tocarla se abre el perfil.
 
@@ -199,11 +198,10 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 - **Reclamación desestimada:** al enviar la hoja de reclamaciones, pasa por la trituradora y a los 3 segundos llega la respuesta: «Su reclamación ha sido estudiada con detenimiento. Desestimada.»
 - **Porcentaje que duda:** en la carga, el número sube hasta 78 %, baja a 77 % y sigue. Ocurre dentro de los 2 segundos previstos, sin alargar la espera.
 - **Caracol inspector:** si el usuario tarda unos 6 segundos en responder una pregunta, el caracol cruza despacio la pantalla, se para, le mira y se va. Sale dos veces por test como mucho: la primera de izquierda a derecha y la segunda, al revés. Entre una y otra pasan al menos 5 preguntas. Se puede responder mientras tanto.
-- **Sala de espera:** antes de la primera pregunta se da un turno: «Su número: 047. Atendiendo al: 046». A los 2 segundos avanza y empieza el test. No hay cola si el test está a medias.
-- **Número de usuario real:** el de la sala de espera, la ficha del cursor y el sello es el mismo y es cierto: la cuenta empieza en 001 y cada persona nueva recibe el siguiente. Su navegador lo recuerda para las próximas visitas. No se guarda ningún dato de quien entra. Si el contador no responde, o si se abre la web sin publicar, sale un número al azar durante esa visita.
+- **Sala de espera:** antes de la primera pregunta se da un turno: «Su número: 847. Atendiendo al: 846». A los 2 segundos avanza y empieza el test. El número es el mismo durante toda la visita (también sale en la ficha del cursor y en el sello) y no hay cola si el test está a medias.
 - **Informe del caracol:** en el borde del footer camina un caracol y debajo se lee «Durante su visita, el caracol ha recorrido 14 cm.» El dato es cierto: avanza 1 mm por segundo, como uno de verdad, y cuenta toda la visita aunque se cambie de página. Si el ratón se posa encima, se para y mira.
 - **El gnomo te sigue:** asoma una vez en cada página, siempre en un sitio distinto: sobre el amarillo en Inicio, detrás de una tarjeta en Resultados, tumbado por el lateral en About y boca abajo en la página del perfil. Si se acerca el ratón, o se toca en móvil, se esconde y no vuelve hasta la página siguiente. En el test no sale.
-- **Cursor con ficha:** la flecha lleva una etiqueta, «Usuario Nº 047», siempre pegada. Sobre los enlaces y botones se convierte en una mano con el mismo dibujo. Si nadie la mueve en 4 segundos se tumba, suelta zetas y la etiqueta dice «Inactivo. Se hará constar.» Solo con ratón. En los campos de texto y con movimiento reducido se queda el cursor normal, y en la tarjeta de compartir no lleva etiqueta.
+- **Cursor con ficha:** la flecha lleva una etiqueta, «Usuario Nº 847», siempre pegada. Sobre los enlaces y botones se convierte en una mano con el mismo dibujo. Si nadie la mueve en 4 segundos se tumba, suelta zetas y la etiqueta dice «Inactivo. Se hará constar.» Solo con ratón. En los campos de texto y con movimiento reducido se queda el cursor normal, y en la tarjeta de compartir no lleva etiqueta.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
 - **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con el número del usuario como número de expediente. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
 
@@ -266,6 +264,7 @@ El diseño de Figma se hizo antes y sin delegarlo en la IA que programa la web. 
 | Claude Code (Claude Opus 5.5) | Análisis del diseño, lógica del test, documentación y código |
 | Conector de Figma para Claude | Lectura del diseño: medidas, textos, colores e imágenes |
 | IA de generación de imágenes (_pendiente: nombre_) | Todas las imágenes de la web |
+| Vercel | Publicación de la web, conectada al repositorio de GitHub |
 
 ### Agentes
 

@@ -23,45 +23,18 @@ function crear(etiqueta, clase, texto) {
   return elemento;
 }
 
-// Número de usuario: es el turno del test, la ficha del cursor y el expediente del sello.
-// Es real: lo da el contador (api/numero.js) a cada persona la primera vez y su navegador lo recuerda.
-// Si el contador no responde, o la web se abre sin publicar, se usa uno al azar durante la visita.
-const PACIENCIA_CONTADOR = 3000;
-const conCeros = (numero) => String(numero).padStart(3, '0');
-
+// El mismo número durante toda la visita: es el turno del test, la ficha del cursor y el expediente del sello
 let numeroAsignado;
 function numeroDeUsuario() {
-  numeroAsignado ??= pedirNumero();
-  return numeroAsignado;
-}
-
-async function pedirNumero() {
+  numeroAsignado ??= String(Math.floor(azar(200, 1000)));
   try {
-    const guardado = localStorage.getItem('tess-numero') ?? sessionStorage.getItem('tess-provisional');
+    const guardado = sessionStorage.getItem('tess-usuario');
     if (guardado) return guardado;
+    sessionStorage.setItem('tess-usuario', numeroAsignado);
   } catch {
     // Sin almacenamiento, el número cambia en cada página
   }
-
-  try {
-    const respuesta = await fetch('api/numero', { method: 'POST', signal: AbortSignal.timeout(PACIENCIA_CONTADOR) });
-    if (!respuesta.ok) throw new Error('El contador no responde');
-    const numero = conCeros((await respuesta.json()).numero);
-    recordar('localStorage', 'tess-numero', numero);
-    return numero;
-  } catch {
-    const numero = String(Math.floor(azar(200, 1000)));
-    recordar('sessionStorage', 'tess-provisional', numero);
-    return numero;
-  }
-}
-
-function recordar(almacen, clave, valor) {
-  try {
-    window[almacen].setItem(clave, valor);
-  } catch {
-    // Con el almacenamiento bloqueado no se recuerda, pero todo sigue funcionando
-  }
+  return numeroAsignado;
 }
 
 const buscarPerfil = (id) => PERFILES.find((perfil) => perfil.id === id);
@@ -501,16 +474,14 @@ function huecoBajoObjeto({ imagen }) {
 // El sello cae sobre el título y, con el golpe, salta el confeti
 async function ponerSello(perfil, recienTerminado) {
   const sello = $('.sello');
-  const numerado = numeroDeUsuario().then((numero) => {
-    $('.sello__numero', sello).textContent = numero;
-  });
+  $('.sello__numero', sello).textContent = numeroDeUsuario();
   sello.hidden = false;
   $('.ficha__portada').style.setProperty('--sobra', huecoBajoObjeto(perfil).toFixed(3));
   const sonido = recienTerminado && !sinMovimiento.matches ? prepararMatasuegras() : null;
   if (recienTerminado) {
     sello.classList.add('sello--espera');
     $('img', sello).loading = 'eager';
-    await Promise.all([esperar(700), numerado, $('img', sello).decode().catch(() => {})]);
+    await Promise.all([esperar(700), $('img', sello).decode().catch(() => {})]);
     sello.classList.remove('sello--espera');
   }
   if (!recienTerminado || sinMovimiento.matches) return;
@@ -650,4 +621,3 @@ iniciarParallax();
 document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
 iniciarInforme($('.footer')); // en el test no hay footer, pero el tiempo también cuenta
 if (!$('.test')) iniciarHeader($('body > .header'));
-numeroDeUsuario(); // se pide al entrar, también en móvil, donde no hay ficha que lo enseñe
