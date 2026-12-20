@@ -3,7 +3,7 @@
 // 6. Detalles  7. Inicio
 
 const PREGUNTAS_POR_BLOQUE = 5;
-const VALORES = [3, 2, 1, 0, -1, -2, -3];
+const VALORES = [-3, -2, -1, 0, 1, 2, 3]; // de «Nada» (izquierda) a «Mucho» (derecha)
 // Cada bloque decide una letra del código del perfil: la primera o la segunda de su pareja
 const PAREJAS = ['EI', 'SN', 'TF', 'JP'];
 

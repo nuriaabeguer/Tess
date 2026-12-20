@@ -82,11 +82,11 @@ Los comentarios y la pantalla amarilla pasan solos, sin clics, con tiempo para l
 
 ### Puntuación
 
-Cada pregunta tiene 7 casillas, de «Mucho» (izquierda) a «Nada» (derecha), con un «No sé» en el centro:
+Cada pregunta tiene 7 casillas, de «Nada» (izquierda) a «Mucho» (derecha), con un «No sé» en el centro:
 
 | Casilla | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Valor | +3 | +2 | +1 | 0 | −1 | −2 | −3 |
+| Valor | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
 
 - Cada pregunta apunta a una letra. Un valor positivo suma a esa letra; uno negativo, a la contraria.
 - Gana la letra con más puntos del bloque.
@@ -235,7 +235,7 @@ Imágenes del caracol, en el orden de Figma:
 
 - Se corrigen las erratas de los textos.
 - 13 de las 20 preguntas usan textos nuevos, para que el resultado se acerque más al tipo de cada persona y cada bloque tenga 3 preguntas de una letra y 2 de la otra.
-- Cada pregunta tiene 7 casillas, y encima se ve por cuál se va («1 / 20»).
+- Cada pregunta tiene 7 casillas, de «Nada» a «Mucho» (en Figma, al revés), y encima se ve por cuál se va («1 / 20»).
 - El botón de los formularios dice «Enviar», y la hoja de reclamaciones no pide «Fuente».
 - Los «Detalles con personalidad» no están en Figma: se propusieron y se aprobaron uno a uno.
 - El header lleva un botón «Hacer test» en todas las páginas, menos en el test.
