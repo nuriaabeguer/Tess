@@ -40,7 +40,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [ ] Girar en Figma las casillas: de «Nada» a «Mucho»
 - [ ] Añadir en Figma el botón «Hacer test» del header
 - [ ] Corregir en Figma los cuatro textos del repaso final (About, huevo, globo y pollo)
-- [ ] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
+- [x] Comprobar que el enlace de Figma se puede abrir desde otra cuenta
 
 ### Por decidir
 

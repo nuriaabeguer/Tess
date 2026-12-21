@@ -327,10 +327,10 @@ Nuria no ha escrito ni modificado código a mano: todos los cambios se han pedid
 
 ## Comparación con el proyecto manual
 
-El proyecto manual es [**Archie**](https://archie-sigma-bay.vercel.app).
+El proyecto manual es [**Archie**](https://archie-sigma-bay.vercel.app). Tess es una extensión de Archie: parte del mismo mundo y por eso sigue su misma estética. Son, por así decirlo, primos.
 
 - **Qué ha sido más rápido con IA:** hacer el código, con muchísima diferencia.
 - **Qué ha sido más difícil de controlar:** los pequeños detalles de diseño. El entendimiento con la IA ha sido bueno, pero ha habido que pedirle correcciones.
 - **Qué partes del código se han tenido que corregir:** sobre todo detalles visuales, como el header y el footer, el tamaño y la posición del sello en tablet y móvil, o la forma en que se duerme el cursor. Cada corrección está en [PLAN.md](PLAN.md#historial).
-- **Qué resultado visual es más fiel al diseño de la PEC 3:** los dos son fieles. Tess añade animaciones que al principio no estaban pensadas.
+- **Qué resultado visual es más fiel al diseño de la PEC 3:** los dos son fieles, porque Tess nace del mismo mundo que Archie y comparte su estética. Tess añade animaciones que al principio no estaban pensadas.
 - **Qué se ha aprendido al comparar ambos procesos:** que, con conocimientos de diseño, la IA es un complemento perfecto para llevar el diseño a la realidad.
