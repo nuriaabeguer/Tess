@@ -12,7 +12,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - [x] **1. Base:** todas las páginas fieles a Figma y responsive
 - [x] **2. Test:** preguntas, cálculo, descarte, comentarios y resultado
 - [x] **3. Animaciones y detalles:** página por página, empezando por el caracol
-- [ ] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
+- [x] **4. Repaso final:** móvil, pantallas grandes, accesibilidad y documentación
 
 ## Pendiente
 
@@ -229,15 +229,27 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El agente revisor-responsive no llega a terminar. La medición se hace directamente: seis páginas en diez tamaños, de 320 a 2560 px, sin desplazamiento horizontal, imágenes rotas ni errores.
 - También se miden la tarjeta de compartir y los comentarios del test en siete tamaños, y el texto al 200 % en cinco: nada se sale de la pantalla. Quedan por probar Safari, Firefox, un móvil y un lector de pantalla reales.
 - Nuria aporta el sonido del matasuegras. Se le quita el silencio de los extremos, se pasa de 39 a 16 KB y suena con el disparo del confeti.
+- Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
+
+### 19 de diciembre de 2026: textos, metadatos y botón del header
+
 - Nuria aprueba corregir cuatro textos que venían de Figma: «depende de a quién» en About, «la usaba» en el huevo, «los átomos de helio» en el globo y «Nº 1» en el pollo.
+- El enlace de Instagram lleva a la pantalla de inicio de sesión general, porque Tess es ficticia y no tiene cuenta.
 - Se añaden los metadatos para compartir el enlace, como en Archie. Nuria diseña la imagen en Figma. Los títulos y las descripciones son los que ya tenía cada página.
 - Nuria pide un botón «Hacer test» en el header, con el estilo del botón del hero y en todas las páginas menos en el test. En móvil no cabe en una línea: el botón va junto al logo y los enlaces, debajo. Después pide bajar un poco la letra del menú: de 18 a 16 px en escritorio y de 13 a 12 px en móvil.
 - Nuria pide que el número de usuario sea real. Se programa un contador en Vercel, pero necesita crear una base de datos, algo que no se ha dado en clase. Se descarta y el número vuelve a ser al azar, el mismo durante toda la visita.
+
+### 20 de diciembre de 2026: pruebas con otras personas
+
 - Una persona prueba el test y ve poco intuitivo que las casillas vayan de «Mucho» a «Nada». Nuria las gira: ahora van de «Nada» a «Mucho», como una escala de 0 a 100. El cálculo no cambia.
+- Esa persona obtiene la bola de nieve y en 16 Personalidades es globo de helio: solo cambia la letra J / P. Se comprueba que el bloque 4 reparte J y P a partes iguales entre todas las combinaciones. Con una sola prueba no se puede saber qué falla, así que no se cambian las preguntas.
+- Nuria confirma que las imágenes se hicieron con ChatGPT y Gemini.
+
+### 21 de diciembre de 2026: Safari, WhatsApp y comprobación final
+
 - Nuria prueba la web en Safari y el matasuegras no suena. Safari solo permite el sonido si se ha tocado la página del resultado, y ahí aún no se ha tocado nada. Se acepta y se documenta: el confeti sale igual, sin sonido.
 - La imagen dejó de salir al compartir el enlace por WhatsApp: los metadatos apuntaban a una dirección de Vercel que solo se abre con la cuenta de Nuria. Se cambian por la pública, tess-nine-psi.vercel.app.
-- Última comprobación: sin librerías, frameworks ni recursos de otros servidores, sin enlaces internos rotos, los 16 perfiles abren bien y un test completo llega a su resultado.
-- Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
+- Comprobación final: ningún archivo de librerías ni de paquetes, nada cargado de otros servidores y la web publicada idéntica al repositorio. Se repasan los cinco puntos de la rúbrica y los mínimos del enunciado.
 
 ## Uso de los agentes
 
