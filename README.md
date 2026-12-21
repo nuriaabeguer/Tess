@@ -267,6 +267,7 @@ El diseño de Figma se hizo antes y sin delegarlo en la IA que programa la web. 
 | Claude Code (Claude Opus 5.5) | Análisis del diseño, lógica del test, documentación y código |
 | Conector de Figma para Claude | Lectura del diseño: medidas, textos, colores e imágenes |
 | ChatGPT y Gemini | Todas las imágenes de la web |
+| Vision (macOS) | Recorte de los 16 objetos de la sala de inicio, solo para preparar las imágenes |
 | Vercel | Publicación de la web, conectada al repositorio de GitHub |
 
 ### Agentes
@@ -313,6 +314,7 @@ Resumidos, en orden:
 - Todas las correcciones del código, a petición de Nuria.
 - La redacción de 13 de las 20 preguntas, a partir de las pruebas de Nuria, en las que el resultado no coincidía con su tipo. Se inspiran en los temas que mide 16 Personalidades, con frases propias.
 - La conversión de las imágenes de Figma a WebP y sus versiones para el filtro amarillo.
+- Los recortes de los objetos de la sala con Vision, el fondo con profundidad a partir de la imagen de la sala vacía y los retoques de lo que quedaba tapado (el cono, el donut).
 
 ### Cambios hechos a mano
 
