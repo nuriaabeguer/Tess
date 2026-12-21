@@ -251,6 +251,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Nuria prueba la web en Safari y el matasuegras no suena. Safari solo permite el sonido si se ha tocado la página del resultado, y ahí aún no se ha tocado nada. Se acepta y se documenta: el confeti sale igual, sin sonido.
 - La imagen dejó de salir al compartir el enlace por WhatsApp: los metadatos apuntaban a una dirección de Vercel que solo se abre con la cuenta de Nuria. Se cambian por la pública, tess-nine-psi.vercel.app.
 - Comprobación final: ningún archivo de librerías ni de paquetes, nada cargado de otros servidores y la web publicada idéntica al repositorio. Se repasan los cinco puntos de la rúbrica y los mínimos del enunciado.
+- Nuria quiere que reaccionen los 16 objetos de la sala, que se puedan mover varios a la vez (antes había que esperar a que terminara uno) y que los objetos se separen del fondo para mejorar la profundidad. Cada objeto se traza a mano y el borde se afina por color; se borran de la foto y se rellena lo que tapaban, también en el mapa de profundidad. Ahora el fondo vacío va con profundidad y cada objeto es una capa aparte que se mueve según su distancia. Cada uno tiene su reacción y no bloquea a los demás.
 
 ## Uso de los agentes
 

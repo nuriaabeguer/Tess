@@ -1074,6 +1074,14 @@ body:has(.carga:not([hidden])) {
   pointer-events: none;
 }
 
+/* Cada objeto recortado: js/sala.js le da el sitio, el tamaño y el movimiento */
+.sala__objeto {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
 .sala__hilo {
   overflow: visible;
 
