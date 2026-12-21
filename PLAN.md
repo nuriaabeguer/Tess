@@ -257,6 +257,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Los bordes siguen con dientes y al gnomo le faltan trozos. Nuria pide usar su imagen vacía entera de fondo y poner encima los objetos recortados. Los recortes se rehacen con Vision, la herramienta de separar sujetos de macOS, desde un pequeño programa en Swift que solo prepara las imágenes; la web sigue sin librerías.
 - Nuria pide afinar el cable del teléfono y el megáfono donde toca el donut. El cable rizado se recorta por su color rojo sobre la tela, y la parte de arriba del megáfono sigue el trazo de la boca para que no se lleve trozos del donut ni de la tela.
 - Últimos retoques que pide Nuria: el trozo del cono que tapa la piña se rehace con el color de cada franja y el sombreado de la parte que se ve; el codo del gnomo deja de colarse en la caja fuerte, y las puntas del auricular ya no se quedan en el aparato al sonar.
+- Al mover la sala, el trozo del donut que tapa el megáfono se deformaba en una mancha rosa. Se rehace con la forma real de la rosca, ajustando dos elipses al borde de fuera y al agujero, y se rellena con su propia superficie copiada en espejo desde la parte que se ve.
 
 ## Uso de los agentes
 
