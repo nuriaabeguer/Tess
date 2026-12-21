@@ -184,6 +184,18 @@ button {
   white-space: nowrap;
 }
 
+/* Texto seleccionado: amarillo, como con un fluorescente. Sobre los fondos amarillos, verde */
+::selection {
+  background: var(--amarillo);
+  color: var(--negro);
+}
+
+:is(.postit, .carga, .resultados, .proyecto__archie, .carpeta, .pagina-test--amarilla, .relacionados, .trituradora__hoja, .compartir, .galeria)::selection,
+:is(.postit, .carga, .resultados, .proyecto__archie, .carpeta, .pagina-test--amarilla, .relacionados, .trituradora__hoja, .compartir, .galeria) ::selection {
+  background: var(--oliva);
+  color: var(--blanco);
+}
+
 /* 4. Componentes comunes
    ========================================================================== */
 
@@ -2290,6 +2302,23 @@ html:has(.compartir[open]) {
   bottom: calc(var(--talla) + 2rem);
   rotate: -90deg;
   transform-origin: 100% 100%;
+}
+
+/* Intento de fuga (js/index.js, apartado 9): sale si el ratón se va hacia arriba
+   ========================================================================== */
+
+.fuga {
+  position: fixed;
+  top: calc(var(--alto-header) + 1rem);
+  left: clamp(1rem, var(--x, 50%) - 8rem, 100vw - 17rem);
+  z-index: 50;
+  width: 16rem;
+  padding: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: left;
+  --giro: -3deg;
+  pointer-events: none;
 }
 
 /* Cursor (js/cursor.js)

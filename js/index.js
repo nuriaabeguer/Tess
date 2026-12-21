@@ -1,6 +1,6 @@
 // TESS
 // 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo
-// 8. Caracol del footer  9. Inicio de cada página
+// 8. Caracol del footer  9. Intento de fuga  10. Inicio de cada página
 
 // El test tiene su propio archivo: js/test.js
 
@@ -602,7 +602,60 @@ function iniciarInforme(footer) {
   }, 1000);
 }
 
-// 9. Inicio de cada página
+// 9. Intento de fuga
+// ----------------------------------------------------------------------------
+
+// Si el ratón sale por arriba, como para cerrar la pestaña, aparece un post-it. Una vez por visita.
+// Se queda hasta que el ratón vuelve y, un poco después, se despega.
+const ESPERA_FUGA = 3000; // al abrir la página, para que no salga nada más entrar
+const PERMANENCIA_FUGA = 2500;
+
+function iniciarFuga() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  try {
+    if (sessionStorage.getItem('tess-fuga')) return;
+  } catch {
+    // Sin almacenamiento puede salir una vez en cada página
+  }
+  const desde = Date.now();
+
+  const alSalir = (evento) => {
+    const haciaArriba = !evento.relatedTarget && evento.clientY <= 0;
+    const ocupado = $('dialog[open]') || (carga && !carga.hidden);
+    if (!haciaArriba || ocupado || Date.now() - desde < ESPERA_FUGA) return;
+    document.removeEventListener('mouseout', alSalir);
+    recordar('tess-fuga');
+
+    const postit = crear('p', 'postit fuga', '¿Ya se va? El caracol aún no ha terminado su informe.');
+    postit.setAttribute('role', 'status');
+    postit.style.setProperty('--x', `${Math.round(evento.clientX)}px`);
+    document.body.append(postit);
+    if (!sinMovimiento.matches) {
+      postit.animate(
+        [{ opacity: 0, scale: 1.15, rotate: '4deg' }, { opacity: 1, scale: 1, rotate: '-3deg' }],
+        { duration: 350, easing: 'cubic-bezier(0.3, 1.4, 0.6, 1)' },
+      );
+    }
+
+    document.documentElement.addEventListener('mouseenter', async () => {
+      await esperar(PERMANENCIA_FUGA);
+      const salida = sinMovimiento.matches ? [] : [{ opacity: 0, translate: '0 -1.5rem', rotate: '-8deg' }];
+      await postit.animate(salida, { duration: 450, easing: 'ease-in' }).finished;
+      postit.remove();
+    }, { once: true });
+  };
+  document.addEventListener('mouseout', alSalir);
+}
+
+function recordar(clave) {
+  try {
+    sessionStorage.setItem(clave, '1');
+  } catch {
+    // Igual que arriba
+  }
+}
+
+// 10. Inicio de cada página
 // ----------------------------------------------------------------------------
 
 const fondo = $('.fondo__objetos');
@@ -621,3 +674,4 @@ iniciarParallax();
 document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
 iniciarInforme($('.footer')); // en el test no hay footer, pero el tiempo también cuenta
 if (!$('.test')) iniciarHeader($('body > .header'));
+iniciarFuga();

@@ -247,6 +247,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 ### 21 de diciembre de 2026: Safari, WhatsApp y comprobación final
 
+- Nuria quiere más sorpresas como el gnomo. De seis ideas elige dos: el subrayado amarillo, sin mensaje, y el post-it que sale al intentar irse por arriba. Nuria los prueba en local y le gustan.
 - Nuria prueba la web en Safari y el matasuegras no suena. Safari solo permite el sonido si se ha tocado la página del resultado, y ahí aún no se ha tocado nada. Se acepta y se documenta: el confeti sale igual, sin sonido.
 - La imagen dejó de salir al compartir el enlace por WhatsApp: los metadatos apuntaban a una dirección de Vercel que solo se abre con la cuenta de Nuria. Se cambian por la pública, tess-nine-psi.vercel.app.
 - Comprobación final: ningún archivo de librerías ni de paquetes, nada cargado de otros servidores y la web publicada idéntica al repositorio. Se repasan los cinco puntos de la rúbrica y los mínimos del enunciado.

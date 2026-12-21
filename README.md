@@ -34,7 +34,7 @@ Tess/
 ├── css/
 │   └── index.css
 ├── js/
-│   ├── index.js       Comportamiento de todas las páginas
+│   ├── index.js       Comportamiento de todas las páginas, también el post-it de la fuga
 │   ├── test.js        Lógica del test: cálculo, progreso y descarte de objetos
 │   ├── trituradora.js  Trituradora de la hoja de reclamaciones
 │   ├── confeti.js     Confeti del resultado
@@ -203,6 +203,8 @@ Tess nunca se ríe: se comporta como una institución muy seria que ha concluido
 - **El gnomo te sigue:** asoma una vez en cada página, siempre en un sitio distinto: sobre el amarillo en Inicio, detrás de una tarjeta en Resultados, tumbado por el lateral en About y boca abajo en la página del perfil. Si se acerca el ratón, o se toca en móvil, se esconde y no vuelve hasta la página siguiente. En el test no sale.
 - **Cursor con ficha:** la flecha lleva una etiqueta, «Usuario Nº 847», siempre pegada. Sobre los enlaces y botones se convierte en una mano con el mismo dibujo. Si nadie la mueve en 4 segundos se tumba, suelta zetas y la etiqueta dice «Inactivo. Se hará constar.» Solo con ratón. En los campos de texto y con movimiento reducido se queda el cursor normal, y en la tarjeta de compartir no lleva etiqueta.
 - **Título de la pestaña:** si el usuario se va a otra pestaña a mitad del test, la de Tess dice «Su caso sigue abierto»; al volver, recupera su título. Con el resultado dice, por ejemplo, «Pato de goma (confirmado)».
+- **Intento de fuga:** si el ratón sale por arriba, como para cerrar la pestaña, aparece un post-it: «¿Ya se va? El caracol aún no ha terminado su informe.» Una vez por visita. Al volver el ratón, se despega a los pocos segundos. Solo con ratón.
+- **Subrayado fluorescente:** el texto seleccionado se marca en amarillo en lugar del azul del navegador. Sobre los fondos amarillos, en verde.
 - **Sello de expediente:** al salir el resultado cae, encima del título, un sello de «CASO CERRADO» con el número del usuario como número de expediente. Con el golpe salta el confeti. Al recargar, el sello sigue puesto con el mismo número.
 
 ## Animaciones
