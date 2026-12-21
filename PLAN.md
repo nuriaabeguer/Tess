@@ -235,6 +235,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Nuria pide que el número de usuario sea real. Se programa un contador en Vercel, pero necesita crear una base de datos, algo que no se ha dado en clase. Se descarta y el número vuelve a ser al azar, el mismo durante toda la visita.
 - Una persona prueba el test y ve poco intuitivo que las casillas vayan de «Mucho» a «Nada». Nuria las gira: ahora van de «Nada» a «Mucho», como una escala de 0 a 100. El cálculo no cambia.
 - Nuria prueba la web en Safari y el matasuegras no suena. Safari solo permite el sonido si se ha tocado la página del resultado, y ahí aún no se ha tocado nada. Se acepta y se documenta: el confeti sale igual, sin sonido.
+- La imagen dejó de salir al compartir el enlace por WhatsApp: los metadatos apuntaban a una dirección de Vercel que solo se abre con la cuenta de Nuria. Se cambian por la pública, tess-nine-psi.vercel.app.
 - Última comprobación: sin librerías, frameworks ni recursos de otros servidores, sin enlaces internos rotos, los 16 perfiles abren bien y un test completo llega a su resultado.
 - Se compara la entrega con la rúbrica y con el enunciado. Nuria escribe la comparación con Archie y confirma que no ha tocado código a mano.
 

@@ -8,7 +8,7 @@ El tono es irónico y absurdo, con curiosidades y una estética de archivo.
 
 > **Estado:** web terminada.
 
-- **Web publicada:** [tess-nuria15.vercel.app](https://tess-nuria15.vercel.app)
+- **Web publicada:** [tess-nine-psi.vercel.app](https://tess-nine-psi.vercel.app)
 - **Repositorio:** [github.com/nuriaabeguer/Tess](https://github.com/nuriaabeguer/Tess)
 - **Diseño:** [Figma, página «Proyecto IA»](https://www.figma.com/design/q7Jb5ZCGWSkI0xQBkMmBUg/PEC-06---IA?node-id=41-1190)
 - **Historial, fases y pendientes:** [PLAN.md](PLAN.md)
