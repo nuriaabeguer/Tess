@@ -749,6 +749,16 @@ button {
     align-items: center;
     min-height: 2.75rem;
   }
+
+  /* Flecha hacia arriba a la derecha, como en los enlaces del footer de Archie */
+  a::after {
+    content: "";
+    width: 1em;
+    height: 1em;
+    margin-left: 0.1em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
 .footer__enlaces {

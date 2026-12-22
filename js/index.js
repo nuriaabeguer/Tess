@@ -1,6 +1,6 @@
 // TESS
 // 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo
-// 8. Caracol del footer  9. Intento de fuga  10. Inicio de cada página
+// 8. Caracol del footer  9. Intento de fuga  10. Logo del footer  11. Inicio de cada página
 
 // El test tiene su propio archivo: js/test.js
 
@@ -655,7 +655,54 @@ function recordar(clave) {
   }
 }
 
-// 10. Inicio de cada página
+// 10. Logo del footer
+// ----------------------------------------------------------------------------
+
+// En Inicio, el logo del footer no recarga la página: sube hasta arriba despacio.
+// Si el usuario mueve la rueda o toca la pantalla, la subida se para y manda él.
+function iniciarSubida(logo) {
+  const ruta = (direccion) => direccion.replace(/index\.html$/, '');
+  if (!logo || ruta(new URL(logo.href).pathname) !== ruta(location.pathname)) return;
+
+  logo.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    const conTeclado = evento.detail === 0;
+    const terminar = () => {
+      removeEventListener('wheel', parar);
+      removeEventListener('touchstart', parar);
+      if (conTeclado) $('body > .header a')?.focus({ preventScroll: true });
+    };
+    let parada = false;
+    const parar = () => {
+      parada = true;
+      terminar();
+    };
+
+    if (sinMovimiento.matches) {
+      scrollTo(0, 0);
+      terminar();
+      return;
+    }
+
+    const desde = scrollY;
+    const duracion = Math.min(2200, 900 + desde / 4);
+    const inicio = performance.now();
+    addEventListener('wheel', parar, { passive: true });
+    addEventListener('touchstart', parar, { passive: true });
+
+    const paso = (ahora) => {
+      if (parada) return;
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const curva = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; // arranca y frena suave
+      scrollTo(0, desde * (1 - curva));
+      if (t < 1) requestAnimationFrame(paso);
+      else terminar();
+    };
+    requestAnimationFrame(paso);
+  });
+}
+
+// 11. Inicio de cada página
 // ----------------------------------------------------------------------------
 
 const fondo = $('.fondo__objetos');
@@ -675,3 +722,4 @@ document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
 iniciarInforme($('.footer')); // en el test no hay footer, pero el tiempo también cuenta
 if (!$('.test')) iniciarHeader($('body > .header'));
 iniciarFuga();
+iniciarSubida($('.footer__logo'));
