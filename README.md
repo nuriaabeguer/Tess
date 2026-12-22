@@ -60,7 +60,7 @@ Tess/
 
 | Página | Contenido |
 |---|---|
-| Pantalla de carga | Porcentaje con el caracol. La X permite saltarla |
+| Pantalla de carga | Porcentaje con el caracol |
 | Inicio | Hero con acceso al test, presentación, resultados y proyecto |
 | Test | Una pregunta por pantalla, con un comentario tras cada bloque |
 | Resultado | Una página por perfil (16) |
@@ -246,7 +246,7 @@ Imágenes del caracol, en el orden de Figma:
 - Los «Detalles con personalidad» no están en Figma: se propusieron y se aprobaron uno a uno.
 - El header lleva un botón «Hacer test» en todas las páginas, menos en el test.
 - En móvil (menos de 576 px de ancho), el header se queda con el logo y una hamburguesa de dos rayas finas. Al tocarla se abre un menú a pantalla completa, como el de Archie: «01. Resultados», «02. About Tess», el botón verde «Hacer test» y, abajo, «Instagram» y «¿Alguna recomendación?», que baja al formulario del footer. En el test, que no tiene footer, solo sale Instagram. El icono tiene el alto de las mayúsculas del logo, como la E que hace de menú en Archie. Al abrirlo, el logo se queda fijo, el panel de los enlaces baja como una persiana y las dos rayas se juntan y se cruzan en una X; al cerrarlo, todo vuelve al revés. Con movimiento reducido, aparece sin animación. Se cierra con la X, con Esc o al elegir un enlace. Es un `<dialog>` del navegador, así que el foco y la tecla Esc funcionan sin librerías.
-- La pantalla de carga dice «TESS» en lugar de «ARCHI».
+- La pantalla de carga dice «TESS» en lugar de «ARCHI» y no lleva la X para saltarla.
 - El hero de inicio usa el título «Tenemos una teoría (rara) sobre ti». En Figma queda encima, por error, una copia de la pregunta 6.
 - El caracol de la carga mira hacia la derecha, que es hacia donde avanza.
 - Los relacionados de la piña incluyen el pollo de goma, no la propia piña.

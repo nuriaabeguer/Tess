@@ -269,7 +269,6 @@ function iniciarCarga(carga) {
   const porcentaje = $('.carga__porcentaje', carga);
   const imagenes = [...document.images].filter((imagen) => imagen.loading !== 'lazy');
   let cargadas = 0;
-  let cerrada = false;
 
   const mostrar = (valor) => {
     const entero = Math.floor(valor);
@@ -277,18 +276,12 @@ function iniciarCarga(carga) {
     porcentaje.setAttribute('aria-valuenow', entero);
     carga.style.setProperty('--avance', valor / 100);
   };
-  const cerrar = () => {
-    cerrada = true;
-    carga.hidden = true;
-  };
-
   // Sube hasta un valor sin adelantarse nunca a lo que se ha cargado de verdad
   const subir = (desde, hasta) =>
     new Promise((resolver) => {
       let valor = desde;
       let antes = performance.now();
       const paso = (ahora) => {
-        if (cerrada) return;
         const real = (cargadas / imagenes.length) * 100;
         const tope = Math.min(hasta, Math.max(real, valor));
         valor = Math.min(tope, valor + ((ahora - antes) / DURACION_CARGA) * 100);
@@ -310,11 +303,10 @@ function iniciarCarga(carga) {
     await esperar(900);
     carga.classList.add('carga--sale');
     await esperar(400);
-    cerrar();
+    carga.hidden = true;
   };
 
   carga.hidden = false;
-  $('.carga__cerrar', carga).addEventListener('click', cerrar);
   imagenes.forEach((imagen) => {
     const avanzar = () => {
       cargadas += 1;
