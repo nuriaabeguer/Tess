@@ -259,7 +259,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - Últimos retoques que pide Nuria: el trozo del cono que tapa la piña se rehace con el color de cada franja y el sombreado de la parte que se ve; el codo del gnomo deja de colarse en la caja fuerte, y las puntas del auricular ya no se quedan en el aparato al sonar.
 - Al mover la sala, el trozo del donut que tapa el megáfono se deformaba en una mancha rosa. Se rehace con la forma real de la rosca, ajustando dos elipses al borde de fuera y al agujero, y se rellena con su propia superficie copiada en espejo desde la parte que se ve.
 
-### 22 de diciembre de 2026: detalles del footer
+### 22 de diciembre de 2026: últimos detalles
 
 - Nuria pide dos detalles en el footer: la flecha hacia arriba a la derecha de los enlaces del footer de Archie, que aquí se dibuja con CSS porque Archie la saca de una librería de iconos, y que en Inicio el logo de TESS suba hasta arriba con un scroll suave en lugar de saltar.
 - El README añade la carpeta amarilla a la lista de animaciones.
