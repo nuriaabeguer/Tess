@@ -321,11 +321,15 @@ Resumidos, en orden:
 
 ### Cambios hechos a mano
 
-Nuria no ha escrito ni modificado código a mano: todos los cambios se han pedido a la IA y se han revisado en el navegador. Lo que no ha hecho la IA que programa la web:
+No he escrito ni modificado código a mano. Todos los cambios que he ido notando al revisar la web en el navegador los he hecho a través de la IA: le explicaba qué fallaba o qué quería y después comprobaba que quedaba bien, tanto en el navegador como en el código.
 
-- El diseño completo en Figma.
-- La idea, los 16 perfiles y los textos de partida.
-- Las imágenes, generadas aparte con ChatGPT y Gemini.
+Lo que es 100 % mío:
+
+- La idea de Tess: un test de personalidad un poco diferente, con su tono y su humor.
+- El diseño completo en Figma, que es la referencia de toda la web.
+- Los 16 perfiles y los textos de partida.
+- Las imágenes, que generé aparte con ChatGPT y Gemini, y la imagen de la sala vacía que sirve de fondo en Inicio.
+- La revisión de todo: probar la web en el ordenador y en el móvil, hacer el test varias veces, pasárselo a otras personas y detectar lo que había que corregir.
 - La elección de cada detalle: qué propuestas se quedan, cuáles se descartan y cómo se ajustan.
 
 ## Comparación con el proyecto manual
