@@ -551,7 +551,7 @@ function iniciarMenu(header) {
   abrir.type = 'button';
   abrir.setAttribute('aria-label', 'Abrir el menú');
   abrir.setAttribute('aria-haspopup', 'dialog');
-  abrir.append(crear('span'), crear('span'), crear('span'));
+  abrir.append(crear('span'), crear('span')); // dos rayas, que al abrir se cruzan en una X
 
   const menu = crear('dialog', 'menu');
   menu.setAttribute('aria-label', 'Menú');
@@ -559,6 +559,7 @@ function iniciarMenu(header) {
   cerrar.type = 'button';
   cerrar.setAttribute('aria-label', 'Cerrar el menú');
   cerrar.autofocus = true; // al abrir, el foco va a la X y no al logo
+  cerrar.append(crear('span'), crear('span'));
   const arriba = crear('div', 'menu__arriba');
   arriba.append($('.header__logo', header).cloneNode(true), cerrar);
 
@@ -596,14 +597,54 @@ function iniciarMenu(header) {
     pie.append(recomendacion);
   }
 
-  menu.append(arriba, centro, pie);
+  // El logo y la X se quedan en su sitio, encima del header; lo que baja es el panel de los enlaces
+  const panel = crear('div', 'menu__panel');
+  panel.append(centro, pie);
+  menu.append(panel, arriba);
   header.append(abrir);
   document.body.append(menu);
   document.documentElement.classList.add('con-menu');
 
-  // Como en Archie, aparece y desaparece en el acto, sin animación
-  abrir.addEventListener('click', () => menu.showModal());
-  cerrar.addEventListener('click', () => menu.close());
+  // El panel baja desde arriba como una persiana y las dos rayas se juntan y se cruzan en una X.
+  // Al cerrar, todo vuelve por donde vino
+  const persiana = { duration: 500, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+  const [raya1, raya2] = cerrar.children;
+  const cruzar = (alto, giro) => [
+    { transform: `translateY(${alto}) rotate(0deg)` },
+    { transform: 'translateY(0) rotate(0deg)', offset: 0.45 },
+    { transform: `translateY(0) rotate(${giro})` },
+  ];
+  const mover = (alReves) => {
+    const opciones = { ...persiana, direction: alReves ? 'reverse' : 'normal', fill: alReves ? 'forwards' : 'none' };
+    return Promise.all(
+      [
+        [panel, { translate: ['0 -100%', '0 0'] }],
+        [raya1, cruzar('-0.28125rem', '45deg')],
+        [raya2, cruzar('0.28125rem', '-45deg')],
+      ].map(([elemento, pasos]) => {
+        elemento.getAnimations().forEach((animacion) => animacion.cancel());
+        return elemento.animate(pasos, opciones).finished.catch(() => {}); // si se corta a medias, no pasa nada
+      }),
+    );
+  };
+  let cerrando = false;
+  const cerrarMenu = async () => {
+    if (!menu.open || cerrando) return;
+    cerrando = true;
+    if (!sinMovimiento.matches) await mover(true);
+    menu.close();
+    [panel, raya1, raya2].forEach((elemento) => elemento.getAnimations().forEach((animacion) => animacion.cancel()));
+    cerrando = false;
+  };
+  abrir.addEventListener('click', () => {
+    menu.showModal();
+    if (!sinMovimiento.matches) mover(false);
+  });
+  cerrar.addEventListener('click', cerrarMenu);
+  menu.addEventListener('cancel', (evento) => {
+    evento.preventDefault();
+    cerrarMenu();
+  });
   // Al ir al formulario del footer se cierra en el acto, para que la página pueda bajar
   menu.addEventListener('click', ({ target }) => {
     if (target.closest('a[href^="#"]')) menu.close();

@@ -721,21 +721,42 @@ button {
 .header__menu,
 .menu__cerrar {
   display: grid;
+  grid-template-areas: "raya";
   place-content: center;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-}
-
-/* Del alto de las mayúsculas de TESS, como la E que hace de menú en Archie */
-.header__menu {
-  display: none;
-  gap: 0.25rem;
   margin-right: -0.8125rem;
 
   span {
+    grid-area: raya;
     width: 1.125rem;
     height: 0.125rem;
     background: currentColor;
+  }
+}
+
+/* Dos rayas del alto de las mayúsculas de TESS, como la E que hace de menú en Archie */
+.header__menu {
+  display: none;
+
+  span:first-child {
+    translate: 0 -0.28125rem;
+  }
+
+  span:last-child {
+    translate: 0 0.28125rem;
+  }
+}
+
+/* Las mismas rayas, cruzadas */
+.menu__cerrar {
+  span:first-child {
+    transform: rotate(45deg);
+  }
+
+  span:last-child {
+    transform: rotate(-45deg);
   }
 }
 
@@ -759,24 +780,9 @@ button {
   }
 }
 
-/* La X: los mismos rectángulos, cruzados */
-.menu__cerrar {
-  grid-template-areas: "x";
-  margin-right: -0.875rem;
-
-  &::before,
-  &::after {
-    content: "";
-    grid-area: x;
-    width: 1.375rem;
-    height: 0.125rem;
-    background: currentColor;
-    rotate: 45deg;
-  }
-
-  &::after {
-    rotate: -45deg;
-  }
+/* El menú tapa el header con su propio logo y su X, en el mismo sitio, así que parece que no se mueven */
+html:has(.menu[open]) .header__menu {
+  visibility: hidden;
 }
 
 .menu {
@@ -784,17 +790,10 @@ button {
   max-width: none;
   height: 100%;
   max-height: none;
-  padding: 0 var(--lateral) 1.5rem;
+  padding: 0;
   border: 0;
-  background: var(--blanco);
+  background: transparent;
   color: var(--negro);
-
-  &[open] {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
-  }
 
   &::backdrop {
     background: transparent;
@@ -805,19 +804,33 @@ button {
   }
 }
 
+.menu__panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 2.5rem;
+  padding: var(--alto-header) var(--lateral) 1.5rem;
+  background: var(--blanco);
+}
+
 html:has(.menu[open]) {
   overflow: hidden;
 }
 
 .menu__arriba {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: var(--alto-header);
+  height: var(--alto-header);
+  padding-inline: var(--lateral);
+  background: var(--blanco); /* el panel baja por debajo de esta barra */
 }
 
 .menu__centro {
   display: grid;
+  align-self: center;
   gap: 3rem;
 }
 

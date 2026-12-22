@@ -267,6 +267,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 - El confeti toma como referencia el portátil de 14 pulgadas de Nuria. En móvil los papeles mantienen su tamaño y en pantallas grandes crecen hasta un 30 % y salen más (hasta 560), para que llenen igual que en el portátil. Después Nuria pide un poco más de cantidad: en el portátil pasan de 260 a 320 papeles y en móvil, de 120 a 150. Antes, a partir de 1300 px de ancho siempre salían 260 del mismo tamaño y en un monitor grande quedaban dispersos.
 - A Nuria no le encanta cómo se ajusta el header en móvil y pide una hamburguesa clásica de tres rectángulos, con el estilo del menú de Archie pero con el botón «Hacer test» verde. Elige el header solo con el logo y la hamburguesa, y el botón dentro del menú. Abajo van «Instagram» y «¿Alguna recomendación?». El menú se monta con JavaScript a partir de los enlaces del header, así que sin JavaScript el header sigue como antes.
 - La primera versión aparecía con un fundido y la hamburguesa era demasiado grande. Como en Archie, ahora aparece de golpe y el icono tiene el alto de las mayúsculas de TESS, con rectángulos más finos; la X va a juego.
+- Nuria prueba que el menú baje de arriba abajo y suba al cerrarse, y se lo queda con dos cambios: el logo se queda fijo, y la hamburguesa pasa a dos rayas para que se puedan cruzar en una X al abrir.
 
 ## Uso de los agentes
 
