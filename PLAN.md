@@ -263,6 +263,7 @@ Cómo es Tess y cómo funciona está en el [README](README.md). Aquí se cuenta 
 
 - Nuria pide dos detalles en el footer: la flecha hacia arriba a la derecha de los enlaces del footer de Archie, que aquí se dibuja con CSS porque Archie la saca de una librería de iconos, y que en Inicio el logo de TESS suba hasta arriba con un scroll suave en lugar de saltar.
 - El README añade la carpeta amarilla a la lista de animaciones.
+- Al moverse el gnomo, en el borde de la caja fuerte quedaba una rallita: unos pelos sueltos del codo del gnomo que seguían en el recorte de la caja. Se borran de ese borde, que queda recto.
 
 ## Uso de los agentes
 
