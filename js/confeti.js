@@ -30,7 +30,12 @@ function lanzarConfeti(sonido) {
 
   // Cada papel sale de una esquina con la fuerza justa para llegar a una altura y una distancia al azar
   const caida = 0.32 * Math.max(0.8, alto / 900); // velocidad máxima al caer, en píxeles por milisegundo
-  const cantidad = Math.min(260, Math.max(110, Math.round(ancho / 5)));
+  // La referencia es un portátil de 14 pulgadas (1512 × 860): ahí salen 320 papeles a su tamaño normal.
+  // En pantallas más grandes los papeles crecen un poco y salen más, para que llenen igual;
+  // en móvil no se encogen, y nunca salen menos de 150.
+  const escala = Math.min(1.3, Math.max(1, ancho / 1512));
+  const pantallas = (ancho * alto) / (1512 * 860);
+  const cantidad = Math.round(Math.min(560, Math.max(150, (320 * pantallas) / escala)));
   let papeles = Array.from({ length: cantidad }, (_, i) => {
     const izquierda = i % 2 === 0;
     const altura = azar(0.35, 0.95) * alto;
@@ -42,8 +47,8 @@ function lanzarConfeti(sonido) {
       vy: -(altura * FRENO_AIRE + caida * 2.2),
       caida: caida * azar(0.8, 1.2),
       espera: azar(0, 350), // el disparo no sale todo de golpe
-      ancho: azar(7, 13),
-      alto: azar(10, 20),
+      ancho: azar(7, 13) * escala,
+      alto: azar(10, 20) * escala,
       vaiven: azar(0.02, 0.07),
       fase: azar(0, Math.PI * 2),
       giro: azar(0, Math.PI * 2),
