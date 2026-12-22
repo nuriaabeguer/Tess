@@ -176,7 +176,7 @@ Se usa en el hero de inicio, en el fondo del test y en el hover de las tarjetas 
 
 ### Responsive
 
-Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los mismos elementos: se apilan columnas y se ajustan medidas, sin añadir nada.
+Figma solo tiene versión de escritorio. El resto de tamaños se adaptan con los mismos elementos: se apilan columnas y se ajustan medidas. Lo único que se añade es el menú de móvil, porque los enlaces del header no cabían bien en una línea.
 
 ## Comportamientos acordados
 
@@ -245,6 +245,7 @@ Imágenes del caracol, en el orden de Figma:
 - El botón de los formularios dice «Enviar», y la hoja de reclamaciones no pide «Fuente».
 - Los «Detalles con personalidad» no están en Figma: se propusieron y se aprobaron uno a uno.
 - El header lleva un botón «Hacer test» en todas las páginas, menos en el test.
+- En móvil (menos de 576 px de ancho), el header se queda con el logo y una hamburguesa de tres rectángulos finos. Al tocarla se abre un menú a pantalla completa, como el de Archie: «01. Resultados», «02. About Tess», el botón verde «Hacer test» y, abajo, «Instagram» y «¿Alguna recomendación?», que baja al formulario del footer. En el test, que no tiene footer, solo sale Instagram. Como en Archie, aparece y desaparece de golpe, sin animación, y el icono tiene el alto de las mayúsculas del logo. Se cierra con la X, con Esc o al elegir un enlace. Es un `<dialog>` del navegador, así que el foco y la tecla Esc funcionan sin librerías.
 - La pantalla de carga dice «TESS» en lugar de «ARCHI».
 - El hero de inicio usa el título «Tenemos una teoría (rara) sobre ti». En Figma queda encima, por error, una copia de la pregunta 6.
 - El caracol de la carga mira hacia la derecha, que es hacia donde avanza.

@@ -1,5 +1,5 @@
 // TESS
-// 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo
+// 1. Utilidades  2. Fondo de objetos  3. Tarjetas  4. Carga  5. Formularios  6. Resultado  7. Header fijo y menú de móvil
 // 8. Caracol del footer  9. Intento de fuga  10. Logo del footer  11. Inicio de cada página
 
 // El test tiene su propio archivo: js/test.js
@@ -508,7 +508,7 @@ function olvidarTestTerminado() {
   return true;
 }
 
-// 7. Header fijo
+// 7. Header fijo y menú de móvil
 // ----------------------------------------------------------------------------
 
 // El header toma el fondo de la sección que tiene debajo, para que el texto no se cruce con el menú.
@@ -538,6 +538,80 @@ function iniciarHeader(header) {
   addEventListener('scroll', actualizar, { passive: true });
   addEventListener('resize', actualizar);
   actualizar();
+}
+
+// En móvil, los enlaces del header van en un menú a pantalla completa, como en Archie.
+// Se monta con los mismos enlaces del header; sin JavaScript, el header se queda como en ordenador.
+// Es un <dialog>: el navegador ya se encarga del foco, de cerrarlo con Esc y de que no se use lo de detrás.
+function iniciarMenu(header) {
+  const nav = $('.header__nav', header);
+  if (!nav) return;
+
+  const abrir = crear('button', 'header__menu');
+  abrir.type = 'button';
+  abrir.setAttribute('aria-label', 'Abrir el menú');
+  abrir.setAttribute('aria-haspopup', 'dialog');
+  abrir.append(crear('span'), crear('span'), crear('span'));
+
+  const menu = crear('dialog', 'menu');
+  menu.setAttribute('aria-label', 'Menú');
+  const cerrar = crear('button', 'menu__cerrar');
+  cerrar.type = 'button';
+  cerrar.setAttribute('aria-label', 'Cerrar el menú');
+  cerrar.autofocus = true; // al abrir, el foco va a la X y no al logo
+  const arriba = crear('div', 'menu__arriba');
+  arriba.append($('.header__logo', header).cloneNode(true), cerrar);
+
+  // 01. Resultados, 02. About Tess… y el botón de «Hacer test», que sigue siendo verde
+  const lista = crear('ol', 'menu__enlaces');
+  [...nav.querySelectorAll('a:not(.header__boton)')].forEach((enlace, posicion) => {
+    const copia = enlace.cloneNode(true);
+    const numero = crear('span', '', `${String(posicion + 1).padStart(2, '0')}.`);
+    numero.setAttribute('aria-hidden', 'true');
+    copia.prepend(numero);
+    const elemento = crear('li');
+    elemento.append(copia);
+    lista.append(elemento);
+  });
+  const centro = crear('div', 'menu__centro');
+  centro.append(lista);
+  const botonTest = $('.header__boton', nav);
+  if (botonTest) {
+    const copia = botonTest.cloneNode(true);
+    copia.classList.remove('header__boton');
+    centro.append(copia);
+  }
+
+  const pie = crear('div', 'menu__pie');
+  const instagram = crear('a', '', 'Instagram');
+  instagram.href = 'https://www.instagram.com/accounts/login/';
+  instagram.target = '_blank';
+  instagram.rel = 'noopener';
+  instagram.append(crear('span', 'solo-lectores', ' (se abre en otra pestaña)'));
+  pie.append(instagram);
+  // En el test no hay footer, así que tampoco formulario
+  if ($('#recomendacion')) {
+    const recomendacion = crear('a', '', '¿Alguna recomendación?');
+    recomendacion.href = '#recomendacion';
+    pie.append(recomendacion);
+  }
+
+  menu.append(arriba, centro, pie);
+  header.append(abrir);
+  document.body.append(menu);
+  document.documentElement.classList.add('con-menu');
+
+  // Como en Archie, aparece y desaparece en el acto, sin animación
+  abrir.addEventListener('click', () => menu.showModal());
+  cerrar.addEventListener('click', () => menu.close());
+  // Al ir al formulario del footer se cierra en el acto, para que la página pueda bajar
+  menu.addEventListener('click', ({ target }) => {
+    if (target.closest('a[href^="#"]')) menu.close();
+  });
+  // Si la pantalla se ensancha (al girar la tableta, por ejemplo), vuelve el header normal
+  matchMedia('(width < 36rem)').addEventListener('change', ({ matches }) => {
+    if (!matches) menu.close();
+  });
 }
 
 // 8. Caracol del footer
@@ -721,5 +795,6 @@ iniciarParallax();
 document.querySelectorAll('[data-formulario]').forEach(iniciarFormulario);
 iniciarInforme($('.footer')); // en el test no hay footer, pero el tiempo también cuenta
 if (!$('.test')) iniciarHeader($('body > .header'));
+iniciarMenu($('body > .header'));
 iniciarFuga();
 iniciarSubida($('.footer__logo'));

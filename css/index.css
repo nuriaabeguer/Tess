@@ -716,6 +716,146 @@ button {
   }
 }
 
+/* Menú de móvil (js/index.js, apartado 7): en móvil el header se queda con el logo y la hamburguesa,
+   y los enlaces van en un menú a pantalla completa, como en Archie. Sin JavaScript, el header sigue como arriba */
+.header__menu,
+.menu__cerrar {
+  display: grid;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+/* Del alto de las mayúsculas de TESS, como la E que hace de menú en Archie */
+.header__menu {
+  display: none;
+  gap: 0.25rem;
+  margin-right: -0.8125rem;
+
+  span {
+    width: 1.125rem;
+    height: 0.125rem;
+    background: currentColor;
+  }
+}
+
+@media (width < 36rem) {
+  :root.con-menu {
+    --alto-header: 4rem;
+  }
+
+  .con-menu .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .con-menu .header__nav {
+    display: none;
+  }
+
+  .con-menu .header__menu {
+    display: grid;
+  }
+}
+
+/* La X: los mismos rectángulos, cruzados */
+.menu__cerrar {
+  grid-template-areas: "x";
+  margin-right: -0.875rem;
+
+  &::before,
+  &::after {
+    content: "";
+    grid-area: x;
+    width: 1.375rem;
+    height: 0.125rem;
+    background: currentColor;
+    rotate: 45deg;
+  }
+
+  &::after {
+    rotate: -45deg;
+  }
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 var(--lateral) 1.5rem;
+  border: 0;
+  background: var(--blanco);
+  color: var(--negro);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  .boton {
+    width: 100%;
+  }
+}
+
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+.menu__arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--alto-header);
+}
+
+.menu__centro {
+  display: grid;
+  gap: 3rem;
+}
+
+.menu__enlaces {
+  display: grid;
+  gap: 1.5rem;
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  span {
+    margin-right: 0.6em;
+  }
+}
+
+.menu__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
 /* 6. Footer
    ========================================================================== */
 
